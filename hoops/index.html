@@ -156,7 +156,7 @@ table.kn td:first-child{font-weight:700;white-space:nowrap;font-variant-numeric:
 .cell.game i{background:#fff!important}
 .legend{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12px;color:var(--muted);margin-top:8px}
 .legend i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:4px}
-.bars{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;align-items:end;height:92px;margin-top:10px}
+.bars{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;align-items:end;height:92px;margin-top:10px}
 .bars div{display:grid;gap:3px;justify-items:center;align-content:end;height:100%}
 .bars b{display:block;width:100%;background:var(--accent);border-radius:5px 5px 0 0}
 .bars span{font-size:12px;font-weight:600;font-variant-numeric:tabular-nums}
@@ -219,7 +219,7 @@ footer{color:var(--muted);font-size:13px;padding-block:0 32px}
     <div class="seg" id="seg">
       <button type="button" data-v="day" class="on">Day</button>
       <button type="button" data-v="week">Week</button>
-      <button type="button" data-v="block">4 weeks</button>
+      <button type="button" data-v="block">6 weeks</button>
     </div>
   </div>
 </header>
@@ -229,7 +229,7 @@ footer{color:var(--muted);font-size:13px;padding-block:0 32px}
     <aside><div class="pane" id="weekPane"></div><div class="pane" id="blockPane"></div></aside>
   </div>
 </main>
-<div class="wrap"><footer>Return to Hoops · Nov 11 – Dec 8, 2026 · Every move here comes from your 2025 program, your PT handout, or sessions you&rsquo;ve already done. The basic ladder patterns are the only addition. Tap any row to see the move, why it&rsquo;s there, and how to do it. <i>Ad majorem Dei gloriam.</i></footer></div>
+<div class="wrap"><footer>Return to Hoops · Block 2: speed, agility and vertical · Dec 9, 2026 – Jan 19, 2027 · Built around your dumbbells, kettlebells, bench, bands, ladder, cones and the driveway. Jumps land on the driveway, carpet or a mat, never the bare slab. Tap any row to see the move, why it&rsquo;s there, and how to do it. <i>Ad majorem Dei gloriam.</i></footer></div>
 <div class="veil" id="veil" hidden><div class="sheet" id="sheet" role="dialog" aria-modal="true"></div></div>
 <div class="player" id="player" hidden role="dialog" aria-modal="true"></div>
 
@@ -274,6 +274,17 @@ const L=(x1,y1,x2,y2,w)=>["line",{x1,y1,x2,y2,stroke:"var(--line)","stroke-width
 const Q=(x1,y1,x2,y2,w)=>["line",{x1,y1,x2,y2,stroke:"var(--equip)","stroke-width":w||3,"stroke-linecap":"round"}];
 const BENCH=[["rect",{x:52,y:85,width:64,height:5,rx:2,fill:"var(--equip)"}],Q(60,90,60,104),Q(108,90,108,104)];
 const bounce=(u)=>Math.abs(Math.sin(Math.PI*u));
+/* Block 2 poses: loading dip, airborne, stick landing, tall reach, pogo stance, lateral bound. */
+const LOAD={hd:[106,36],nk:[103,45],hp:[90,70],kf:[106,84],af:[100,102],tf:[109,104],kb:[104,84],ab:[98,102],tb:[107,104],ef:[92,58],hf:[84,68],eb:[94,58],hb:[86,68]};
+const AIR={hd:[100,17],nk:[100,26],hp:[100,52],kf:[102,69],af:[101,85],tf:[107,88],kb:[99,69],ab:[99,85],tb:[104,88],ef:[104,16],hf:[106,10],eb:[97,16],hb:[95,10]};
+const LAND=P(LOAD,{ef:[110,56],hf:[118,54],eb:[108,57],hb:[116,55]});
+const TALL=P(SH(ST,0,-3,["tf","tb"]),{ef:[103,17],hf:[105,11],eb:[97,17],hb:[95,11]});
+const PG=P(ST,{ef:[104,48],hf:[110,58],eb:[96,48],hb:[90,58]});
+const RP=P(ST,{ef:[109,50],hf:[117,60],eb:[109,50],hb:[117,60]});
+const SKR={hd:[80,34],nk:[82,43],hp:[86,70],kf:[90,86],af:[88,102],tf:[93,104],kb:[96,84],ab:[104,93],tb:[108,91],ef:[70,56],hf:[66,66],eb:[98,55],hb:[104,63]};
+const SKA={hd:[100,24],nk:[100,33],hp:[100,60],kf:[108,76],af:[112,90],tf:[117,92],kb:[92,76],ab:[88,90],tb:[83,92],ef:[114,42],hf:[120,50],eb:[86,42],hb:[80,50]};
+const SKL={hd:[120,34],nk:[118,43],hp:[114,70],kb:[110,86],ab:[112,102],tb:[107,104],kf:[104,84],af:[96,93],tf:[92,91],eb:[130,56],hb:[134,66],ef:[102,55],hf:[96,63]};
+const WALL=[L(124,10,124,104,3),["rect",{x:115,y:12,width:9,height:2.6,rx:1,fill:"var(--accent)"}]];
 const ANIM={
  walk:{kf:[WKA,WKB],dur:1.1},
  calf:{kf:[P(ST,{ef:[112,44],hf:[125,46],eb:[112,44],hb:[125,46]}),P(SH(ST,0,-5,["tf","tb"]),{ef:[112,40],hf:[125,45],eb:[112,40],hb:[125,45]})],dur:2,props:[L(129,16,129,104)],focus:["kf","af",.4]},
@@ -298,7 +309,19 @@ const ANIM={
  irow:{kf:[IRD,P(IRD,{ef:[112,62],hf:[117,76],eb:[112,62],hb:[117,76]})],dur:3,held:"db",props:[Q(86,93,126,59,7),Q(112,74,112,104),Q(96,104,128,104)]},
  plank:{kf:[PLK,P(PLK,{hp:[119,91.5]})],dur:3.4,focus:["nk","hp",.62]},
  stops:{path:1,pts:[[44,60],[150,60]],cones:[[158,60]],ticks:[52,64,76,88,100,112,123,131,137,141],brakeFrom:6,label:"sprint → chop → stop low"},
- cuts:{path:2,pts:[[42,86],[78,44],[114,86],[150,44],[170,62]],cones:[[78,36],[114,94],[150,36]],label:"plant outside foot, push off at 45°"}
+ cuts:{path:2,pts:[[42,86],[78,44],[114,86],[150,44],[170,62]],cones:[[78,36],[114,94],[150,36]],label:"plant outside foot, push off at 45°"},
+ pogo:{kf:[PG,SH(PG,0,-6)],dur:.45,focus:["kf","af",.75]},
+ jrope:{kf:[RP,SH(RP,0,-5)],dur:.4,props:[["ellipse",{cx:100,cy:56,rx:22,ry:48,fill:"none",stroke:"var(--equip)","stroke-width":1.4,opacity:.55}]]},
+ cmj:{kf:[ST,LOAD,AIR,AIR,LAND,LAND,ST],dur:2.8,loop:"cycle"},
+ snap:{kf:[TALL,TALL,LAND,LAND,LAND,ST],dur:2.8,loop:"cycle"},
+ broad:{kf:[SH(ST,-26,0),SH(LOAD,-26,0),SH(AIR,-6,2),SH(AIR,6,2),SH(LAND,24,0),SH(LAND,24,0),SH(ST,24,0)],dur:3.4,loop:"cycle"},
+ skater:{kf:[SKR,SKR,SKA,SKL,SKL,SKA],dur:2.8,loop:"cycle",hw:5,sw:9},
+ vtest:{kf:[ST,LOAD,P(AIR,{ef:[110,16],hf:[118,11]}),P(AIR,{ef:[110,16],hf:[118,11]}),LAND,LAND,ST],dur:3.2,loop:"cycle",props:WALL},
+ dbbridge:{kf:[P(BRD,{ef:[86,93],hf:[96,96],eb:[86,93],hb:[96,96]}),P(BRU,{ef:[86,84],hf:[97,83],eb:[86,84],hb:[97,83]})],dur:2.8,sho:[3,0],held:"db1",focus:["hp","kf",.12]},
+ slcalf:{kf:[P(ST,{ef:[112,44],hf:[125,46],kb:[103,88],ab:[111,96],tb:[115,95]}),P(SH(ST,0,-5,["tf","tb"]),{ef:[112,40],hf:[125,45],kb:[103,83],ab:[111,91],tb:[115,90]})],dur:2.4,props:[L(129,16,129,104)],held:"db1",heldAt:"hb",focus:["kf","af",.4]},
+ accel:{path:3,pts:[[48,62],[156,62]],cones:[[42,62],[162,62]],label:"10 yd: low, push, push, push"},
+ proag:{path:2,pts:[[105,64],[150,61],[60,57],[105,54]],cones:[[60,72],[105,72],[150,72]],label:"5-10-5: touch each line, stay low"},
+ shuttle:{path:2,pts:[[52,70],[158,66],[52,62],[158,58],[52,54]],cones:[[46,78],[164,78]],label:"touch the line, turn, go"}
 };
 const BALL={
  b1:t=>[[124,73+26*bounce(t*2)]],
@@ -368,6 +391,7 @@ function mountPath(host,def){
  const seg=[];let tot=0;for(let i=1;i<def.pts.length;i++){const d=Math.hypot(def.pts[i][0]-def.pts[i-1][0],def.pts[i][1]-def.pts[i-1][1]);seg.push(d);tot+=d}
  return now=>{let t=(now/4)%1,f;
   if(def.path===1){f=t<.45?t/.45*.68:t<.8?.68+.32*(1-Math.pow(1-(t-.45)/.35,2)):1}
+  else if(def.path===3){f=t<.45?Math.pow(t/.45,1.7):t<.55?1:1-(t-.55)/.45}
   else{const n=seg.length,x=Math.min(.999,t/.9)*n,i=Math.floor(x),u=x-i,e=u*u*(3-2*u);let acc=0;for(let k=0;k<i;k++)acc+=seg[k];f=(acc+seg[i]*e)/tot}
   let d=f*tot,i=0;while(i<seg.length-1&&d>seg[i]){d-=seg[i];i++}const a=def.pts[i],b=def.pts[i+1],u=Math.min(1,d/seg[i]);
   dot.setAttribute("cx",a[0]+(b[0]-a[0])*u);dot.setAttribute("cy",a[1]+(b[1]-a[1])*u)}}
@@ -438,6 +462,22 @@ const M={
  irow:{n:"Incline DB row",a:"irow",why:"Upper-back strength with your chest supported, so your legs and lower back get a rest before Tuesday.",how:["Chest on the incline bench.","Pull both dumbbells up and hold 2 seconds at the top.","Lower over 2 seconds."]},
  plank:{n:"Plank series",a:"plank",feel:"abs and obliques",why:"A stiff trunk is what lets your hips and knees line up when you get bumped in the lane.",how:["20 s front plank on your forearms: one straight line, keep breathing.","20 s on your left side, then 20 s on your right: elbow under shoulder, hips up.","Knees down is fine."]},
  shoot:{n:"Shooting + layups",a:null,why:"The best warm-up for basketball is basketball. It also tells you how the knee feels at game speed before the game does.",how:["Start with form shots close to the rim.","Work out to mid-range, then a few from deep. Jog after your own rebounds.","Layups from both sides: half speed first, game speed for the last minute.","If anything feels off, don&rsquo;t play."]},
+ snap:{n:"Snap-down to stick",a:"snap",why:"Landing is the skill that protects the knee. You learn to absorb force quietly before you add height.",how:["Rise onto your toes with your arms overhead.","Snap your arms back and drop fast into a quarter squat.","Freeze for 2 seconds: knees over toes, chest up, weight through the whole foot.","Quiet feet. If it&rsquo;s loud, drop less."]},
+ pogo:{n:"Pogo hops",a:"pogo",feel:"calves and ankles",why:"Teaches your ankles to act like springs. Short ground contacts are where a quick first step and a quick second jump come from.",how:["Stand tall, knees almost straight, hands on your hips or relaxed.","Small, quick hops off the balls of your feet. Barely leave the ground.","Spend as little time on the ground as you can. End the set when the rhythm gets sloppy."]},
+ cmj:{n:"Jump for height",a:"cmj",why:"This is the jump you&rsquo;re trying to raise. Every rep is a max effort from a full reset, so quality beats quantity.",how:["Feet about hip width. Dip fast into a quarter squat and swing your arms back.","Explode up and drive your arms to the sky.","Land softly in the same quarter squat and stick it for 2 seconds.","Walk around for 20–30 s between jumps. If a jump feels flat, end the set."]},
+ broad:{n:"Broad jump",a:"broad",why:"The same hip drive as your vertical, aimed forward. It builds power without the hard straight-down landing.",how:["Feet hip width, toes behind a line.","Swing your arms back, dip, then jump out as far as you can.","Land on both feet, knees bent, and stick it. Don&rsquo;t fall forward.","Walk back. Full rest between jumps."]},
+ skater:{n:"Skater bounds",a:"skater",feel:"outer hip of the landing leg",why:"Pushing off sideways and landing on one leg is your defensive slide and the plant on a hard cut. Sticking each landing trains your hips to keep the knee in line.",how:["Stand on your right leg. Push off sideways and land on your left.","Land softly and stick it for 2 seconds: knee over your toes, hips back.","Bound back to the right. Each landing is one rep.","Start short. Add distance only while every landing stays quiet."]},
+ accel:{n:"10-yard sprint",a:["run","accel"],why:"Basketball speed is mostly the first three or four steps. Short sprints with full rest train that burst without wearing you out.",how:["Mark 10 yards (30 ft); on the driveway, use as much as you have.","Start in a staggered stance and lean forward.","Drive hard for the first 3 steps, then run through the far cone. Ease to a stop over 3–4 steps.","Walk back and rest 45–60 s. Every rep is fast; stop when one feels slower."]},
+ proag:{n:"Pro-agility shuttle",a:"proag",why:"Sprint, plant, change direction: the move you make on every closeout and help-side rotation.",how:["Three cones in a line, 4 yards (12 ft) apart. Start at the middle one.","Sprint right and touch the line, sprint left past the middle and touch the far line, then sprint back through the middle.","Stay low through each turn and plant on your outside foot.","Walk it once first. Full rest between reps."]},
+ shuttle:{n:"Shuttle runs",a:"shuttle",why:"Hard efforts with short rests are what a long last game asks of you. This is the fix for the extra-time fade.",how:["Two cones 20–25 ft apart on the driveway.","Run to the far cone, touch the line, run back. Keep going until the work time ends.","About 7–8 out of 10: hard, but you could hold it for every rep.","Walk during the rest. Plant and turn the way you would on a court."]},
+ shuttlein:{n:"Ladder down, shuffle back",a:["L:fwd","sidestep"],why:"The indoor version of the shuttles: hard work, short rest, same clock.",how:["One foot per box down the ladder, as fast as clean feet allow.","Turn sideways and shuffle back beside the ladder. Don&rsquo;t cross your feet.","Repeat until the work time ends. Walk or march during the rest."]},
+ vtest:{n:"Vertical jump test",a:"vtest",why:"Your baseline. Retest in weeks 4 and 6; the goal is 10% over your first number.",how:["Use an outside wall with at least 11 ft clear (garage or house siding). Chalk on your fingertips, or a strip of painter&rsquo;s tape and a marker.","Standing reach: side-on to the wall, feet flat, reach as high as you can with the wall-side hand. Mark it.","Three jumps from a standstill, 60 s apart: both feet, quick dip, arm swing, no step. Touch the wall at the top.","Your vertical = best touch minus standing reach. Your target = that number × 1.10.","Send Claude both numbers so they get logged."]},
+ rim:{n:"Rim check",a:null,why:"Your real-world measure. On Dec 8 you touched the rim to your first knuckle.",how:["After your court warm-up, take 3 running jumps at the rim, 30–60 s apart.","Note the highest part of your hand that touched: fingertips, first knuckle, second knuckle, palm or wrist.","Three jumps only. Save the rest for the games."]},
+ powsq:{n:"Goblet squat, fast up",a:"kbsquat",feel:"quads and glutes",why:"Heavier squats with a fast way up build the force behind your jump.",how:["Hold the 40-lb kettlebell, or the 50-lb dumbbell by one end, at your chest.","Lower under control for about 2 seconds to your normal depth.","Stand up as fast as you can. End each set with 2–3 good reps left."]},
+ sqjump:{n:"Squat jumps",a:"cmj",why:"A few jumps right after a heavy set teach your legs to turn strength into speed. Pairing lifting with jumping tends to beat either one alone.",how:["Within 20 s of setting the weight down, do 3 jumps with no weight.","Quick dip, arm swing, jump high, land soft and stick it.","Full reset between jumps. Then rest the full 2 minutes before the next squat set."]},
+ dbbridge:{n:"Bridge with a dumbbell",a:"dbbridge",feel:"glutes",why:"Strong glutes are the engine of your jump, and they&rsquo;re what keeps the knee quiet.",how:["On your back, feet flat, a dumbbell resting on your hips (a towel under it helps).","Drive through your heels until hips and knees line up.","Squeeze 1 second at the top, lower over 2 seconds."]},
+ slcalf:{n:"Single-leg calf raise",a:"slcalf",feel:"calf of the standing leg",why:"Your calves are the last link in every jump. One leg at a time lets them work at something closer to a jump&rsquo;s load.",how:["Hold a dumbbell on the working side, other hand on a wall.","Rise as high as you can on one foot and pause 1 second.","Lower over 2–3 seconds. All reps, then switch."]},
+ jrope:{n:"Jump rope",a:"jrope",why:"Easy, quick ankle work that wakes up the springs before jumping and sprinting.",how:["Small hops, wrists turning the rope, elbows near your sides.","Stay on the balls of your feet. Misses are fine; just restart.","No rope? Do the same small hops without one."]},
  foam:{n:"Foam roll",a:null,how:["Quads, calves and glutes, 30–60 seconds each.","Stay off the outer knee."]}
 };
 Object.keys(DR).forEach(k=>M["l"+k]={n:"Ladder: "+DR[k].n,a:"L:"+k,why:"Quick, precise feet are your first step on offense and your slide on defense. The ladder also keeps your heart rate up indoors when it&rsquo;s cold out.",how:[DR[k].cue,"Blue is your left foot, orange is your right. Follow the order they light up.",LCUE,"Jog back beside the ladder and go again."]});
@@ -490,15 +530,20 @@ const QUOTES=[
 const quoteHTML=(n,tag)=>{const q=QUOTES[((n%QUOTES.length)+QUOTES.length)%QUOTES.length];return '<'+tag+' class="quote"'+(tag==="button"?' type="button" id="quote" aria-label="Show another quote"':'')+'><q>'+q[0]+'</q><cite>'+q[1]+(q[2]?' <span>· '+q[2]+'</span>':'')+'</cite></'+tag+'>'};
 
 /* ================= plan ================= */
-const START=new Date(Date.UTC(2026,10,11)),DAYS=28;
+/* Block 2 (Dec 9, 2026 - Jan 19, 2027): speed, agility and a 10% higher vertical, conditioning held by the games plus one shuttle day. Weeks run Wed-Tue. */
+const START=new Date(Date.UTC(2026,11,9)),DAYS=42,NW=6;
+const GAME="3–4 games is your normal now. Pace the first two; the last one, especially if it goes long, is where Saturday&rsquo;s shuttles pay off.";
+/* per week: snap/pogo/cmj/broad/sk/rdl/br/cf = [sets, reps]; spr, pa = reps; sh = [sets, reps, on s, off s]; sq = [sets, reps, squat jumps after each set] */
 const WEEK={
- 1:{label:"Week 1",goal:"Get through one full game on Nov 17, mostly by pacing smarter.",i1:{reps:8,work:30},i2:{blocks:3,min:4},run:{jog:3,sets:6},sq:2,rdl:2,game:"Aim for 1 full game. A 2nd only after sitting a full game and passing the checks.",gs:"Aim: 1 full game"},
- 2:{label:"Week 2",goal:"Finish a full game with something left. A 2nd game is optional after a full game&rsquo;s rest.",i1:{reps:10,work:30},i2:{blocks:3,min:5},run:{jog:4,sets:5},sq:3,rdl:2,game:"1 game; a 2nd is optional after sitting a full game. No 3rd, and no staying on after a win.",gs:"1 game, 2nd optional"},
- 3:{label:"Week 3 · Thanksgiving",goal:"Lighter on purpose. Keep the habit through the holiday.",i1:{reps:6,work:30},i2:{blocks:2,min:4},run:{jog:4,sets:4},sq:2,rdl:2,game:"1 game; a 2nd is optional after sitting a full game.",gs:"1 game, 2nd optional"},
- 4:{label:"Week 4",goal:"Up to two games on Dec 8, with a full game&rsquo;s rest between them.",i1:{reps:8,work:45},i2:{blocks:4,min:4},run:{jog:5,sets:5},sq:3,rdl:3,game:"Up to 2 games, sitting a full game between them. No back-to-back games yet, even after a win.",gs:"Up to 2 games"}
+ 1:{label:"Week 1 · Baseline",goal:"Test your vertical Thursday and learn to land quietly. Jump volume is low on purpose.",snap:[2,5],pogo:[2,10],cmj:[3,4],broad:[0,0],spr:4,sk:[2,3],pa:4,sh:[2,6,30,30],sq:[3,6,0],rdl:[3,6],br:[2,10],cf:[2,10],test:1,rim:0,co:60,game:GAME},
+ 2:{label:"Week 2 · Build",goal:"More jumps, first broad jumps, and squat jumps after each squat set.",snap:[2,5],pogo:[3,10],cmj:[4,4],broad:[3,2],spr:6,sk:[3,4],pa:6,sh:[2,8,30,30],sq:[3,5,3],rdl:[3,6],br:[3,10],cf:[3,10],test:0,rim:1,co:60,game:GAME+" Rim check tonight."},
+ 3:{label:"Week 3 · Christmas",goal:"Lighter on purpose for the holiday. Keep the habit; a skipped day costs nothing.",snap:[2,4],pogo:[2,10],cmj:[3,3],broad:[2,2],spr:4,sk:[2,3],pa:4,sh:[1,8,30,30],sq:[2,5,3],rdl:[2,6],br:[2,10],cf:[2,10],test:0,rim:0,co:70,game:"Holiday week. Play if the run is on; if not, take an easy 20-minute walk."},
+ 4:{label:"Week 4 · Retest",goal:"Retest Thursday (Dec 31), then build again.",snap:[2,5],pogo:[3,12],cmj:[4,4],broad:[3,3],spr:6,sk:[3,5],pa:6,sh:[3,6,30,30],sq:[4,5,3],rdl:[3,6],br:[3,8],cf:[3,12],test:1,rim:1,co:75,game:GAME+" Rim check tonight."},
+ 5:{label:"Week 5 · Peak",goal:"The hardest week: the most jumps and the densest shuttles.",snap:[2,5],pogo:[3,15],cmj:[4,4],broad:[3,3],spr:8,sk:[4,5],pa:8,sh:[3,6,30,20],sq:[4,4,3],rdl:[3,5],br:[3,8],cf:[3,12],test:0,rim:0,co:75,game:GAME},
+ 6:{label:"Week 6 · Final test",goal:"Less volume so your legs are fresh for the final test Thursday (Jan 14).",snap:[2,4],pogo:[2,12],cmj:[3,3],broad:[2,2],spr:5,sk:[2,4],pa:5,sh:[2,6,30,30],sq:[2,4,3],rdl:[2,5],br:[2,8],cf:[2,10],test:1,rim:1,co:75,game:GAME+" Rim check tonight."}
 };
-const TYPE={rec:{c:"var(--rest)",n:"Recovery"},i1:{c:"var(--run)",n:"Intervals"},str:{c:"var(--lift)",n:"Strength"},easy:{c:"var(--run)",n:"Easy run"},i2:{c:"var(--run)",n:"Intervals"},mon:{c:"var(--rest)",n:"Recovery"},game:{c:"var(--game)",n:"Game day"}};
-const ORDER=["rec","i1","str","easy","i2","mon","game"];
+const TYPE={rec:{c:"var(--rest)",n:"Recovery"},spd:{c:"var(--ladder)",n:"Speed + jumps"},str:{c:"var(--lift)",n:"Strength"},cond:{c:"var(--run)",n:"Conditioning"},agi:{c:"var(--ladder)",n:"Agility + jumps"},mon:{c:"var(--rest)",n:"Recovery"},game:{c:"var(--game)",n:"Game day"}};
+const ORDER=["rec","spd","str","cond","agi","mon","game"];
 const DW=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"],DL=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],MO=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
 const dateOf=i=>new Date(START.getTime()+i*864e5), iso=d=>d.toISOString().slice(0,10);
 const idxOf=s=>Math.round((Date.parse(s+"T00:00:00Z")-START.getTime())/864e5);
@@ -518,72 +563,78 @@ const PT={
  6:ex("#6 Scissor squat","2 × 10 / side","Your taught shallow stance, pain-free depth.",["scissor"],S(2,30,"10 each side",80)),
  7:ex("#7 Stork","2 × 10 / side","Long band at the basement beam. Check band and anchor first.",["stork"],S(2,30,"10 each side",80))
 };
+const LANDNOTE="Land on the driveway, carpet or a rubber mat, never the bare basement slab.";
+/* landings per week: snap-downs, pogo hops, jumps for height, broad jumps, squat jumps and skater bounds */
+function landings(w){const k=WEEK[w];return k.snap[0]*k.snap[1]+k.pogo[0]*k.pogo[1]+(k.test?Math.max(2,k.cmj[0]-1):k.cmj[0])*k.cmj[1]+(k.test?3:0)+k.broad[0]*k.broad[1]+k.sq[0]*k.sq[2]+k.sk[0]*k.sk[1]*2}
 /* Warm-up order: every stretch and exercise first, indoors. Walking and jogging come last, so you only go out the door once. */
 const MOB=()=>[
  ex("Calf raises + ankle rocks","1 min","Hold a wall if needed.",["calf"],T(60,2)),
  ex("Squats + hip hinges","1 min","Body weight, alternating, comfortable depth.",["squat","hinge"],T(60,2.5)),
  ex("Side steps + leg swings","1 min","Both directions, both legs.",["sidestep","swing"],T(60,2.5)),
  ex("Open / close the gate","1 min","Slow and controlled, both legs.",["gate"],T(60,2))];
-function ladderWarm(w){if(w<2)return [];const ds=["fwd","lat"],sg=[];ds.forEach(k=>{for(let r=1;r<=2;r++){sg.push({k:"work",t:20,l:DR[k].n+" · "+r+" of 2",m:"l"+k,i:4});sg.push({k:"rest",t:40,l:"Walk back and reset"})}});
- return [ex("Ladder warm-up","2 × 20 s each",ds.map(k=>DR[k].n).join(", then ")+". Easy rhythm, 40 s between.",ds.map(k=>"l"+k),G(sg))]}
-const CLOSEOUT=()=>X(ex("Closeout: accelerate to stop","4 reps","Like closing out on a shooter: 3–4 quick steps at about <b>60%</b>, chop your feet, stop low and balanced with a hand up. Walk back.",["stops"]),120);
+function ladderWarm(){const ds=["fwd","lat"],sg=[];ds.forEach(k=>{for(let r=1;r<=2;r++){sg.push({k:"work",t:20,l:DR[k].n+" · "+r+" of 2",m:"l"+k,i:4});sg.push({k:"rest",t:40,l:"Walk back and reset"})}});
+ return ex("Ladder warm-up","2 × 20 s each",ds.map(k=>DR[k].n).join(", then ")+". Easy rhythm, 40 s between.",ds.map(k=>"l"+k),G(sg))}
+const ROPE=w=>ex("Jump rope",w===1?"1 × 30 s":"2 × 30 s","Easy rhythm, small hops. No rope? Same hops without one.",["jrope"],S(w===1?1:2,30,"30 s easy",30));
+const CLOSEOUT=p=>X(ex("Closeout: accelerate to stop","4 reps","Like closing out on a shooter: 3–4 quick steps at about <b>"+p+"%</b>, chop your feet, stop low and balanced with a hand up. Walk back.",["stops"]),120);
 const CUTS=()=>ex("Shallow 45° cuts","2 each way","Like getting open or cutting off a driver: jog in, plant the outside foot, push off at 45°.",["cuts"]);
-function warmBlocks(w,indoor,stops){const inside=MOB().concat(ladderWarm(w));
+function warmBlocks(w,indoor){const inside=MOB().concat([ladderWarm(),ROPE(w)]);
  if(indoor)return [{title:"Warm-up",items:inside.concat([ex("Quick march in place","2 min","Knees up, arms pumping. Build to a light sweat.",["walk"],T(120,3))])}];
- const out=[ex("Brisk walk","2 min","Out the door. Build the pace.",["walk"],T(120,2)),ex("Very easy jog","1 min","Short, quick steps.",["jog"],T(60,3))];
- if(stops){out.push(CLOSEOUT());out.push(CUTS())}
+ const out=[ex("Brisk walk","2 min","Out the door. Build the pace.",["walk"],T(120,2)),ex("Very easy jog","1 min","Short, quick steps.",["jog"],T(60,3)),X(ex("Build-up runs","2 × 10 yd","About 70%, then 80%. Walk back.",["accel"]),60)];
  return [{title:"Warm-up · inside",sub:"All the stretching and exercises happen indoors first. Then you head out once.",items:inside},{title:"Warm-up · outside",items:out}]}
 const cool=(txt)=>({title:"Cool-down",items:[ex("Easy walk","3 min",txt||"Note your right-knee number.",["walk"],T(180,1.5))]});
 const PLANK2=()=>G([{k:"work",t:20,l:"Front plank",i:5},{k:"work",t:20,l:"Left side",i:5},{k:"work",t:20,l:"Right side",i:5},{k:"rest",t:30,l:"Rest"},{k:"work",t:20,l:"Front plank",i:5},{k:"work",t:20,l:"Left side",i:5},{k:"work",t:20,l:"Right side",i:5}]);
+const sxr=a=>a[0]+" × "+a[1];
 function session(i,indoor){
- const d=dateOf(i),w=Math.floor(i/7)+1,wk=WEEK[w],t=ORDER[i%7],lw=Math.max(2,w),s={i,type:t,date:d,w,wk,blocks:[],canIndoor:false,indoor:false};
- const thanks=iso(d)==="2026-11-26";
+ const d=dateOf(i),w=Math.floor(i/7)+1,wk=WEEK[w],t=ORDER[i%7],s={i,type:t,date:d,w,wk,blocks:[],canIndoor:false,indoor:false};
  const gate5=ex("Open / close the gate","5 each leg, each way","Slow, wall for balance.",["gate"]),calf10=ex("Calf raises","1 × 10","Slow up, slow down.",["calf"],S(1,0,"10 reps",30));
- if(t==="rec"){
-  if(w===1){s.title="Recovery after the game";s.why="Easy only. Your first game ended on conditioning, not the knee.";
-   s.blocks.push({title:"Mobility + bands",sub:"Inside first.",items:[gate5,calf10,PT[1],ex("#7 Stork","1 × 10 / side",PT[7].det,["stork"],S(1,0,"10 each side",80))]});
-   s.blocks.push({title:"Easy walk",items:[ex("Easy walk","15–20 min","Flat, talking pace.",["walk"],T(1050,2))]})}
-  else{s.title="Recovery + full PT";s.why="The day after a game: the full band routine at easy effort, then an easy walk to finish.";
-   s.blocks.push({title:"Familiar PT block",sub:"From your clinician&rsquo;s handout. About 30 s between sets.",items:[gate5,calf10,PT[1],PT[2],PT[3],PT[5],PT[6],PT[7]]});
-   s.blocks.push({title:"Easy walk",items:[ex("Easy walk","20 min","Flat, talking pace.",["walk"],T(1200,2))]})}
+ if(t==="rec"){s.title="Recovery + full PT";s.why="The day after games: the full band routine at easy effort, then an easy walk. No jumping today.";
+  s.blocks.push({title:"Familiar PT block",sub:"From your clinician&rsquo;s handout. About 30 s between sets.",items:[gate5,calf10,PT[1],PT[2],PT[3],PT[5],PT[6],PT[7]]});
+  s.blocks.push({title:"Easy walk",items:[ex("Easy walk","20 min","Flat, talking pace.",["walk"],T(1200,2))]});
   s.easier="#1 bridge 2 × 15, #7 stork 1 × 10 per side, then a 10-minute easy walk."}
- if(t==="i1"){const r=wk.i1;s.canIndoor=true;s.indoor=!!indoor;s.title=thanks?"Intervals 1 · Thanksgiving":"Intervals 1";
-  s.why=indoor?"Indoor version on the ladder. Clear about 20 ft of non-slip floor (basement slab or garage) and wear shoes.":(thanks?"Short one before the meal. A family walk after dinner is a bonus.":"Straight-line repeats on the sidewalk route. Walk the turns.");
-  warmBlocks(w,indoor,false).forEach(b=>s.blocks.push(b));
-  if(indoor){const ds=LW[lw],sg=[];for(let k=1;k<=r.reps;k++){const dk=ds[(k-1)%ds.length];sg.push({k:"work",t:r.work,l:DR[dk].n+" · rep "+k+" of "+r.reps,m:"l"+dk});if(k<r.reps)sg.push({k:"rest",t:60,l:"Walk it off"})}
-   s.blocks.push({title:"Ladder intervals",sub:"Go down the ladder with the drill, jog back beside it, repeat until the timer ends.",items:[ex("Ladder laps",r.reps+" × "+r.work+" s","<b>7/10</b>, rotating drills each rep, <b>60 s</b> walk between. If your feet get sloppy, slow down.",ds.map(k=>"l"+k),G(sg))]})}
-  else{const sg=[];for(let k=1;k<=r.reps;k++){sg.push({k:"work",t:r.work,l:"Hard · rep "+k+" of "+r.reps});if(k<r.reps)sg.push({k:"rest",t:60,l:"Walk or easy jog",m:"walk"})}
-   s.blocks.push({title:"Hard repeats",items:[ex("Hard run",r.reps+" × "+r.work+" s","<b>7/10</b>: fast but smooth. <b>60 s</b> walk or easy jog after each. The last rep should match the first; if it can&rsquo;t, stop there.",["run"],G(sg))]})}
-  s.blocks.push(cool());s.easier="Warm-up, then "+Math.max(4,r.reps-4)+" × 30 s hard with 60 s walks, then 3 minutes easy."}
- if(t==="str"){s.title="Strength A + bands";s.why="Your one full leg-strength day. End every set with reps left: 3–4 for legs, 2–3 for upper body."+(w===3?" Same weights as week 2.":"");
+ if(t==="spd"){s.canIndoor=true;s.indoor=!!indoor;const test=!!wk.test;s.title=test?"Speed + jumps · vertical test":"Speed + jumps";
+  s.why=(indoor?"Indoor version: same jumps on carpet or a mat, ladder fast feet instead of sprints, no broad jumps.":"Freshest legs of the week. Jumps and sprints only work at full effort, so rest fully and stop when you slow down.")+(test?" Test first, while you&rsquo;re fresh.":"");
+  warmBlocks(w,indoor).forEach(b=>s.blocks.push(b));
+  if(test)s.blocks.push({title:"Vertical test",sub:"Outside wall with at least 11 ft clear. Send Claude your standing reach and best touch.",items:[ex("Vertical jump test","Reach + 3 jumps","Standing reach, then 3 standstill jumps 60 s apart. Vertical = best touch − reach. Target = that × 1.10.",["vtest"],S(3,60,"1 test jump",15))]});
+  const cs=(test?Math.max(2,wk.cmj[0]-1):wk.cmj[0])+(indoor&&wk.broad[0]?1:0),cr=wk.cmj[1];
+  const jumps=[ex("Snap-down to stick",sxr(wk.snap),"Arms up, snap down into a quarter squat, freeze 2 s. Quiet feet.",["snap"],S(wk.snap[0],30,wk.snap[1]+" reps",30)),
+   ex("Pogo hops",sxr(wk.pogo),"Quick, stiff-ankle hops. Off the ground fast. <b>60 s</b> rest.",["pogo"],S(wk.pogo[0],60,wk.pogo[1]+" hops",15)),
+   ex("Jump for height",cs+" × "+cr,"Max effort each rep. Stick the landing, walk 20–30 s between jumps, <b>90 s</b> between sets.",["cmj"],S(cs,90,cr+" jumps, full reset",cr*25))];
+  if(!indoor&&wk.broad[0])jumps.push(ex("Broad jump",sxr(wk.broad),"Jump out, stick it, walk back. <b>90 s</b> between sets.",["broad"],S(wk.broad[0],90,wk.broad[1]+" jumps",wk.broad[1]*25)));
+  s.blocks.push({title:"Jumps",sub:LANDNOTE,items:jumps});
+  if(indoor){const sg=[];for(let k=1;k<=wk.spr;k++){sg.push({k:"work",t:10,l:"Fast feet · "+k+" of "+wk.spr,m:k%2?"lfwd":"linout",i:7.5});if(k<wk.spr)sg.push({k:"rest",t:40,l:"Walk back"})}
+   s.blocks.push({title:"Fast feet",items:[ex("Ladder: fast feet",wk.spr+" × 10 s","As fast as clean feet allow: one foot per box, then in-in out-out. Walk back.",["lfwd","linout"],G(sg))]})}
+  else s.blocks.push({title:"Sprints",sub:"Driveway or sidewalk, dry pavement only.",items:[ex("10-yard sprint",wk.spr+" reps","All-out first 3 steps, run through the cone, walk back. <b>45–60 s</b> rest.",["accel"],S(wk.spr,50,"1 sprint",12))]});
+  s.blocks.push(cool());s.easier="Warm-up, 2 × 3 jumps for height, 3 sprints (or 3 × 10 s fast feet). Stop there."}
+ if(t==="str"){s.title="Strength: power";s.why="Heavier squats with a fast way up, then a few jumps while your legs are switched on. End every set with 2–3 good reps left."+(w===3?" Holiday week: fewer sets.":"");
   s.blocks.push({title:"Warm-up",items:MOB().concat([ex("Quick march in place","2 min","Knees up, arms pumping.",["walk"],T(120,3))])});
-  s.blocks.push({title:"Lifts",sub:"From your 2025 program, at lower volume. Start at the low end of each weight. Go up when you hit the top of the rep range with reps to spare.",items:[
-   ex("DB squat (kettlebell)",wk.sq+" × 8–10","Held at the chest. <b>90 s</b> rest. 6/10 effort.",["kbsquat"],S(wk.sq,90,"8–10 reps",40),"25-lb KB, then the 40-lb KB"),
-   ex("Dumbbell RDL",wk.rdl+" × 8–10","In place of your old hamstring curls. <b>90 s</b> rest.",["rdl"],S(wk.rdl,90,"8–10 reps",45),"25–40 lb · 50 lb later"),
-   ex("Superset: bench press → one-arm row","2 rounds","On the bench for full range. Press <b>8–12</b>, then row <b>8–10 per side</b>. <b>60–75 s</b> after the pair.",["press","row"],S(2,70,"press 8–12, row 8–10 / side",150),"Press 25–40 lb each · row 30–40 lb"),
-   ex("Calf raises (weighted)","2 × 12–15","One dumbbell at your side, other hand on a wall. Slow up, slow down. 45 s rest.",["calfdb"],S(2,45,"12–15 reps",50),"40–50 lb"),
+  const q=wk.sq,j=q[2];
+  s.blocks.push({title:"Lifts",sub:"Heavier than block 1, fewer reps. Move the weight fast on the way up.",items:[
+   ex(j?"Goblet squat → 3 squat jumps":"Goblet squat",q[0]+" × "+q[1]+(j?" + 3 jumps":""),"Lower in 2 s, stand up fast."+(j?" Within 20 s, 3 jumps with no weight.":"")+" <b>2 min</b> rest.",j?["powsq","sqjump"]:["powsq"],S(q[0],120,q[1]+" reps"+(j?" + 3 jumps":""),j?55:35),"40-lb KB · 50-lb DB by one end when 6 feel easy"),
+   ex("Dumbbell RDL",sxr(wk.rdl),"Hips back, 2 s down, stand up with intent. <b>90 s</b> rest.",["rdl"],S(wk.rdl[0],90,wk.rdl[1]+" reps",40),"2 × 40 lb, or the 50 held by the ends"),
+   ex("Bridge with a dumbbell",sxr(wk.br),"Squeeze 1 s at the top, 2 s down. <b>60 s</b> rest.",["dbbridge"],S(wk.br[0],60,wk.br[1]+" reps",40),"40–50 lb on the hips"),
+   ex("Single-leg calf raise",sxr(wk.cf)+" / side","Hand on a wall, pause at the top, 2–3 s down. <b>45 s</b> rest.",["slcalf"],S(wk.cf[0],45,wk.cf[1]+" each side",60),"25–40 lb"),
    ex("Plank series","2 rounds","20 s front, 20 s left, 20 s right. 30 s between rounds.",["plank"],PLANK2())]});
   s.blocks.push({title:"PT bands",items:[PT[1],PT[5],PT[7]]});
-  s.easier="Warm-up, DB squat 2 × 8, one round of press and row, #1 bridge 2 × 20."}
- if(t==="easy"){const r=wk.run;s.canIndoor=true;s.indoor=!!indoor;s.title="Easy run";
-  s.why=indoor?"Indoor version: relaxed ladder laps broken up with marching. Same time, same easy effort.":"Base-building. If you can&rsquo;t talk in full sentences, slow down. It should feel too easy.";
-  warmBlocks(w,indoor,false).forEach(b=>s.blocks.push(b));const sg=[];
-  if(indoor){const n=Math.round(r.sets*(r.jog+1)/3);for(let k=1;k<=n;k++){sg.push({k:"work",t:120,l:"Easy ladder laps · "+k+" of "+n,m:["lfwd","llat","ltwo"][k%3],i:3.5});sg.push({k:"rest",t:60,l:"March in place",m:"walk",i:2})}
-   s.blocks.push({title:"Easy circuit",items:[ex("Ladder laps + march",n+" × (2 min + 1 min)","<b>3–4/10</b>: smooth and relaxed, talking pace. This is time on your feet, not speed.",["lfwd","llat","ltwo"],G(sg))]})}
-  else{for(let k=1;k<=r.sets;k++){sg.push({k:"work",t:r.jog*60,l:"Easy jog · "+k+" of "+r.sets,i:3.5});sg.push({k:"rest",t:60,l:"Walk",m:"walk",i:2})}
-   s.blocks.push({title:"Easy run",items:[ex("Jog / walk","Jog "+r.jog+" min · walk 1 min × "+r.sets,"<b>3–4/10</b>, talking pace. Sidewalk route, walk the turns.",["jog"],G(sg))]})}
-  s.blocks.push(cool(""));s.easier="15 minutes: jog 2 min, walk 1 min, five times."}
- if(t==="i2"){const b=wk.i2;s.canIndoor=true;s.indoor=!!indoor;s.title="Intervals 2 + upper body";
-  s.why=indoor?"Indoor version: fast feet on the ladder, then march. Then upper body only.":"Built like a game: a quick burst, then a jog, every minute. Then upper body only: no leg lifting before Tuesday.";
-  warmBlocks(w,indoor,!indoor&&w>=2).forEach(x=>s.blocks.push(x));const sg=[];
-  for(let k=1;k<=b.blocks;k++){for(let m=1;m<=b.min;m++){sg.push({k:"work",t:15,l:(indoor?"Fast feet":"Fast")+" · block "+k+", min "+m,m:indoor?(m%2?"lfwd":"linout"):"run",i:7.5});sg.push({k:"rest",t:45,l:indoor?"March in place":"Easy jog",m:indoor?"walk":"jog",i:3})}if(k<b.blocks)sg.push({k:"rest",t:120,l:"Walk between blocks",m:"walk"})}
-  s.blocks.push({title:"Game-shaped blocks",items:[ex(indoor?"Fast feet / march":"Fast / easy jog",b.blocks+" × "+b.min+" min",indoor?"Every minute: <b>15 s</b> quick-feet ladder laps, <b>45 s</b> march in place. <b>2 min</b> walk between blocks.":"Every minute: <b>15 s fast</b> (about 80%) + <b>45 s easy jog</b>. <b>2 min</b> walk between blocks.",indoor?["lfwd","linout"]:["fast","jog"],G(sg))]});
-  s.blocks.push(cool("Breathing should settle within about 2 minutes."));
+  s.easier="Warm-up, goblet squat 2 × 5, RDL 2 × 6, #1 bridge 2 × 20."}
+ if(t==="cond"){s.canIndoor=true;s.indoor=!!indoor;const h=wk.sh;s.title="Conditioning: shuttles";
+  s.why=indoor?"Indoor version: down the ladder, shuffle back, same work and rest times.":"The extra-time fix: hard 30-second efforts with short rests, the way a long game feels.";
+  warmBlocks(w,indoor).forEach(b=>s.blocks.push(b));const sg=[];
+  for(let a=1;a<=h[0];a++){for(let r=1;r<=h[1];r++){sg.push({k:"work",t:h[2],l:(indoor?"Ladder + shuffle":"Shuttle")+" · set "+a+", rep "+r,m:indoor?"shuttlein":"shuttle",i:7.5});if(r<h[1])sg.push({k:"rest",t:h[3],l:"Walk",m:"walk",i:2})}if(a<h[0])sg.push({k:"rest",t:120,l:"Walk between sets",m:"walk"})}
+  s.blocks.push({title:"Shuttles",items:[ex(indoor?"Ladder down, shuffle back":"Shuttle runs",h[0]+" × "+h[1]+" × "+h[2]+" s","<b>"+h[2]+" s on, "+h[3]+" s walk</b>"+(h[0]>1?", <b>2 min</b> between sets":"")+". About 7–8/10.",[indoor?"shuttlein":"shuttle"],G(sg))]});
+  s.blocks.push(cool("Breathing should settle within about 2 minutes."));s.easier="Warm-up, then 1 set of 6 × 30 s with 30 s walks."}
+ if(t==="agi"){s.canIndoor=true;s.indoor=!!indoor;s.title="Agility + jumps + upper body";
+  s.why=indoor?"Indoor version: skater bounds on carpet or a mat, ladder patterns and short shuffles instead of the shuttle. Then upper body.":"Sideways power and changes of direction: bounds, shuttles, closeouts and cuts. Then upper body inside.";
+  warmBlocks(w,indoor).forEach(b=>s.blocks.push(b));
+  const sk=ex("Skater bounds",sxr(wk.sk)+" / side","Stick each landing 2 s. Short and quiet before long. <b>60 s</b> rest.",["skater"],S(wk.sk[0],60,wk.sk[1]+" each side",wk.sk[1]*10));
+  if(indoor){const lg=[];["inout","ickey"].forEach(k=>{for(let r=1;r<=2;r++){lg.push({k:"work",t:20,l:DR[k].n+" · "+r+" of 2",m:"l"+k,i:6});lg.push({k:"rest",t:40,l:"Walk back"})}});
+   const sh=[];for(let k=1;k<=wk.pa;k++){sh.push({k:"work",t:10,l:"Shuffle and touch · "+k+" of "+wk.pa,m:"sidestep",i:7});if(k<wk.pa)sh.push({k:"rest",t:40,l:"Rest"})}
+   s.blocks.push({title:"Agility",sub:LANDNOTE,items:[sk,ex("Ladder: in-in out-out + Ickey","2 × 20 s each","Quick and clean. 40 s between.",["linout","lickey"],G(lg)),ex("Lateral shuffle and touch",wk.pa+" × 10 s","Three big shuffles each way, touch the floor at each end. Stay low.",["sidestep"],G(sh))]})}
+  else s.blocks.push({title:"Agility",sub:LANDNOTE,items:[sk,ex("Pro-agility shuttle",wk.pa+" reps","Cones 4 yd apart. Stay low through the turns. Walk back, <b>45 s</b> rest.",["proag"],S(wk.pa,45,"1 rep",10)),CLOSEOUT(wk.co),CUTS()]});
   s.blocks.push({title:indoor?"Upper body + plank":"Back inside: upper body + plank",sub:"From your 2025 push and pull days.",items:[
    ex("Superset: bench press → incline row","2 rounds","Press <b>8–12</b> on the flat bench, then incline row <b>8–10</b> with a 2 s hold at the top. <b>60 s</b> after the pair.",["press","irow"],S(2,60,"press 8–12, row 8–10",110),"Press 25–40 lb each · row 25–35 lb each"),
    ex("Plank series","1 round","20 s front, 20 s left, 20 s right.",["plank"],G([{k:"work",t:20,l:"Front plank",i:5},{k:"work",t:20,l:"Left side",i:5},{k:"work",t:20,l:"Right side",i:5}])),PT[1],PT[7]]});
-  s.easier="Warm-up, 2 blocks × 3 minutes, then one round of the press and row."}
- if(t==="mon"){s.title="Recovery";s.why="Fresh legs for tomorrow. No tiring leg work today.";
+  s.easier="Warm-up, 2 × 3 skater bounds a side, 3 pro-agility reps, one round of press and row."}
+ if(t==="mon"){s.title="Recovery";s.why="Fresh legs for tomorrow. No jumping and no tiring leg work today.";
   s.blocks.push({title:"Easy recovery",sub:"Mobility inside first, walk last.",items:[ex("Open / close the gate","5 each leg, each way","",["gate"]),ex("Calf raises","1 × 10","",["calf"],S(1,0,"10 reps",30)),X(ex("Foam roll (optional)","3–5 min","Quads, calves, glutes.",["foam"]),240),ex("Easy walk","15–20 min","Flat, talking pace.",["walk"],T(1050,2))]});
   s.easier="A 10-minute walk is plenty."}
  if(t==="game"){s.title="Game day";s.why=wk.game;
@@ -592,12 +643,14 @@ function session(i,indoor){
    ex("Late lunch","Your main meal","Familiar carbs plus protein: rice or pasta, chicken, a sandwich. Go easy on grease and fiber."),
    ex("No dinner","Before the game","You play on the late lunch. If you feel flat by game time, half a banana on the way is the fix."),
    ex("Water","Heavy, all day","Front-load it. Taper in the last hour so it isn&rsquo;t sloshing at tip-off."),
-   ex("Electrolytes","At home, before you leave","One serving in water when you get home, before you head to the gym."),
+   ex("Electrolytes","At home, before you leave","One serving in water when you get home, before you head to the gym. With 3–4 games, bring a second serving for the bench."),
    ex("Creatine","5 g","Same as every day, any time."),
    ex("After the game","Shake, then a real meal","Protein shake when you get home, then a normal meal with carbs. Keep drinking water.")]});
   s.blocks.push({title:"At home, before you leave",grp:"pm",sub:"All the stretching here, then the walk. About 10 minutes.",items:MOB().concat([ex("Brisk walk","5 min","Around the block or the house. Arrive warm.",["walk"],T(300,2.5))])});
-  s.blocks.push({title:"At the gym",grp:"pm",sub:"Mostly a ball in your hands.",items:[ex("Quick stretch (optional)","1–2 min","Leg swings and a few open / close the gates if you&rsquo;ve stiffened up on the drive.",["swing","gate"]),ex("Shooting + layups","6–8 min","Form shots in close, then mid-range, then layups. Build to game speed for the last minute. Anything feels off: don&rsquo;t play.",["shoot"],T(420,4))]});
-  s.blocks.push({title:"During the game",np:1,items:[ex("Pace yourself","Every game","Jog back on defense when the ball&rsquo;s turned over at half court. Rest on every dead ball. Don&rsquo;t sprint every possession."),ex("Sit out early for","Any game","Knee discomfort, a limp or guarding, landings that feel unsteady, or breathing you can&rsquo;t control."),ex("Game 2",w===1?"Only if fresh":"Optional","Only after sitting a full game; re-warm 2–3 minutes. Knee under 4, moving normally, breathing settled. Unsure means done.")]});
+  const gym=[ex("Quick stretch (optional)","1–2 min","Leg swings and a few open / close the gates if you&rsquo;ve stiffened up on the drive.",["swing","gate"]),ex("Shooting + layups","6–8 min","Form shots in close, then mid-range, then layups. Build to game speed for the last minute. Anything feels off: don&rsquo;t play.",["shoot"],T(420,4))];
+  if(wk.rim)gym.push(X(ex("Rim check","3 jumps","Three running jumps at the rim, 30–60 s apart. Note the highest part of your hand that touched.",["rim"]),120));
+  s.blocks.push({title:"At the gym",grp:"pm",sub:"Mostly a ball in your hands.",items:gym});
+  s.blocks.push({title:"During the games",np:1,items:[ex("Pace yourself","Every game","Jog back on defense when the ball&rsquo;s turned over at half court. Rest on every dead ball. Don&rsquo;t sprint every possession."),ex("Between games","Every break","Walk, sip water, stay loose. Sitting cold for a full game? Re-warm for 2 minutes before you go back on."),ex("Call it a night for","Any game","Knee discomfort, a limp or guarding, landings that feel unsteady, or breathing you can&rsquo;t control.")]});
   s.blocks.push({title:"After",np:1,items:[ex("Cool-down","5–10 min","Easy walk. Note games, minutes, and your knee number after and at bedtime.")]});
   s.easier="Not playing tonight? Do the morning bands and take an easy 20-minute walk."}
  s.ball=t==="game"?"Optional 5 min, stationary":(t==="rec"||t==="mon"?"5–15 min, stationary":"5–15 min, any time");
@@ -605,15 +658,15 @@ function session(i,indoor){
  s.secs=s.steps.reduce((a,e)=>a+stepDur(e),0);s.time=t==="game"?"Tip-off 8 PM":"≈ "+Math.round(s.secs/60)+" min";
  return s}
 function stepDur(e){if(e.est)return e.est;const p=e.p;if(!p)return 90;if(p.t)return p.t;if(p.segs)return p.segs.reduce((a,x)=>a+x.t,0);return p.sets*(p.work||45)+Math.max(0,p.sets-1)*p.rest}
-function summary(i){const d=dateOf(i),w=Math.floor(i/7)+1,wk=WEEK[w],t=ORDER[i%7];
- return {rec:w===1?"Bands + walk":"Full PT + walk 20 min",i1:wk.i1.reps+" × ("+wk.i1.work+" s hard / 60 s easy)"+(iso(d)==="2026-11-26"?", before the meal":""),str:"Squat "+wk.sq+" sets, RDL "+wk.rdl+", bench + row, calves, plank, bands",easy:"Jog "+wk.run.jog+" / walk 1 × "+wk.run.sets,i2:wk.i2.blocks+" blocks × "+wk.i2.min+" min (15 s fast / 45 s jog) + upper",mon:"Mobility + easy walk 15–20 min",game:"AM bands · "+wk.gs}[t]}
+function summary(i){const w=Math.floor(i/7)+1,wk=WEEK[w],t=ORDER[i%7];
+ return {rec:"Full PT + walk 20 min",spd:(wk.test?"Vertical test · ":"")+"jumps "+sxr(wk.cmj)+", pogo, "+wk.spr+" sprints",str:"Goblet squat "+sxr(wk.sq)+(wk.sq[2]?" + jumps":"")+", RDL, bridge, calves, plank, bands",cond:"Shuttles "+wk.sh[0]+" × "+wk.sh[1]+" ("+wk.sh[2]+" on / "+wk.sh[3]+" off)",agi:"Skater bounds, pro-agility × "+wk.pa+", closeouts + upper",mon:"Mobility + easy walk",game:"3–4 games"+(wk.rim?" · rim check":"")}[t]}
 /* daily fuel: his creatine plan plus plain, familiar nutrition notes */
-function fuelRows(s){const t=s.type,run=t==="i1"||t==="i2"||t==="easy",lift=t==="str";
+function fuelRows(s){const t=s.type,run=t==="spd"||t==="cond"||t==="agi",lift=t==="str";
  return [
   ex("Creatine","5 g","Once a day, any time, rest days too. Missed a day? Just take today&rsquo;s. No doubling up."),
   ex("Protein","Every meal","About 0.7–1 g per pound of body weight across the day. A palm-size serving at each meal covers most of it; a shake fills the gap."),
-  ex("Protein shake",lift?"After lifting":run?"After the run":"Any time",lift?"Within an hour or two of the last set. 25–40 g.":run?"Within an hour or two, with some carbs: a banana, toast or cereal.":"On a recovery day it&rsquo;s just an easy way to hit your protein. 25–40 g."),
-  ex("Carbs",run?"Before you run":"With meals",run?"A small snack 1–2 hours before: banana, toast or oatmeal. Running on empty is why hard reps fall apart.":"Rice, potatoes, oats, fruit, bread. They refill your legs for the next hard day."),
+  ex("Protein shake",lift?"After lifting":run?"After training":"Any time",lift?"Within an hour or two of the last set. 25–40 g.":run?"Within an hour or two, with some carbs: a banana, toast or cereal.":"On a recovery day it&rsquo;s just an easy way to hit your protein. 25–40 g."),
+  ex("Carbs",run?"Before you train":"With meals",run?"A small snack 1–2 hours before: banana, toast or oatmeal. Jumps and sprints on an empty tank are where reps fall apart.":"Rice, potatoes, oats, fruit, bread. They refill your legs for the next hard day."),
   ex("Water","All day","Sip through the day; pale yellow is the target. Add a glass before and after you sweat.")]}
 
 /* ================= state ================= */
@@ -663,11 +716,11 @@ function renderWeek(){const w=Math.floor(sel/7)+1,wk=WEEK[w],base=(w-1)*7;
   h+='<button type="button" class="wkrow'+(i===sel?" sel":"")+'" data-i="'+i+'"><div class="d">'+DW[d.getUTCDay()]+'<span>'+d.getUTCDate()+'</span></div><div><div class="s"><i style="background:'+ty.c+'"></i>'+session(i).title+(done.has(iso(d))?' <em>✓</em>':'')+'</div><div class="x">'+summary(i)+'</div></div></button>'}
  $("#weekPane").innerHTML=h;
  $("#weekPane").querySelectorAll(".wkrow").forEach(b=>b.addEventListener("click",()=>{go(+b.dataset.i);setView("day");window.scrollTo(0,0)}))}
-function renderBlock(){let h='<h3>All 4 weeks</h3><div class="grid">'+["W","T","F","S","S","M","T"].map(x=>'<div class="h">'+x+'</div>').join("");
+function renderBlock(){let h='<h3>All '+NW+' weeks</h3><div class="grid">'+["W","T","F","S","S","M","T"].map(x=>'<div class="h">'+x+'</div>').join("");
  for(let i=0;i<DAYS;i++){const d=dateOf(i),t=ORDER[i%7];h+='<button type="button" class="cell'+(t==="game"?" game":"")+(i===sel?" sel":"")+(i===todayIdx?" today":"")+(done.has(iso(d))?" done":"")+'" data-i="'+i+'" aria-label="'+MO[d.getUTCMonth()]+" "+d.getUTCDate()+", "+TYPE[t].n+'">'+d.getUTCDate()+'<i style="background:'+TYPE[t].c+'"></i></button>'}
- h+='</div><div class="legend"><span><i style="background:var(--run)"></i>Run</span><span><i style="background:var(--lift)"></i>Strength</span><span><i style="background:var(--rest)"></i>Recovery</span><span><i style="background:var(--accent)"></i>Game</span></div>';
- const hard=[1,2,3,4].map(w=>(WEEK[w].i1.reps*WEEK[w].i1.work+WEEK[w].i2.blocks*WEEK[w].i2.min*15)/60),mx=Math.max.apply(null,hard);
- h+='<h3 style="margin-top:18px">Hard running per week</h3><p class="goal">Minutes at 7/10 or faster. Week 3 dips for Thanksgiving, then week 4 is the peak.</p><div class="bars">'+hard.map((v,n)=>'<div><span>'+(Math.round(v*10)/10)+' min</span><b style="height:'+Math.round(v/mx*56)+'px"></b><small>Wk '+(n+1)+'</small></div>').join("")+'</div>';
+ h+='</div><div class="legend"><span><i style="background:var(--ladder)"></i>Speed + jumps</span><span><i style="background:var(--run)"></i>Conditioning</span><span><i style="background:var(--lift)"></i>Strength</span><span><i style="background:var(--rest)"></i>Recovery</span><span><i style="background:var(--accent)"></i>Game</span></div>';
+ const lj=[];for(let w=1;w<=NW;w++)lj.push(landings(w));const mx=Math.max.apply(null,lj);
+ h+='<h3 style="margin-top:18px">Jump landings per week</h3><p class="goal">Hops, jumps and bounds outside the games. Week 3 dips for Christmas, week 5 peaks, week 6 drops so you test fresh.</p><div class="bars">'+lj.map((v,n)=>'<div><span>'+v+'</span><b style="height:'+Math.round(v/mx*56)+'px"></b><small>Wk '+(n+1)+'</small></div>').join("")+'</div>';
  $("#blockPane").innerHTML=h;
  $("#blockPane").querySelectorAll(".cell").forEach(b=>b.addEventListener("click",()=>{go(+b.dataset.i);setView("day");window.scrollTo(0,0)}))}
 function renderStrip(){const w=Math.floor(sel/7)+1,base=(w-1)*7,a=dateOf(base),b=dateOf(base+6);
@@ -675,7 +728,7 @@ function renderStrip(){const w=Math.floor(sel/7)+1,base=(w-1)*7,a=dateOf(base),b
  let h="";for(let k=0;k<7;k++){const i=base+k,d=dateOf(i),ty=TYPE[ORDER[k]];
   h+='<button type="button" class="day'+(i===sel?" sel":"")+(i===todayIdx?" today":"")+(done.has(iso(d))?" done":"")+'" data-i="'+i+'" aria-pressed="'+(i===sel)+'"><div class="dw">'+DW[d.getUTCDay()]+'</div><div class="dn">'+d.getUTCDate()+'</div><i class="dot" style="background:'+ty.c+'"></i></button>'}
  $("#strip").innerHTML=h;$("#strip").querySelectorAll(".day").forEach(b=>b.addEventListener("click",()=>{go(+b.dataset.i);setView("day")}));
- $("#prevWk").disabled=w===1;$("#nextWk").disabled=w===4}
+ $("#prevWk").disabled=w===1;$("#nextWk").disabled=w===NW}
 function paintMarks(){renderStrip();renderWeek();renderBlock();const b=$("#doneBtn");if(b){const on=done.has(iso(dateOf(sel)));b.classList.toggle("on",on);b.textContent=on?"Done ✓":"Mark done"}}
 function countdown(){const c=chi();todayIdx=idxOf(c.iso);let g=-1;for(let i=Math.max(0,todayIdx);i<DAYS;i++)if(ORDER[i%7]==="game"){g=i;break}
  let t="";if(todayIdx>=DAYS||g<0)t="Block complete";else if(g===todayIdx){const m=20*60-(c.h*60+c.m);t=m>0?"Tip-off in <b>"+(m>=60?Math.floor(m/60)+" h ":"")+(m%60)+" min</b>":"<b>Game night is on</b>"}else{const n=g-Math.max(todayIdx,0);t="Game night "+(n===1&&todayIdx>=0?"<b>tomorrow</b>":"in <b>"+(g-todayIdx)+" days</b>")}
