@@ -75,10 +75,41 @@ header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background
 .seg button{flex:1;border:0;background:none;color:var(--muted);font:600 14px var(--font-body);padding:8px;border-radius:999px;cursor:pointer}
 .seg button.on{background:var(--surface);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.15)}
 main .wrap{padding-block:18px 40px;display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:24px;align-items:start}
-aside{display:grid;gap:22px;position:sticky;top:calc(env(safe-area-inset-top,0px) + 176px)}
-@media (max-width:860px){main .wrap{grid-template-columns:minmax(0,1fr)} aside{position:static} .seg{display:flex}
-  body[data-view="day"] aside{display:none} body[data-view="week"] #dayCol,body[data-view="block"] #dayCol{display:none}
-  body[data-view="week"] #blockPane{display:none} body[data-view="block"] #weekPane{display:none}}
+aside{display:grid;gap:22px;position:sticky;top:calc(env(safe-area-inset-top,0px) + 176px);max-height:calc(100vh - 190px);overflow-y:auto}
+@media (max-width:860px){main .wrap{grid-template-columns:minmax(0,1fr)} aside{position:static;max-height:none;overflow:visible} .seg{display:flex}
+  body[data-view="day"] aside{display:none} body[data-view="week"] #dayCol,body[data-view="block"] #dayCol,body[data-view="goals"] #dayCol{display:none}
+  body[data-view="week"] #blockPane,body[data-view="week"] #goalPane,body[data-view="block"] #weekPane,body[data-view="block"] #goalPane,body[data-view="goals"] #weekPane,body[data-view="goals"] #blockPane{display:none}}
+/* goals + tests */
+.gnext{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;text-align:left;border:1px solid var(--accent);background:var(--surface);border-radius:14px;padding:10px 14px;margin:0 0 14px;cursor:pointer}
+.gnext small{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:600}
+.gnext b{font-weight:600}
+.gnext em{font-style:normal;font-weight:600;color:var(--accent-ink);white-space:nowrap}
+.gstats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;background:var(--hero);color:var(--hero-ink);border-radius:14px;padding:16px 8px 12px;text-align:center;margin:8px 0 0}
+.gstats b{display:block;font:700 36px/1 var(--font-display);font-variant-numeric:tabular-nums;white-space:nowrap}
+.gstats b small{font-size:14px;font-weight:600;color:var(--hero-muted);margin-left:3px}
+.gstats span{display:block;margin-top:4px;font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--hero-muted);font-weight:600}
+.gstats .tg b{color:var(--game)}
+.gbar{height:10px;border-radius:5px;background:var(--line);overflow:hidden;margin:10px 0 4px}
+.gbar i{display:block;height:100%;width:0;background:var(--accent);border-radius:5px}
+.gcap{display:flex;justify-content:space-between;gap:10px;font-size:12.5px;color:var(--muted);font-weight:600;margin-bottom:8px}
+.trow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 10px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+.trow .when{font-weight:600}
+.trow .when small{display:block;font-weight:500;color:var(--muted);font-size:13px}
+.trow .res{font:700 22px/1 var(--font-display);color:var(--accent-ink);font-variant-numeric:tabular-nums;white-space:nowrap}
+.trow .ins,.trow .chips{grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap}
+.fld{flex:1 1 130px;display:flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:0 10px;min-height:44px;cursor:text}
+.fld:focus-within{border-color:var(--accent)}
+.fld span,.fld em{font-size:12.5px;color:var(--muted);font-weight:600;font-style:normal;white-space:nowrap}
+.fld input{flex:1;min-width:0;width:100%;border:0;background:none;color:var(--ink);font:600 16px var(--font-body);text-align:right;padding:8px 0;outline:0;font-variant-numeric:tabular-nums}
+.fld input::placeholder{color:var(--muted);opacity:.6}
+.chips{gap:6px!important}
+.chip{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:8px 12px;font:600 13px/1 var(--font-body);cursor:pointer;min-height:38px}
+.chip.on{background:var(--accent);border-color:var(--accent);color:#fff}
+:root[data-hp="dark"] .chip.on{color:#1a1206}
+.hand{background:var(--bg);border:1px solid var(--line);border-radius:12px;margin:8px 0 2px;padding:8px 6px 0}
+.hand svg{display:block;width:100%;height:auto}
+.gnote{border-top:1px solid var(--line);padding-top:10px;margin:0!important}
+.lnk{background:none;border:0;padding:0;color:var(--accent-ink);font:600 14px var(--font-body);text-decoration:underline;cursor:pointer}
 /* hero */
 .hero{background:var(--hero);color:var(--hero-ink);border-radius:18px;padding:18px 18px 16px;margin-bottom:14px;display:grid;gap:10px;position:relative;overflow:hidden}
 .hero .court{position:absolute;right:-70px;top:-70px;width:260px;height:260px;opacity:.5;pointer-events:none}
@@ -220,13 +251,14 @@ footer{color:var(--muted);font-size:13px;padding-block:0 32px}
       <button type="button" data-v="day" class="on">Day</button>
       <button type="button" data-v="week">Week</button>
       <button type="button" data-v="block">6 weeks</button>
+      <button type="button" data-v="goals">Goals</button>
     </div>
   </div>
 </header>
 <main>
   <div class="wrap">
     <section id="dayCol"></section>
-    <aside><div class="pane" id="weekPane"></div><div class="pane" id="blockPane"></div></aside>
+    <aside><div class="pane" id="weekPane"></div><div class="pane" id="blockPane"></div><div class="pane" id="goalPane"></div></aside>
   </div>
 </main>
 <div class="wrap"><footer>Return to Hoops · Block 2: speed, agility and vertical · Dec 9, 2026 – Jan 19, 2027 · Built around your dumbbells, kettlebells, bench, bands, ladder, cones and the driveway. Jumps land on the driveway, carpet or a mat, never the bare slab. Tap any row to see the move, why it&rsquo;s there, and how to do it. <i>Ad majorem Dei gloriam.</i></footer></div>
@@ -471,7 +503,7 @@ const M={
  proag:{n:"Pro-agility shuttle",a:"proag",why:"Sprint, plant, change direction: the move you make on every closeout and help-side rotation.",how:["Three cones in a line, 4 yards (12 ft) apart. Start at the middle one.","Sprint right and touch the line, sprint left past the middle and touch the far line, then sprint back through the middle.","Stay low through each turn and plant on your outside foot.","Walk it once first. Full rest between reps."]},
  shuttle:{n:"Shuttle runs",a:"shuttle",why:"Hard efforts with short rests are what a long last game asks of you. This is the fix for the extra-time fade.",how:["Two cones 20–25 ft apart on the driveway.","Run to the far cone, touch the line, run back. Keep going until the work time ends.","About 7–8 out of 10: hard, but you could hold it for every rep.","Walk during the rest. Plant and turn the way you would on a court."]},
  shuttlein:{n:"Ladder down, shuffle back",a:["L:fwd","sidestep"],why:"The indoor version of the shuttles: hard work, short rest, same clock.",how:["One foot per box down the ladder, as fast as clean feet allow.","Turn sideways and shuffle back beside the ladder. Don&rsquo;t cross your feet.","Repeat until the work time ends. Walk or march during the rest."]},
- vtest:{n:"Vertical jump test",a:"vtest",why:"Your baseline. Retest in weeks 4 and 6; the goal is 10% over your first number.",how:["Use an outside wall with at least 11 ft clear (garage or house siding). Chalk on your fingertips, or a strip of painter&rsquo;s tape and a marker.","Standing reach: side-on to the wall, feet flat, reach as high as you can with the wall-side hand. Mark it.","Three jumps from a standstill, 60 s apart: both feet, quick dip, arm swing, no step. Touch the wall at the top.","Your vertical = best touch minus standing reach. Your target = that number × 1.10.","Send Claude both numbers so they get logged."]},
+ vtest:{n:"Vertical jump test",a:"vtest",why:"Your baseline. Retest in weeks 4 and 6; the goal is 10% over your first number.",how:["Use an outside wall with at least 11 ft clear (garage or house siding). Chalk on your fingertips, or a strip of painter&rsquo;s tape and a marker.","Standing reach: side-on to the wall, feet flat, reach as high as you can with the wall-side hand. Mark it.","Three jumps from a standstill, 60 s apart: both feet, quick dip, arm swing, no step. Touch the wall at the top.","Your vertical = best touch minus standing reach. Your target = that number × 1.10.","Enter both numbers in the Goals tab; it works out your vertical and your target."]},
  rim:{n:"Rim check",a:null,why:"Your real-world measure. On Dec 8 you touched the rim to your first knuckle.",how:["After your court warm-up, take 3 running jumps at the rim, 30–60 s apart.","Note the highest part of your hand that touched: fingertips, first knuckle, second knuckle, palm or wrist.","Three jumps only. Save the rest for the games."]},
  powsq:{n:"Goblet squat, fast up",a:"kbsquat",feel:"quads and glutes",why:"Heavier squats with a fast way up build the force behind your jump.",how:["Hold the 40-lb kettlebell, or the 50-lb dumbbell by one end, at your chest.","Lower under control for about 2 seconds to your normal depth.","Stand up as fast as you can. End each set with 2–3 good reps left."]},
  sqjump:{n:"Squat jumps",a:"cmj",why:"A few jumps right after a heavy set teach your legs to turn strength into speed. Pairing lifting with jumping tends to beat either one alone.",how:["Within 20 s of setting the weight down, do 3 jumps with no weight.","Quick dip, arm swing, jump high, land soft and stick it.","Full reset between jumps. Then rest the full 2 minutes before the next squat set."]},
@@ -594,7 +626,7 @@ function session(i,indoor){
  if(t==="spd"){s.canIndoor=true;s.indoor=!!indoor;const test=!!wk.test;s.title=test?"Speed + jumps · vertical test":"Speed + jumps";
   s.why=(indoor?"Indoor version: same jumps on carpet or a mat, ladder fast feet instead of sprints, no broad jumps.":"Freshest legs of the week. Jumps and sprints only work at full effort, so rest fully and stop when you slow down.")+(test?" Test first, while you&rsquo;re fresh.":"");
   warmBlocks(w,indoor).forEach(b=>s.blocks.push(b));
-  if(test)s.blocks.push({title:"Vertical test",sub:"Outside wall with at least 11 ft clear. Send Claude your standing reach and best touch.",items:[ex("Vertical jump test","Reach + 3 jumps","Standing reach, then 3 standstill jumps 60 s apart. Vertical = best touch − reach. Target = that × 1.10.",["vtest"],S(3,60,"1 test jump",15))]});
+  if(test)s.blocks.push({title:"Vertical test",sub:"Outside wall with at least 11 ft clear. Enter your standing reach and best touch under Goals.",items:[ex("Vertical jump test","Reach + 3 jumps","Standing reach, then 3 standstill jumps 60 s apart. Vertical = best touch − reach. Target = that × 1.10.",["vtest"],S(3,60,"1 test jump",15))]});
   const cs=(test?Math.max(2,wk.cmj[0]-1):wk.cmj[0])+(indoor&&wk.broad[0]?1:0),cr=wk.cmj[1];
   const jumps=[ex("Snap-down to stick",sxr(wk.snap),"Arms up, snap down into a quarter squat, freeze 2 s. Quiet feet.",["snap"],S(wk.snap[0],30,wk.snap[1]+" reps",30)),
    ex("Pogo hops",sxr(wk.pogo),"Quick, stiff-ankle hops. Off the ground fast. <b>60 s</b> rest.",["pogo"],S(wk.pogo[0],60,wk.pogo[1]+" hops",15)),
@@ -648,7 +680,7 @@ function session(i,indoor){
    ex("After the game","Shake, then a real meal","Protein shake when you get home, then a normal meal with carbs. Keep drinking water.")]});
   s.blocks.push({title:"At home, before you leave",grp:"pm",sub:"All the stretching here, then the walk. About 10 minutes.",items:MOB().concat([ex("Brisk walk","5 min","Around the block or the house. Arrive warm.",["walk"],T(300,2.5))])});
   const gym=[ex("Quick stretch (optional)","1–2 min","Leg swings and a few open / close the gates if you&rsquo;ve stiffened up on the drive.",["swing","gate"]),ex("Shooting + layups","6–8 min","Form shots in close, then mid-range, then layups. Build to game speed for the last minute. Anything feels off: don&rsquo;t play.",["shoot"],T(420,4))];
-  if(wk.rim)gym.push(X(ex("Rim check","3 jumps","Three running jumps at the rim, 30–60 s apart. Note the highest part of your hand that touched.",["rim"]),120));
+  if(wk.rim)gym.push(X(ex("Rim check","3 jumps","Three running jumps at the rim, 30–60 s apart. Note the highest part of your hand that touched, and tap it under Goals.",["rim"]),120));
   s.blocks.push({title:"At the gym",grp:"pm",sub:"Mostly a ball in your hands.",items:gym});
   s.blocks.push({title:"During the games",np:1,items:[ex("Pace yourself","Every game","Jog back on defense when the ball&rsquo;s turned over at half court. Rest on every dead ball. Don&rsquo;t sprint every possession."),ex("Between games","Every break","Walk, sip water, stay loose. Sitting cold for a full game? Re-warm for 2 minutes before you go back on."),ex("Call it a night for","Any game","Knee discomfort, a limp or guarding, landings that feel unsteady, or breathing you can&rsquo;t control.")]});
   s.blocks.push({title:"After",np:1,items:[ex("Cool-down","5–10 min","Easy walk. Note games, minutes, and your knee number after and at bedtime.")]});
@@ -672,8 +704,11 @@ function fuelRows(s){const t=s.type,run=t==="spd"||t==="cond"||t==="agi",lift=t=
 /* ================= state ================= */
 let sel=0,indoor=false,done=new Set(),dbDoc=null,writing=Promise.resolve(),qShift=0;
 try{JSON.parse(localStorage.getItem("hoops.done")||"[]").forEach(x=>done.add(x));indoor=localStorage.getItem("hoops.indoor")==="1"}catch(e){}
-function saveDone(){const arr=[...done];try{localStorage.setItem("hoops.done",JSON.stringify(arr))}catch(e){}
- if(dbDoc){const days={};arr.forEach(x=>days[x]=true);writing=writing.then(()=>dbDoc.set({days})).catch(()=>{})}}
+const TK=["vj","rim","pa","wind"];let tests={vj:{},rim:{},pa:{},wind:{}};
+try{const t=JSON.parse(localStorage.getItem("hoops.tests")||"null");if(t)TK.forEach(k=>{if(t[k]&&typeof t[k]==="object")tests[k]=t[k]})}catch(e){}
+function pushDb(){if(!dbDoc)return;const days={};done.forEach(x=>days[x]=true);const t=JSON.parse(JSON.stringify(tests));writing=writing.then(()=>dbDoc.set({days,tests:t})).catch(()=>{})}
+function saveDone(){try{localStorage.setItem("hoops.done",JSON.stringify([...done]))}catch(e){}pushDb()}
+function saveTests(){try{localStorage.setItem("hoops.tests",JSON.stringify(tests))}catch(e){}pushDb()}
 function setDone(k,v){if(v)done.add(k);else done.delete(k);saveDone();paintMarks()}
 
 
@@ -732,7 +767,7 @@ function renderStrip(){const w=Math.floor(sel/7)+1,base=(w-1)*7,a=dateOf(base),b
 function paintMarks(){renderStrip();renderWeek();renderBlock();const b=$("#doneBtn");if(b){const on=done.has(iso(dateOf(sel)));b.classList.toggle("on",on);b.textContent=on?"Done ✓":"Mark done"}}
 function countdown(){const c=chi();todayIdx=idxOf(c.iso);let g=-1;for(let i=Math.max(0,todayIdx);i<DAYS;i++)if(ORDER[i%7]==="game"){g=i;break}
  let t="";if(todayIdx>=DAYS||g<0)t="Block complete";else if(g===todayIdx){const m=20*60-(c.h*60+c.m);t=m>0?"Tip-off in <b>"+(m>=60?Math.floor(m/60)+" h ":"")+(m%60)+" min</b>":"<b>Game night is on</b>"}else{const n=g-Math.max(todayIdx,0);t="Game night "+(n===1&&todayIdx>=0?"<b>tomorrow</b>":"in <b>"+(g-todayIdx)+" days</b>")}
- const ce=$("#count");if(ce)ce.innerHTML=t}
+ const ce=$("#count");if(ce)ce.innerHTML=t;refreshGoals()}
 function go(i){sel=Math.max(0,Math.min(DAYS-1,i));const h="#"+iso(dateOf(sel));try{if(location.hash!==h)history.replaceState(null,"",h)}catch(e){}renderStrip();renderDay();renderWeek();renderBlock()}
 function setView(v){document.body.dataset.view=v;document.querySelectorAll("#seg button").forEach(b=>b.classList.toggle("on",b.dataset.v===v))}
 const clampToday=()=>Math.max(0,Math.min(DAYS-1,todayIdx));
@@ -741,6 +776,65 @@ $("#todayBtn").addEventListener("click",()=>{go(clampToday());setView("day");win
 $("#prevWk").addEventListener("click",()=>go(sel-7));$("#nextWk").addEventListener("click",()=>go(sel+7));
 document.querySelectorAll("#seg button").forEach(b=>b.addEventListener("click",()=>setView(b.dataset.v)));
 window.addEventListener("hashchange",()=>{const i=fromHash();if(i!==sel)go(i)});
+
+/* ================= goals and tests ================= */
+/* Placeholders he fills in after each test. Kept on this device (and with the done marks where the page has a database). */
+const VJT=[["2026-12-10","Baseline"],["2026-12-31","Retest"],["2027-01-14","Final test"]];
+const RIMT=["2026-12-22","2027-01-05","2027-01-19"];
+const PAT=[["2026-12-13","First time"],["2027-01-03","Retest"],["2027-01-17","Final"]];
+const RIML=["Fingertips","1st knuckle","2nd knuckle","Palm","Wrist"],WINDL=["Gassed","Hung on","Strong"];
+const num=v=>{const n=parseFloat(v);return isFinite(n)&&n>0?n:null};
+const f1=n=>(Math.round(n*10)/10).toFixed(1);
+const dLab=s=>{const d=new Date(s+"T00:00:00Z");return DW[d.getUTCDay()]+" "+MO[d.getUTCMonth()]+" "+d.getUTCDate()};
+const vjOf=d=>{const e=tests.vj[d];return e&&e.r&&e.t&&e.t>e.r?e.t-e.r:null};
+function handSVG(){const LY=[20,36,56,100,138];let now=1,nd="Dec 8";RIMT.forEach(d=>{if(tests.rim[d]!=null){now=tests.rim[d];nd=dLab(d).slice(4)}});
+ let h='<svg viewBox="0 0 300 180" role="img" aria-label="Where the rim meets your hand. Now: '+RIML[now]+'. Goal: wrist."><g fill="var(--fig-b)">';
+ [[50,30],[66,18],[82,14],[98,24]].forEach(f=>h+='<rect x="'+f[0]+'" y="'+f[1]+'" width="13" height="'+(92-f[1])+'" rx="6.5"/>');
+ h+='<rect x="22" y="86" width="14" height="46" rx="7" transform="rotate(-32 29 128)"/><rect x="48" y="76" width="64" height="60" rx="14"/><rect x="60" y="122" width="40" height="70" rx="8"/></g>';
+ if(now<3)h+='<line x1="16" y1="78" x2="130" y2="78" stroke="var(--muted)" stroke-width="2" stroke-dasharray="3 5" stroke-linecap="round"/><text x="136" y="82" font-size="11" font-weight="600" fill="var(--muted)">This block: about +2.5 in</text>';
+ RIML.forEach((n,i)=>{const y=LY[i],on=i===now,goal=i===4;
+  if(on)h+='<line x1="16" y1="'+y+'" x2="130" y2="'+y+'" stroke="var(--accent)" stroke-width="3.5" stroke-linecap="round"/>';
+  else if(goal)h+='<line x1="16" y1="'+y+'" x2="130" y2="'+y+'" stroke="var(--accent)" stroke-width="2.5" stroke-dasharray="2 6" stroke-linecap="round"/>';
+  else h+='<line x1="122" y1="'+y+'" x2="130" y2="'+y+'" stroke="var(--muted)" stroke-width="1.5" stroke-linecap="round"/>';
+  h+='<text x="136" y="'+(y+4)+'" font-size="11" font-weight="'+(on||goal?700:500)+'" fill="'+(on||goal?"var(--accent-ink)":"var(--muted)")+'">'+n+(on?" · now ("+nd+")":goal?" · the goal":"")+'</text>'});
+ return h+'</svg>'}
+const fld=(lab,k,d,f,v,u)=>'<label class="fld"><span>'+lab+'</span><input type="text" inputmode="decimal" autocomplete="off" placeholder="—" data-k="'+k+'" data-d="'+d+'" data-f="'+f+'" value="'+(v!=null?v:"")+'"><em>'+u+'</em></label>';
+const chips=(k,d,labs)=>'<div class="chips" role="group">'+labs.map((n,i)=>'<button type="button" class="chip'+(tests[k][d]===i?" on":"")+'" data-k="'+k+'" data-d="'+d+'" data-v="'+i+'">'+n+'</button>').join("")+'</div>';
+function renderGoals(){
+ let h='<h3>Goals + tests</h3><p class="goal">Block 2 targets and test days. Fill in the blanks after each test; they&rsquo;re saved on this device.</p><button type="button" class="gnext" id="gNext"></button>';
+ h+='<div class="card"><h3><span>Vertical jump</span><small>Goal: +10%</small></h3><div class="gstats"><div><b id="gBase">—</b><span>Baseline</span></div><div class="tg"><b id="gTarget">—</b><span>Target</span></div><div><b id="gLatest">—</b><span>Latest</span></div></div><div class="gbar"><i id="gBar"></i></div><div class="gcap" id="gCap"></div>';
+ VJT.forEach(t=>{const e=tests.vj[t[0]]||{};h+='<div class="trow"><div class="when">'+t[1]+'<small>'+dLab(t[0])+'</small></div><div class="res" data-vr="'+t[0]+'">—</div><div class="ins">'+fld("Reach","vj",t[0],"r",e.r,"in")+fld("Best touch","vj",t[0],"t",e.t,"in")+'</div></div>'});
+ h+='<p class="sub gnote">Standstill jump at an outside wall. Vertical = best touch − standing reach, both in inches. <button type="button" class="lnk" data-how="vtest">How to test</button></p></div>';
+ h+='<div class="card"><h3><span>Rim touch</span><small>Goal: wrist on the rim</small></h3><div class="hand" id="gHand"></div>';
+ RIMT.forEach(d=>{h+='<div class="trow"><div class="when">Rim check<small>'+dLab(d)+', after your warm-up</small></div>'+chips("rim",d,RIML)+'</div>'});
+ h+='<p class="sub gnote">Three running jumps; tap the highest part of your hand that touched. First knuckle is roughly a 24–25 in running jump, and the wrist is about 6–7 in more, so it&rsquo;s a goal for a couple of blocks. Estimates until Thursday&rsquo;s reach is in. <button type="button" class="lnk" data-how="rim">How to check</button></p></div>';
+ h+='<div class="card"><h3><span>Pro-agility time</span><small>Goal: beat your first time</small></h3>';
+ PAT.forEach(t=>{h+='<div class="trow"><div class="when">'+t[1]+'<small>'+dLab(t[0])+'</small></div><div class="res" data-pr="'+t[0]+'">—</div><div class="ins">'+fld("Best rep","pa",t[0],"s",tests.pa[t[0]],"s")+'</div></div>'});
+ h+='<p class="sub gnote">Optional. Have someone time your best rep on a phone stopwatch, or film it. Same cones, 4 yd apart, each time. <button type="button" class="lnk" data-how="proag">How to run it</button></p></div>';
+ h+='<div class="card"><h3><span>Late-game wind</span><small>Goal: strong in the last game</small></h3>';
+ RIMT.forEach(d=>{h+='<div class="trow"><div class="when">Last game of the night<small>'+dLab(d)+'</small></div>'+chips("wind",d,WINDL)+'</div>'});
+ h+='<p class="sub gnote">How the last game felt, especially if it ran long. Saturday&rsquo;s shuttles are the work behind this one.</p></div>';
+ $("#goalPane").innerHTML=h;refreshGoals()}
+function refreshGoals(){if(!$("#gBase"))return;
+ const vs=VJT.map(t=>[t[0],vjOf(t[0])]).filter(x=>x[1]!=null),base=vs.length?vs[0][1]:null,last=vs.length>1?vs[vs.length-1][1]:null,tg=base?base*1.1:null;
+ const big=(id,v)=>{$(id).innerHTML=v==null?"—":f1(v)+"<small>in</small>"};big("#gBase",base);big("#gTarget",tg);big("#gLatest",last);
+ const pr=base&&last?Math.max(0,Math.min(1,(last-base)/(tg-base))):0;$("#gBar").style.width=(pr*100).toFixed(0)+"%";
+ $("#gCap").innerHTML=!base?"<span>Baseline test: "+dLab(VJT[0][0])+"</span><span>Target = baseline × 1.10</span>":last==null?"<span>Target: +"+f1(tg-base)+" in</span><span>Retest "+dLab(VJT[1][0]).slice(4)+"</span>":"<span>"+(last>=base?"+":"−")+f1(Math.abs(last-base))+" in ("+(last>=base?"+":"−")+f1(Math.abs(last/base-1)*100)+"%)</span><span>"+(last>=tg?"Target hit":f1(tg-last)+" in to go")+"</span>";
+ VJT.forEach(t=>{const v=vjOf(t[0]),el=document.querySelector('[data-vr="'+t[0]+'"]');if(el)el.textContent=v==null?"—":f1(v)+" in"});
+ const p0=PAT.map(t=>tests.pa[t[0]]).find(x=>x!=null);
+ PAT.forEach(t=>{const v=tests.pa[t[0]],el=document.querySelector('[data-pr="'+t[0]+'"]');if(!el)return;const dlt=v!=null&&p0!=null&&v!==p0?" ("+(v<p0?"−":"+")+Math.abs(v-p0).toFixed(2)+")":"";el.textContent=v==null?"—":v.toFixed(2)+" s"+dlt});
+ $("#gHand").innerHTML=handSVG();
+ const ev=VJT.map(t=>[t[0],"Vertical test"]).concat(RIMT.map(d=>[d,"Rim check + wind"]),PAT.map(t=>[t[0],"Pro-agility time"])).sort((a,b)=>a[0]<b[0]?-1:1),td=iso(dateOf(todayIdx)),nx=ev.find(e=>e[0]>=td),b=$("#gNext");
+ if(!nx){b.innerHTML="<span><small>Tests</small><b>Block complete</b></span>";b.disabled=true;delete b.dataset.i}
+ else{const n=idxOf(nx[0])-todayIdx;b.disabled=false;b.dataset.i=idxOf(nx[0]);b.innerHTML="<span><small>Next test</small><b>"+nx[1]+" · "+dLab(nx[0])+"</b></span><em>"+(n===0?"today":n===1?"tomorrow":"in "+n+" days")+" &#8250;</em>"}}
+$("#goalPane").addEventListener("input",e=>{const t=e.target;if(!t.dataset||!t.dataset.k)return;const k=t.dataset.k,d=t.dataset.d,v=num(t.value);
+ if(k==="vj"){const o=tests.vj[d]||{};if(v==null)delete o[t.dataset.f];else o[t.dataset.f]=v;if(o.r==null&&o.t==null)delete tests.vj[d];else tests.vj[d]=o}
+ else{if(v==null)delete tests.pa[d];else tests.pa[d]=v}
+ saveTests();refreshGoals()});
+$("#goalPane").addEventListener("click",e=>{const c=e.target.closest(".chip"),hw=e.target.closest("[data-how]"),nx=e.target.closest("#gNext");
+ if(c){const k=c.dataset.k,d=c.dataset.d,v=+c.dataset.v;if(tests[k][d]===v)delete tests[k][d];else tests[k][d]=v;c.parentNode.querySelectorAll(".chip").forEach(x=>x.classList.toggle("on",tests[k][d]===+x.dataset.v));saveTests();refreshGoals()}
+ else if(hw)openSheet([hw.dataset.how]);
+ else if(nx&&nx.dataset.i!=null){go(+nx.dataset.i);setView("day");window.scrollTo(0,0)}});
 
 /* ================= move sheet ================= */
 function moveHTML(k){const m=M[k];if(!m)return "";const as=m.a?[].concat(m.a):[];
@@ -802,7 +896,7 @@ function finish(){clearInterval(PL.iv);const mins=Math.max(1,Math.round((Date.no
 
 /* ================= boot ================= */
 window.__hoops={M,ANIM,BALL,DR,QUOTES,A,mountAll,freeze:t=>{frozen=t},startPlayer,session,go};
-setView("day");countdown();setInterval(countdown,30000);go(fromHash());
+setView("day");renderGoals();countdown();setInterval(countdown,30000);go(fromHash());
 /* reopened the page: keep the screen awake if a workout is running, otherwise jump to today when the date has rolled over */
 let lastDay=chi().iso;
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState!=="visible")return;if(PL){grabWake();return}const d=chi().iso;if(d!==lastDay){lastDay=d;todayIdx=idxOf(d);go(clampToday());setView("day")}});
