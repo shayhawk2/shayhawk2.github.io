@@ -1,0 +1,1127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Holo workbench · Hands</title>
+<meta name="theme-color" content="#02070f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#02070f;--cy:#4fd8ff;--cy2:#a8ecff;--line:rgba(79,216,255,.38);--glass:rgba(5,26,42,.62);--hot:#ffab3d;--ink:#d8f6ff;--mute:#7fb6cc}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--ink);font:15px/1.45 'Chakra Petch',system-ui,sans-serif;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+button,input,label{font:inherit;color:inherit}
+.panel{background:var(--glass);border:1px solid var(--line);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);clip-path:polygon(12px 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%,0 12px)}
+.b{min-height:44px;padding:0 14px;background:rgba(79,216,255,.07);border:1px solid var(--line);border-radius:2px;font-size:14px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.b:focus-visible,input:focus-visible{outline:2px solid var(--hot);outline-offset:2px}
+.b.on{background:rgba(255,171,61,.16);border-color:var(--hot);color:#ffe3bd}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#stage{position:fixed;inset:0;touch-action:none}
+#stage canvas{display:block;width:100%;height:100%;touch-action:none}
+.fx{position:fixed;inset:0;pointer-events:none}
+#scan{background:repeating-linear-gradient(0deg,rgba(120,220,255,.04) 0 1px,transparent 1px 3px)}
+#vig{background:radial-gradient(ellipse at 50% 45%,transparent 50%,rgba(0,3,8,.8))}
+#labs{overflow:hidden}
+.lab{position:absolute;left:0;top:0;max-width:min(150px,31vw);font-size:13px;line-height:1.2;color:var(--cy2);background:rgba(2,11,20,.84);border:1px solid rgba(79,216,255,.4);border-radius:3px;padding:4px 8px;opacity:0;pointer-events:auto;cursor:pointer;will-change:transform}
+.lab.sel{color:#ffe3bd;border-color:var(--hot);background:rgba(30,16,2,.88)}
+#leaders{width:100%;height:100%}
+#leaders path{fill:none;stroke:rgba(120,220,255,.55);stroke-width:1}
+#leaders circle{fill:var(--cy2)}
+#leaders .s path{stroke:var(--hot)}#leaders .s circle{fill:var(--hot)}
+#boot{position:fixed;inset:0;display:grid;place-items:center;font-size:15px;color:var(--mute);pointer-events:none}
+</style>
+<div id="stage"></div>
+<svg id="leaders" class="fx" aria-hidden="true"></svg>
+<div id="labs" class="fx"></div>
+<div id="scan" class="fx"></div>
+<div id="vig" class="fx"></div>
+<div id="boot">Calibrating projector…</div>
+<style>
+#hsvg{width:100%;height:100%}
+#hsvg path{fill:none;stroke:rgba(120,220,255,.55);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#hsvg .pin path{stroke:rgba(255,171,61,.75)}
+#hsvg circle{fill:var(--cy2)}#hsvg .pin circle{fill:var(--hot)}
+#hsvg line{stroke:var(--hot);stroke-width:1.5;stroke-dasharray:6 6}
+#hsvg text{fill:#ffe3bd;font:600 14px 'Chakra Petch',sans-serif}
+#cur{position:fixed;left:0;top:0;width:44px;height:44px;margin:-22px 0 0 -22px;pointer-events:none;display:none}
+#cur circle{fill:none;stroke-width:2}
+#cur .r0{stroke:rgba(120,220,255,.5)}#cur .r1{stroke:var(--hot);stroke-dasharray:0 200;transform:rotate(-90deg);transform-origin:22px 22px}
+#cur .dot{fill:var(--cy2);stroke:none}
+#pv{position:fixed;left:max(12px,env(safe-area-inset-left));top:calc(env(safe-area-inset-top) + 86px);width:184px;padding:6px;display:none;cursor:pointer}
+#pv canvas{display:block;width:100%;height:auto}
+#pv small{display:block;font-size:12px;color:var(--mute);padding:4px 2px 0}
+#guide{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(420px,calc(100% - 32px));padding:18px 20px;display:none}
+#guide.show{display:block}
+#guide h2{margin:0 0 10px;font-size:20px;color:var(--cy2);font-weight:600}
+#guide ol{margin:0 0 14px;padding-left:20px}#guide li{margin:6px 0}
+#guide b{color:#ffd9a3;font-weight:600}
+@media (max-width:640px){#pv{top:calc(env(safe-area-inset-top) + 128px);width:132px}}
+</style>
+<svg id="hsvg" class="fx" aria-hidden="true"></svg>
+<svg id="cur" viewBox="0 0 44 44" aria-hidden="true"><circle class="r0" cx="22" cy="22" r="18"/><circle class="r1" cx="22" cy="22" r="18"/><circle class="dot" cx="22" cy="22" r="4"/></svg>
+<video id="vid" playsinline muted autoplay style="position:fixed;width:1px;height:1px;opacity:0;pointer-events:none"></video>
+<div id="pv" class="panel" title="Show gestures"><canvas id="pvc" width="240" height="180"></canvas><small id="pvs">Looking for hands…</small></div>
+<div id="guide" class="panel" role="dialog" aria-label="Hand gestures">
+  <h2>Hand controls</h2>
+  <ol>
+    <li><b>Pinch and move</b> one hand to grab and spin the model.</li>
+    <li><b>Pinch with both hands</b> and pull them apart to separate the parts. Push them together to reassemble.</li>
+    <li><b>Point</b> your index finger at a part and hold still for a second to select it.</li>
+    <li><b>Open palm, held for 2 seconds,</b> resets the view.</li>
+  </ol>
+  <p style="margin:0 0 14px;font-size:14px;color:var(--mute)">Works best with your hands 1–2 feet from the camera, in decent light. Touch still works too.</p>
+  <button class="b" id="gok">Got it</button>
+</div>
+
+<style>
+#top{position:fixed;left:0;right:0;top:0;padding:calc(env(safe-area-inset-top) + 10px) max(12px,env(safe-area-inset-right)) 0 max(12px,env(safe-area-inset-left));display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;pointer-events:none}
+#top>*{pointer-events:auto}
+.brand{padding:8px 16px 8px 14px}
+.brand b{display:block;font-size:20px;line-height:1.05;font-weight:600;color:var(--cy2)}
+.brand span{font-size:13px;color:var(--mute)}
+#models{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;max-width:100%;padding-bottom:2px}#models::-webkit-scrollbar{display:none}#models .b{flex:none}
+#file{position:absolute;width:1px;height:1px;opacity:0}
+</style>
+<header id="top">
+  <div class="panel brand"><b>Holo workbench</b><span id="mname">Turbofan engine</span></div>
+  <nav id="models">
+    <button class="b on" data-m="engine">Turbofan</button>
+    <button class="b" data-m="v8">V8</button>
+    <button class="b" data-m="drone">Drone</button>
+    <button class="b" data-m="watch">Watch</button>
+    <button class="b" data-m="gear">Gearbox</button>
+    <label class="b" for="file">Load .glb<input id="file" type="file" accept=".glb,.gltf,model/gltf-binary"></label>
+  </nav>
+</header>
+
+<style>
+#info,#parts{position:fixed;top:calc(env(safe-area-inset-top) + 86px);width:min(330px,calc(100% - 24px));max-height:46vh;overflow:auto;padding:14px 16px;display:none}
+#info{right:max(12px,env(safe-area-inset-right))}
+#parts{left:max(12px,env(safe-area-inset-left));padding:10px}
+#info.show,#parts.show{display:block}
+#info h2{margin:0 0 6px;font-size:20px;line-height:1.1;font-weight:600;color:#ffd9a3}
+#info p{margin:0 0 12px;font-size:15px;color:var(--ink)}
+#more{display:none;margin-top:14px;border-top:1px solid rgba(79,216,255,.2);padding-top:10px}
+#info.open #more{display:block}
+#info.open{max-height:62vh}
+#more h3{margin:12px 0 4px;font-size:13px;font-weight:600;color:var(--mute)}
+#more h3:first-child{margin-top:0}
+#more p{font-size:14.5px;margin:0}
+#more ul{margin:0;padding-left:18px;font-size:14.5px}
+#more li{margin:3px 0}
+#more .chips{display:flex;flex-wrap:wrap;gap:6px}
+#more .chips button{min-height:36px;padding:0 10px;font-size:13px;background:rgba(79,216,255,.08);border:1px solid var(--line);border-radius:2px;color:var(--cy2);cursor:pointer}
+#info .row{display:flex;gap:8px;flex-wrap:wrap}
+#parts button{display:block;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid rgba(79,216,255,.14);padding:10px 8px;font-size:14px;cursor:pointer;min-height:44px}
+#parts button.sel{color:#ffd9a3}
+@media (max-width:640px){#info,#parts{top:calc(env(safe-area-inset-top) + 128px);max-height:36vh}#info.open{max-height:52vh}}
+</style>
+<aside id="info" class="panel" aria-live="polite">
+  <h2 id="iname"></h2>
+  <p id="itext"></p>
+  <div class="row"><button class="b" id="mtog">More details</button><button class="b" id="iso">Isolate</button><button class="b" id="iclose">Close</button></div>
+  <div id="more"></div>
+</aside>
+<aside id="parts" class="panel"></aside>
+
+<style>
+#dock{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom) + 12px);width:min(760px,calc(100% - 24px));padding:12px 14px;display:grid;gap:10px}
+.sep{display:grid;grid-template-columns:auto minmax(0,1fr) 3.6em;gap:12px;align-items:center;font-size:14px}
+.sep output{text-align:right;color:var(--hot);font-weight:600}
+#ex{-webkit-appearance:none;appearance:none;width:100%;height:44px;background:transparent;cursor:pointer}
+#ex::-webkit-slider-runnable-track{height:3px;background:linear-gradient(90deg,var(--cy),rgba(79,216,255,.25))}
+#ex::-moz-range-track{height:3px;background:linear-gradient(90deg,var(--cy),rgba(79,216,255,.25))}
+#ex::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;margin-top:-10px;background:var(--bg);border:2px solid var(--hot);transform:rotate(45deg)}
+#ex::-moz-range-thumb{width:18px;height:18px;background:var(--bg);border:2px solid var(--hot);border-radius:0;transform:rotate(45deg)}
+.btns{display:flex;flex-wrap:wrap;gap:6px}
+.btns .b{flex:1 1 auto;justify-content:center}
+#hint{position:fixed;left:50%;transform:translateX(-50%);top:calc(env(safe-area-inset-top) + 140px);padding:8px 14px;font-size:14px;color:var(--cy2);text-align:center;width:max-content;max-width:calc(100% - 24px);transition:opacity .8s;pointer-events:none}
+</style>
+<div id="hint" class="panel">Tap Camera to control it with your hands · touch works too</div>
+<div id="dock" class="panel">
+  <div class="sep"><label for="ex">Separation</label><input id="ex" type="range" min="0" max="100" value="0"><output id="pct">0%</output></div>
+  <div class="btns">
+    <button class="b" id="prev" aria-label="Put the last part back">‹ Back</button>
+    <button class="b" id="next">Next part ›</button>
+    <button class="b" id="run">Run</button>
+    <button class="b on" id="lbl">Labels</button>
+    <button class="b" id="plist">Parts</button>
+    <button class="b" id="glow">Glow: medium</button>
+    <button class="b" id="pmode">Pinch: separate</button>
+    <button class="b" id="reset">Reset</button>
+    <button class="b" id="cam">Camera</button>
+    <button class="b" id="bd" style="display:none">Backdrop</button>
+  </div>
+</div>
+
+<script>
+setTimeout(function(){if(!window.__holo){document.getElementById('boot').textContent='The 3D engine could not load. Check your connection and reopen the page.'}},12000);
+</script>
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}
+</script>
+<script type="module">
+import * as THREE from 'three';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+
+{
+window.__holo = true;
+const $ = id => document.getElementById(id);
+const V3 = THREE.Vector3, PI = Math.PI, TAU = PI * 2;
+const clamp = (v, a, b) => v < a ? a : v > b ? b : v;
+const CY = new THREE.Color('#4fd8ff'), HOT = new THREE.Color('#ffab3d');
+const ADD = THREE.AdditiveBlending;
+
+/* ---------- renderer ---------- */
+const stage = $('stage');
+const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 1.75));
+renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.0;
+stage.appendChild(renderer.domElement);
+const cv = renderer.domElement;
+const scene = new THREE.Scene();
+scene.background = (() => {
+  const c = document.createElement('canvas'); c.width = c.height = 512;
+  const x = c.getContext('2d'), g = x.createRadialGradient(256, 230, 10, 256, 256, 380);
+  g.addColorStop(0, '#0b2538'); g.addColorStop(.55, '#04101c'); g.addColorStop(1, '#010409');
+  x.fillStyle = g; x.fillRect(0, 0, 512, 512);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
+})();
+const camera = new THREE.PerspectiveCamera(40, 1, 0.1, 300);
+const composer = new EffectComposer(renderer);
+const BG = scene.background;
+const vid = $('vid'), vtex = new THREE.VideoTexture(vid); vtex.colorSpace = THREE.SRGBColorSpace;
+const bgScene = new THREE.Scene(), bgCam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+const bgMat = new THREE.ShaderMaterial({
+  uniforms: { t: { value: vtex }, uS: { value: new THREE.Vector2(1, 1) } }, depthWrite: false, depthTest: false,
+  vertexShader: 'varying vec2 vUv;void main(){vUv=uv;gl_Position=vec4(position.xy,0.,1.);}',
+  fragmentShader: `uniform sampler2D t;uniform vec2 uS;varying vec2 vUv;
+void main(){vec2 uv=(vUv-.5)*uS+.5;uv.x=1.-uv.x;vec3 c=texture2D(t,uv).rgb;float g=dot(c,vec3(.299,.587,.114));
+vec3 col=mix(vec3(.003,.01,.02),vec3(.035,.13,.2),g);col*=.92+.08*sin(vUv.y*900.);gl_FragColor=vec4(col,1.);}`
+});
+bgScene.add(new THREE.Mesh(new THREE.PlaneGeometry(2, 2), bgMat));
+const bgPass = new RenderPass(bgScene, bgCam); bgPass.enabled = false; composer.addPass(bgPass);
+const mainPass = new RenderPass(scene, camera); composer.addPass(mainPass);
+const bloom = new UnrealBloomPass(new THREE.Vector2(256, 256), 0.3, 0.3, 0.12);
+composer.addPass(bloom);
+composer.addPass(new OutputPass());
+
+/* ---------- hologram material ---------- */
+const uTime = { value: 0 }, uGlow = { value: .7 };
+const VS = `varying vec3 vN;varying vec3 vV;varying vec3 vW;
+void main(){vec4 wp=modelMatrix*vec4(position,1.);vW=wp.xyz;vec4 mv=viewMatrix*wp;
+vN=normalize(normalMatrix*normal);vV=normalize(-mv.xyz);gl_Position=projectionMatrix*mv;}`;
+const FS = `uniform vec3 uC;uniform float uT;uniform float uO;uniform float uG;
+varying vec3 vN;varying vec3 vV;varying vec3 vW;
+void main(){float f=1.-abs(dot(normalize(vN),normalize(vV)));f=pow(f,2.);
+float scan=.5+.5*sin(vW.y*30.-uT*5.);
+float sweep=smoothstep(.97,1.,sin(vW.x*.7+vW.y*.4-uT*1.3));
+vec3 c=uC*(.03+f*.9+.04*scan+sweep*.3);
+float a=(.025+f*.36+.025*scan)*uO*uG;
+gl_FragColor=vec4(c,a);}`;
+const holoMat = () => new THREE.ShaderMaterial({
+  uniforms: { uC: { value: CY.clone() }, uT: uTime, uO: { value: 1 }, uG: uGlow },
+  vertexShader: VS, fragmentShader: FS, transparent: true, depthWrite: false, blending: ADD, side: THREE.DoubleSide
+});
+const lineMat = () => new THREE.LineBasicMaterial({ color: CY.clone(), transparent: true, opacity: .6, blending: ADD, depthWrite: false });
+
+/* ---------- environment: projector rings + dust ---------- */
+const env = new THREE.Group(); scene.add(env);
+const rings = new THREE.Group(); env.add(rings);
+[2.4, 3.6, 5, 6.6].forEach((r, i) => {
+  const p = [], n = 160;
+  for (let k = 0; k < n; k++) {
+    if (i % 2 && k % 10 > 6) continue;
+    const a = k / n * TAU, b = (k + 1) / n * TAU;
+    p.push(r * Math.cos(a), 0, r * Math.sin(a), r * Math.cos(b), 0, r * Math.sin(b));
+  }
+  if (i === 3) for (let k = 0; k < 72; k++) { const a = k / 72 * TAU, l = k % 6 ? .12 : .32; p.push(r * Math.cos(a), 0, r * Math.sin(a), (r + l) * Math.cos(a), 0, (r + l) * Math.sin(a)); }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(p, 3));
+  const m = lineMat(); m.opacity = .28 - i * .04;
+  const ls = new THREE.LineSegments(g, m); ls.userData.spd = (i % 2 ? -1 : 1) * (.04 + i * .015); rings.add(ls);
+});
+const DUST = 260, dpos = new Float32Array(DUST * 3);
+for (let i = 0; i < DUST; i++) { const r = Math.sqrt(Math.random()) * 9, a = Math.random() * TAU; dpos.set([r * Math.cos(a), Math.random() * 9 - 4, r * Math.sin(a)], i * 3); }
+const dgeo = new THREE.BufferGeometry(); dgeo.setAttribute('position', new THREE.BufferAttribute(dpos, 3));
+const dust = new THREE.Points(dgeo, new THREE.PointsMaterial({ color: CY, size: .035, transparent: true, opacity: .55, blending: ADD, depthWrite: false }));
+env.add(dust);
+
+/* ---------- geometry helpers ---------- */
+const merge = list => mergeGeometries(list.map(g => g.index ? g.toNonIndexed() : g), false);
+const AX = g => g.rotateZ(PI / 2);           // cylinder/cone axis y -> x
+const AZ = g => g.rotateX(PI / 2);           // cylinder axis y -> z
+const disc = (r, w, x) => AX(new THREE.CylinderGeometry(r, r, w, 48, 1)).translate(x, 0, 0);
+function rotor(x, hubR, span, n, chord, pitch, thick = .03) {
+  const L = [disc(hubR, chord * 1.15, x)];
+  for (let i = 0; i < n; i++) {
+    const b = new THREE.BoxGeometry(chord, span, thick);
+    b.rotateY(pitch); b.translate(0, hubR + span / 2, 0); b.rotateX(i / n * TAU); b.translate(x, 0, 0);
+    L.push(b);
+  }
+  return L;
+}
+function gearPts(z, rp, m, inward) {
+  const ra = inward ? rp - m : rp + m, rf = inward ? rp + 1.25 * m : rp - 1.25 * m;
+  const st = TAU / z, hr = st * .29, ht = st * .15, P = [];
+  const v = (r, a) => new THREE.Vector2(r * Math.cos(a), r * Math.sin(a));
+  for (let i = 0; i < z; i++) { const a = i * st; P.push(v(rf, a - hr), v(ra, a - ht), v(ra, a + ht), v(rf, a + hr), v(rf, a + st / 2)); }
+  return P;
+}
+const extrude = (s, d) => new THREE.ExtrudeGeometry(s, { depth: d, bevelEnabled: false, curveSegments: 40 }).translate(0, 0, -d / 2);
+function gearGeo(z, rp, m, hole, d, spokes = 0) {
+  const s = new THREE.Shape(gearPts(z, rp, m, false)), h = new THREE.Path();
+  h.absarc(0, 0, hole, 0, TAU, true); s.holes.push(h);
+  if (spokes) {                                   // windows between spokes, like real wheels
+    const ri = hole + rp * .14, ro = rp - 1.25 * m - rp * .12, w = rp * .07, seg = TAU / spokes;
+    for (let i = 0; i < spokes; i++) {
+      const b = i * seg, w2 = new THREE.Path();
+      w2.absarc(0, 0, ro, b + seg - w / ro, b + w / ro, true);
+      w2.absarc(0, 0, ri, b + w / ri, b + seg - w / ri, false);
+      s.holes.push(w2);
+    }
+  }
+  return extrude(s, d);
+}
+function slab(ax, ay, bx, by, w, d, z) {           // rounded bar between two points (watch bridges)
+  const L = Math.hypot(bx - ax, by - ay), s = new THREE.Shape();
+  s.absarc(0, 0, w / 2, PI / 2, PI * 1.5, false); s.absarc(L, 0, w / 2, -PI / 2, PI / 2, false);
+  return extrude(s, d).rotateZ(Math.atan2(by - ay, bx - ax)).translate(ax, ay, z);
+}
+function ringGeo(z, rp, m, R, d) {
+  const s = new THREE.Shape(); s.absarc(0, 0, R, 0, TAU, false);
+  s.holes.push(new THREE.Path(gearPts(z, rp, m, true).reverse())); return extrude(s, d);
+}
+function plate(R, hole, d, z) {
+  const s = new THREE.Shape(); s.absarc(0, 0, R, 0, TAU, false);
+  const h = new THREE.Path(); h.absarc(0, 0, hole, 0, TAU, true); s.holes.push(h);
+  return extrude(s, d).translate(0, 0, z);
+}
+
+/* ---------- model + parts ---------- */
+function newModel(key, title, o = {}) {
+  return Object.assign({ key, title, root: new THREE.Group(), parts: [], view: { theta: -.85, phi: 1.12 }, scale: 1, animate: null, R: 4 }, o);
+}
+function makePart(m, name, info, geo, o = {}) {
+  const mat = holoMat(), lm = lineMat();
+  const fill = new THREE.Mesh(geo, mat);
+  const g = new THREE.Group(); g.add(fill);
+  const count = geo.attributes.position.count;
+  if (count < 160000) g.add(new THREE.LineSegments(new THREE.EdgesGeometry(geo, o.edge || 28), lm));
+  geo.computeBoundingBox();
+  const p = {
+    name, info, g, fill, mat, lm,
+    c: geo.boundingBox.getCenter(new V3()),
+    base: new V3(...(o.pos || [0, 0, 0])), dir: new V3(...(o.dir || [0, 0, 0])).normalize(),
+    dist: o.dist || 0, stage: o.stage || 0, spool: o.spool, phi: o.phi, k: 0,
+    label: o.label === undefined ? name : o.label, x: o.x, bank: o.bank
+  };
+  if (o.pos instanceof V3) p.base.copy(o.pos);
+  if (o.dir instanceof V3) p.dir.copy(o.dir).normalize();
+  fill.userData.part = p; m.parts.push(p); m.root.add(g); g.position.copy(p.base);
+  return p;
+}
+function finalize(m) {
+  m.animate && m.animate(m, 0, 0, 0);
+  m.parts.forEach(p => p.g.position.copy(p.base));
+  m.root.updateMatrixWorld(true);
+  const box = new THREE.Box3(); m.parts.forEach(p => box.expandByObject(p.fill));
+  m.R = box.getBoundingSphere(new THREE.Sphere()).radius;
+  m.floor = box.min.y - .9;
+  m.order = m.parts.filter(p => p.dist > 0).sort((a, b) => a.stage - b.stage);
+  m.parts.forEach(p => p.oi = m.order.indexOf(p));
+  return m;
+}
+
+/* ---------- turbofan ---------- */
+function buildEngine() {
+  const m = newModel('engine', 'Turbofan engine', { view: { theta: -1.2, phi: 1.2 }, scale: .85 });
+  const top = merge([
+    AX(new THREE.CylinderGeometry(2.05, 1.75, 5.4, 72, 1, true, 0, PI)).translate(-.7, 0, 0),
+    new THREE.TorusGeometry(2.08, .09, 10, 72, PI).rotateY(PI / 2).translate(-3.4, 0, 0)
+  ]);
+  const bot = top.clone().rotateX(PI);
+  makePart(m, 'Nacelle, upper', 'Aerodynamic cowling around the engine. It shapes the inlet, smooths airflow over the outside, and is built to contain a blade if one ever breaks loose. On real engines the halves hinge open like this for maintenance.', top, { dir: [0, 1, 0], dist: 2.6, stage: 0 });
+  makePart(m, 'Nacelle, lower', 'Lower half of the cowling. Also carries the thrust-reverser doors on many engines.', bot, { dir: [0, -1, 0], dist: 2.6, stage: 0 });
+  makePart(m, 'Spinner', 'Nose cone on the fan hub. Steers incoming air smoothly onto the fan blades and sheds ice.', new THREE.ConeGeometry(.55, 1, 40, 1).rotateZ(PI / 2).translate(-3.7, 0, 0), { dir: [-1, 0, 0], dist: 4.4, stage: .15, spool: 'lo' });
+  makePart(m, 'Fan', 'The large front rotor. In a high-bypass turbofan most of the thrust, often 80% or more, comes from air the fan pushes around the core rather than through it.', merge(rotor(-2.95, .55, 1.38, 20, .42, .55, .05)), { dir: [-1, 0, 0], dist: 3.3, stage: .25, spool: 'lo' });
+  makePart(m, 'Low-pressure compressor', 'Booster stages on the same shaft as the fan. They give the core airflow its first squeeze before it reaches the high-pressure compressor.', merge([-2.35, -2.05, -1.75].flatMap(x => rotor(x, .62, .75, 26, .18, .7))), { dir: [-1, 0, 0], dist: 2.2, stage: .4, spool: 'lo' });
+  makePart(m, 'High-pressure compressor', 'Many short-bladed stages that keep raising core pressure. Blades shrink toward the back because compressed air takes up less room.', merge([0, 1, 2, 3, 4].flatMap(i => rotor(-1.35 + i * .3, .72 + i * .02, .55 - i * .05, 32, .14, .8))), { dir: [-1, 0, 0], dist: 1.1, stage: .5, spool: 'hi' });
+  const inj = []; for (let i = 0; i < 12; i++) { const a = i / 12 * TAU; inj.push(AX(new THREE.CylinderGeometry(.045, .045, .34, 8)).translate(.1, 1.05 * Math.cos(a), 1.05 * Math.sin(a))); }
+  makePart(m, 'Combustor', 'Ring-shaped chamber where fuel is sprayed through the injectors into the compressed air and burned continuously. This is the one section that does not spin.', merge([new THREE.TorusGeometry(1.05, .26, 16, 56).rotateY(PI / 2).translate(.45, 0, 0), ...inj]), { stage: 0 });
+  makePart(m, 'High-pressure turbine', 'First turbine behind the combustor. Hot gas spins it, and it drives the high-pressure compressor through the outer shaft. Its blades are internally air-cooled because the gas is hotter than the metal can stand.', merge([.95, 1.2].flatMap(x => rotor(x, .78, .45, 40, .15, -.7))), { dir: [1, 0, 0], dist: 1.0, stage: .5, spool: 'hi' });
+  makePart(m, 'Low-pressure turbine', 'Rear turbine stages that pull the remaining energy out of the gas to drive the fan and booster through the inner shaft.', merge([0, 1, 2, 3].flatMap(i => rotor(1.5 + i * .25, .8, .55 + i * .07, 44, .15, -.6))), { dir: [1, 0, 0], dist: 2.1, stage: .4, spool: 'lo' });
+  makePart(m, 'Exhaust nozzle', 'Nozzle and tail cone. They accelerate the hot core gas out the back for the remaining share of thrust.', merge([
+    AX(new THREE.CylinderGeometry(1.55, 1.15, 1.3, 56, 1, true)).translate(3, 0, 0),
+    new THREE.ConeGeometry(.75, 1.5, 40, 1).rotateZ(-PI / 2).translate(3.2, 0, 0)
+  ]), { dir: [1, 0, 0], dist: 3.4, stage: .2 });
+  makePart(m, 'Shafts', 'Two concentric spools. The inner low-pressure shaft links the fan to the low-pressure turbine; the outer high-pressure shaft links the high-pressure compressor to its turbine. They spin at different speeds.', AX(new THREE.CylinderGeometry(.16, .16, 6.6, 20)), { dir: [0, -1, 0], dist: 2.4, stage: .55, spool: 'lo' });
+
+  // airflow particles: bypass stays cyan, core turns hot after the combustor
+  const N = 700, pos = new Float32Array(N * 3), col = new Float32Array(N * 3), F = [];
+  for (let i = 0; i < N; i++) {
+    const core = Math.random() < .4;
+    F.push({ core, r: core ? .3 + Math.random() * .62 : 1.15 + Math.random() * .75, a: Math.random() * TAU, x: -4.6 + Math.random() * 9.6 });
+  }
+  const fg = new THREE.BufferGeometry();
+  fg.setAttribute('position', new THREE.BufferAttribute(pos, 3)); fg.setAttribute('color', new THREE.BufferAttribute(col, 3));
+  const fm = new THREE.PointsMaterial({ size: .07, vertexColors: true, transparent: true, opacity: 0, blending: ADD, depthWrite: false });
+  const flow = new THREE.Points(fg, fm); flow.frustumCulled = false; m.root.add(flow);
+
+  m.lo = 0; m.hi = 0;
+  m.animate = (m, dt, run, E) => {
+    m.lo += 7 * dt * run; m.hi += 12 * dt * run;
+    for (const p of m.parts) if (p.spool) p.g.rotation.x = p.spool === 'lo' ? m.lo : m.hi;
+    fm.opacity = run * Math.max(0, 1 - E * 2.5) * .9;
+    if (fm.opacity < .01) return;
+    for (let i = 0; i < N; i++) {
+      const f = F[i]; f.x += dt * run * (f.core ? (f.x > .3 ? 9 : 4) : 5.5); f.a += dt * run * .6;
+      if (f.x > 5) f.x = -4.6;
+      const r = f.core && f.x > -1.4 && f.x < .3 ? f.r * .85 : f.r;
+      pos[i * 3] = f.x; pos[i * 3 + 1] = r * Math.cos(f.a); pos[i * 3 + 2] = r * Math.sin(f.a);
+      const c = f.core && f.x > .3 ? HOT : CY; col[i * 3] = c.r; col[i * 3 + 1] = c.g; col[i * 3 + 2] = c.b;
+    }
+    fg.attributes.position.needsUpdate = true; fg.attributes.color.needsUpdate = true;
+  };
+  return finalize(m);
+}
+
+/* ---------- planetary gearbox ---------- */
+function buildGearbox() {
+  const m = newModel('gear', 'Planetary gearbox', { view: { theta: 1.0, phi: 1.1 } });
+  const MOD = .1, ZS = 12, ZP = 18, ZR = 48, RC = 1.5, D = .5;
+  const bolts = []; for (let i = 0; i < 8; i++) { const a = i / 8 * TAU; bolts.push(AZ(new THREE.CylinderGeometry(.08, .08, .22, 10)).translate(2.62 * Math.cos(a), 2.62 * Math.sin(a), .69)); }
+  makePart(m, 'Front cover', 'Seals the front of the gearbox and holds the input bearing. Bolted to the housing.', merge([plate(2.9, .3, .1, .55), ...bolts]), { dir: [0, 0, 1], dist: 3.3, stage: 0 });
+  makePart(m, 'Rear housing', 'Encloses the gear set, holds the oil, and supports the output bearing.', merge([
+    AZ(new THREE.CylinderGeometry(2.9, 2.9, 1.1, 72, 1, true)).translate(0, 0, -.05), plate(2.9, .38, .1, -.65)
+  ]), { dir: [0, 0, -1], dist: 3.1, stage: 0 });
+  makePart(m, 'Ring gear', `${ZR} internal teeth, held fixed here. The planets walk around the inside of it, and that walking is what turns the carrier.`, ringGeo(ZR, ZR * MOD / 2, MOD, 2.78, D), { stage: 0 });
+  const sun = makePart(m, 'Sun gear + input shaft', `The input. ${ZS} teeth, driving all three planets from the center at once.`, merge([
+    gearGeo(ZS, ZS * MOD / 2, MOD, .05, D), AZ(new THREE.CylinderGeometry(.18, .18, 2.2, 20)).translate(0, 0, 1.1)
+  ]), { dir: [0, 0, 1], dist: 2.3, stage: .35 });
+  const planets = ['A', 'B', 'C'].map((l, i) => makePart(m, 'Planet gear ' + l, `${ZP} teeth. Meshes with the sun on the inside and the ring on the outside, spinning on its own pin while orbiting the center. Three planets share the load.`, gearGeo(ZP, ZP * MOD / 2, MOD, .2, D), { dist: 1.3, stage: .2, phi: i / 3 * TAU }));
+  const pins = [0, 1, 2].map(i => { const a = i / 3 * TAU; return AZ(new THREE.CylinderGeometry(.15, .15, .78, 16)).translate(RC * Math.cos(a), RC * Math.sin(a), -.03); });
+  const carrier = makePart(m, 'Carrier + output shaft', `Holds the planet pins. With the ring fixed, it turns at ${ZS} ÷ (${ZS} + ${ZR}) = 1/5 of sun speed: a 5:1 reduction that multiplies torque about 5× (before friction losses).`, merge([
+    AZ(new THREE.CylinderGeometry(1.85, 1.85, .12, 56)).translate(0, 0, -.38), ...pins,
+    AZ(new THREE.CylinderGeometry(.3, .3, 1.9, 24)).translate(0, 0, -1.35)
+  ]), { dir: [0, 0, -1], dist: 1.8, stage: .45 });
+
+  m.ts = 0;
+  m.animate = (m, dt, run) => {
+    m.ts += 2.2 * dt * run;
+    const ts = m.ts, tc = ts * ZS / (ZS + ZR);
+    sun.g.rotation.z = ts; carrier.g.rotation.z = tc;
+    for (const p of planets) {
+      const a = p.phi + tc;
+      p.base.set(RC * Math.cos(a), RC * Math.sin(a), 0);
+      p.dir.set(.35 * Math.cos(a), .35 * Math.sin(a), 1).normalize();
+      p.g.rotation.z = p.phi + PI + PI / ZP + tc - (ts - tc) * ZS / ZP;
+    }
+  };
+  return finalize(m);
+}
+
+/* ---------- V8 engine ---------- */
+function buildV8() {
+  const m = newModel('v8', 'V8 engine', { view: { theta: -.75, phi: 1.12 }, scale: .7 });
+  const r = .35, L = 1.2, B = PI / 4;
+  const U = [new V3(0, Math.cos(B), Math.sin(B)), new V3(0, Math.cos(B), -Math.sin(B))];   // bank axes
+  const tilt = [B, -B], PINX = [-1.5, -.5, .5, 1.5], PHI = [0, PI / 2, PI * 1.5, PI];         // cross-plane crank
+  const along = (g, b, s, x) => g.rotateX(tilt[b]).translate(x + U[b].x * s, U[b].y * s, U[b].z * s);
+  const bores = [];
+  for (let b = 0; b < 2; b++) {
+    PINX.forEach(px => bores.push(along(new THREE.CylinderGeometry(.42, .42, 1.4, 40, 1, true), b, 1.3, px + (b ? .2 : -.2))));
+    bores.push(along(new THREE.BoxGeometry(4.1, .1, 1.1), b, 2.0, 0));
+  }
+  makePart(m, 'Engine block', 'Cast housing for eight cylinders in two banks of four, set 90° apart. Coolant passages wrap around each bore, and the crankshaft spins in the crankcase below.', merge([new THREE.BoxGeometry(4.3, 1, 1.9).translate(0, -.15, 0), ...bores]), { stage: 0 });
+  makePart(m, 'Intake manifold', 'Sits in the valley of the V and splits air from the throttle body evenly into all eight cylinders.', merge([
+    new THREE.BoxGeometry(3.6, .45, 1.1).translate(0, 1.78, 0), AX(new THREE.CylinderGeometry(.3, .3, .5, 28)).translate(-2.05, 1.78, 0)
+  ]), { dir: [0, 1, 0], dist: 2.8, stage: 0 });
+  makePart(m, 'Oil pan', 'Oil reservoir at the bottom. The oil pump draws from here to feed the crank and cam bearings.', new THREE.BoxGeometry(4, .5, 1.7).translate(0, -.95, 0), { dir: [0, -1, 0], dist: 2.4, stage: 0 });
+  ['left', 'right'].forEach((side, b) => {
+    makePart(m, `Valve cover, ${side}`, 'Seals the top of the cylinder head over the camshaft and valve springs and keeps the oil in.', along(new THREE.BoxGeometry(3.9, .25, .8), b, 2.55, 0), { dir: U[b], dist: 3.6, stage: 0, label: b ? false : 'Valve covers' });
+    makePart(m, `Cylinder head, ${side}`, 'Caps its bank of cylinders. Holds the intake and exhaust valves, the spark plugs and the combustion chambers.', along(new THREE.BoxGeometry(4.0, .35, 1.0), b, 2.2, 0), { dir: U[b], dist: 2.7, stage: .12, label: b ? false : 'Cylinder heads' });
+  });
+  const crank = [AX(new THREE.CylinderGeometry(.2, .2, 4.6, 24)), AX(new THREE.CylinderGeometry(.45, .45, .2, 32)).translate(-2.35, 0, 0)];
+  PINX.forEach((px, i) => {
+    const f = PHI[i];
+    crank.push(AX(new THREE.CylinderGeometry(.16, .16, .62, 18)).translate(px, r * Math.cos(f), r * Math.sin(f)));
+    [-.33, .33].forEach(dx => {
+      crank.push(new THREE.BoxGeometry(.1, .75, .55).translate(0, r / 2, 0).rotateX(f).translate(px + dx, 0, 0));
+      crank.push(new THREE.BoxGeometry(.1, .45, .9).translate(0, -.35, 0).rotateX(f).translate(px + dx, 0, 0));
+    });
+  });
+  const crankP = makePart(m, 'Crankshaft', 'Turns the pistons’ up-and-down push into rotation. This is a cross-plane crank, with pins at 0°, 90°, 270° and 180°, so a cylinder fires every 90° of rotation. That even spacing is the classic V8 rumble.', merge(crank), { dir: [0, -1, 0], dist: 1.9, stage: .6 });
+  const fly = makePart(m, 'Flywheel', 'Heavy disc on the back of the crank. It stores energy between power pulses to smooth them out, and its teeth are where the starter motor engages.', gearGeo(72, 1.25, .035, .2, .1, 6).rotateY(PI / 2).translate(2.38, 0, 0), { dir: [1, 0, 0], dist: 1.9, stage: .3 });
+  const pistons = [], rods = [];
+  for (let b = 0; b < 2; b++) PINX.forEach((px, i) => {
+    const n = b * 4 + i + 1, x = px + (b ? .2 : -.2);
+    const pg = merge([
+      new THREE.CylinderGeometry(.38, .38, .45, 36).translate(0, .12, 0),
+      new THREE.TorusGeometry(.385, .015, 6, 36).rotateX(PI / 2).translate(0, .26, 0),
+      new THREE.TorusGeometry(.385, .015, 6, 36).rotateX(PI / 2).translate(0, .2, 0),
+      AX(new THREE.CylinderGeometry(.07, .07, .62, 12))
+    ]).rotateX(tilt[b]);
+    pistons.push(makePart(m, `Piston ${n} (${b ? 'right' : 'left'} bank)`, 'Takes the force of the burning fuel and pushes its rod down. The rings seal it against the bore. It flashes orange when its cylinder fires, one every 90° of crank rotation.', pg, { dir: U[b], dist: 2.6, stage: .35, phi: PHI[i], x, bank: b, label: n === 1 ? 'Pistons' : false }));
+    const rg = merge([
+      new THREE.BoxGeometry(.09, L, .16), AX(new THREE.CylinderGeometry(.17, .17, .16, 18)).translate(0, -L / 2, 0), AX(new THREE.CylinderGeometry(.1, .1, .16, 14)).translate(0, L / 2, 0)
+    ]);
+    rods.push(makePart(m, `Connecting rod ${n}`, 'Links a piston to a crank pin. Two rods share each pin, one from each bank, which is how eight cylinders fit on four crank throws.', rg, { dir: U[b], dist: 1.7, stage: .45, phi: PHI[i], x, bank: b, label: n === 1 ? 'Connecting rods' : false }));
+  });
+  const up = new V3(0, 1, 0), pin = new V3(), wp = new V3(), d = new V3();
+  m.th = 0;
+  m.animate = (m, dt, run) => {
+    m.th += 8 * dt * run;
+    crankP.g.rotation.x = fly.g.rotation.x = m.th;
+    pistons.forEach((p, j) => {
+      const a = m.th + p.phi, u = U[p.bank];
+      pin.set(p.x, r * Math.cos(a), r * Math.sin(a));
+      const pu = pin.y * u.y + pin.z * u.z, s = pu + Math.sqrt(L * L - (r * r - pu * pu));
+      wp.set(p.x, u.y * s, u.z * s); p.base.copy(wp);
+      const rod = rods[j]; rod.base.copy(pin).add(wp).multiplyScalar(.5);
+      rod.g.quaternion.setFromUnitVectors(up, d.copy(wp).sub(pin).normalize());
+      if (p !== SEL) {
+        const ph = ((a - (p.bank ? -B : B) - (p.bank ? PI * 2 : 0)) % (PI * 4) + PI * 4) % (PI * 4);
+        p.mat.uniforms.uC.value.copy(CY).lerp(HOT, ph < .8 ? (1 - ph / .8) * clamp(run * 1.5, 0, 1) : 0);
+      }
+    });
+  };
+  return finalize(m);
+}
+
+/* ---------- quadcopter ---------- */
+function buildDrone() {
+  const m = newModel('drone', 'Quadcopter drone', { view: { theta: -.6, phi: 1.0 } });
+  const MP = [[1, 1], [-1, 1], [-1, -1], [1, -1]].map(([a, b]) => [a * 1.414, b * 1.414]);
+  makePart(m, 'Canopy', 'Protective shell over the flight electronics. Keeps out dust and rain and gives a little lift-free streamlining.', new THREE.SphereGeometry(.75, 36, 12, 0, TAU, 0, PI / 2).scale(1.3, .65, 1).translate(0, .12, 0), { dir: [0, 1, 0], dist: 2.6, stage: 0 });
+  makePart(m, 'Landing gear', 'Skids that keep the propellers and camera off the ground.', merge([
+    ...[-.6, .6].map(z => AX(new THREE.CylinderGeometry(.045, .045, 2, 10)).translate(0, -.95, z)),
+    ...[[-.55, -.6], [.55, -.6], [-.55, .6], [.55, .6]].map(([x, z]) => new THREE.CylinderGeometry(.035, .035, .85, 8).translate(x, -.52, z))
+  ]), { dir: [0, -1, 0], dist: 2.3, stage: 0 });
+  MP.forEach(([x, z], i) => makePart(m, `Propeller ${i + 1} (${i % 2 ? 'counter-clockwise' : 'clockwise'})`, 'Pushes air down for lift. To tilt and fly forward, the flight controller spins the rear props a bit faster than the front ones.', merge([
+    new THREE.BoxGeometry(1.6, .025, .17).rotateX(.22), new THREE.CylinderGeometry(.07, .07, .1, 12)
+  ]), { pos: [x, .44, z], dir: [0, 1, 0], dist: 2.0, stage: .1, phi: i % 2 ? -1 : 1, label: i ? false : 'Propellers' }));
+  makePart(m, 'Battery', 'Lithium-polymer pack slung under the frame, which keeps the weight low and centered for stability.', new THREE.BoxGeometry(1.3, .36, .62).translate(0, -.28, 0), { dir: [0, -1, 0], dist: 1.5, stage: .15 });
+  makePart(m, 'Camera gimbal', 'Motorized mount that counter-rotates against the body’s tilt so the camera stays level and the footage stays steady.', merge([
+    new THREE.BoxGeometry(.18, .25, .1).translate(1.0, -.17, 0), new THREE.SphereGeometry(.22, 20, 14).translate(1.0, -.4, 0), AX(new THREE.CylinderGeometry(.09, .09, .14, 16)).translate(1.2, -.4, 0)
+  ]), { dir: [1, -.6, 0], dist: 1.5, stage: .2 });
+  makePart(m, 'Flight controller', 'The brain. Gyros and accelerometers sense tilt hundreds of times a second, and it adjusts each motor’s speed to stay level or move where you steer.', merge([
+    new THREE.BoxGeometry(.75, .05, .75).translate(0, .12, 0), new THREE.BoxGeometry(.24, .06, .24).translate(0, .17, 0),
+    new THREE.BoxGeometry(.12, .05, .2).translate(.24, .16, -.2), new THREE.BoxGeometry(.12, .05, .2).translate(-.24, .16, .2)
+  ]), { dir: [0, 1, 0], dist: 1.4, stage: .3 });
+  MP.forEach(([x, z], i) => makePart(m, `Motor ${i + 1}`, 'Brushless motor. Diagonal pairs spin the same way and neighbors spin opposite, so their torque cancels and the body doesn’t spin. Speed up one pair and the drone turns (yaws).', merge([
+    new THREE.CylinderGeometry(.27, .27, .3, 28), new THREE.CylinderGeometry(.2, .27, .08, 28).translate(0, .19, 0)
+  ]), { pos: [x, .2, z], dir: [0, 1, 0], dist: 1.0, stage: .35, label: i ? false : 'Motors' }));
+  makePart(m, 'Frame', 'Carbon X-frame. Holds the four motors at equal distance from the center so their thrust balances.', merge([
+    new THREE.CylinderGeometry(.8, .8, .08, 8), new THREE.BoxGeometry(4.1, .1, .24).rotateY(PI / 4), new THREE.BoxGeometry(4.1, .1, .24).rotateY(-PI / 4),
+    ...MP.map(([x, z]) => new THREE.CylinderGeometry(.33, .33, .06, 24).translate(x, .04, z))
+  ]), { stage: 0 });
+  const props = m.parts.filter(p => p.name.startsWith('Propeller'));
+  const N = 320, pos = new Float32Array(N * 3), F = [];
+  for (let i = 0; i < N; i++) F.push({ mi: i % 4, r: Math.sqrt(Math.random()) * .75, a: Math.random() * TAU, y: .35 - Math.random() * 3 });
+  const fg = new THREE.BufferGeometry(); fg.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+  const fm = new THREE.PointsMaterial({ color: CY, size: .05, transparent: true, opacity: 0, blending: ADD, depthWrite: false });
+  const flow = new THREE.Points(fg, fm); flow.frustumCulled = false; m.root.add(flow);
+  m.t = 0;
+  m.animate = (m, dt, run, E) => {
+    m.t += dt;
+    props.forEach(p => p.g.rotation.y += p.phi * 34 * dt * run);
+    m.root.position.y = Math.sin(m.t * 1.6) * .1 * run;
+    fm.opacity = run * Math.max(0, 1 - E * 2.5) * .8;
+    if (fm.opacity < .01) return;
+    for (let i = 0; i < N; i++) {
+      const f = F[i], [x, z] = MP[f.mi]; f.y -= dt * run * 3.5; if (f.y < -2.6) f.y = .35;
+      const rr = f.r * (1 - (.35 - f.y) * .08);
+      pos[i * 3] = x + rr * Math.cos(f.a); pos[i * 3 + 1] = f.y; pos[i * 3 + 2] = z + rr * Math.sin(f.a);
+    }
+    fg.attributes.position.needsUpdate = true;
+  };
+  return finalize(m);
+}
+
+/* ---------- mechanical watch movement ---------- */
+function buildWatch() {
+  const m = newModel('watch', 'Watch movement', { view: { theta: .4, phi: .95 } });
+  const P = (x, y, a, d) => [x + d * Math.cos(a * PI / 180), y + d * Math.sin(a * PI / 180)];
+  const C = [0, 0], Bp = P(0, 0, 140, 1.35), T = P(0, 0, 20, .99), F = P(...T, -60, .85), Es = P(...F, -110, .79), Bal = P(...Es, -160, 1.25);
+  const toBal = Math.atan2(Bal[1] - Es[1], Bal[0] - Es[0]), Pf = [Es[0] + .62 * Math.cos(toBal), Es[1] + .62 * Math.sin(toBal)];
+  const arbor = (z0, z1) => AZ(new THREE.CylinderGeometry(.035, .035, z1 - z0, 10)).translate(0, 0, (z0 + z1) / 2);
+  makePart(m, 'Main plate', 'The base the whole movement is built on. Jewels pressed into it hold the bottom pivots of every wheel.', plate(3, .1, .12, -.45), { stage: 0 });
+  makePart(m, 'Balance cock', 'Small bridge holding the top pivot of the balance wheel, usually with a shock-protection jewel.', slab(...Bal, Bal[0] - 1.25, Bal[1] - 1.1, .55, .06, .78), { dir: [0, 0, 1], dist: 3.8, stage: 0 });
+  makePart(m, 'Train bridge', 'Holds the top pivots of the gear train so every wheel stays upright and meshes cleanly.', merge([slab(...T, ...Es, .55, .06, .48), slab(...F, ...Pf, .4, .06, .48)]), { dir: [0, 0, 1], dist: 3.2, stage: .05 });
+  makePart(m, 'Barrel bridge', 'Holds the mainspring barrel and the winding wheels on top of it.', plate(1.25, .1, .08, .05).translate(...Bp, 0), { dir: [0, 0, 1], dist: 2.8, stage: .1 });
+  const bal = makePart(m, 'Balance wheel', 'The timekeeper. It swings back and forth 2.5 times a second, which is 18,000 beats an hour. Shown here slowed down 5×.', merge([
+    plate(.9, .8, .06, 0), ...[0, 1, 2].map(i => new THREE.BoxGeometry(.8, .05, .04).translate(.4, 0, 0).rotateZ(i / 3 * TAU)),
+    AZ(new THREE.CylinderGeometry(.08, .08, .1, 16)), arbor(-.25, .2),
+    ...Array.from({ length: 8 }, (_, i) => AZ(new THREE.CylinderGeometry(.035, .035, .1, 8)).translate(.92 * Math.cos(i / 8 * TAU), .92 * Math.sin(i / 8 * TAU), 0))
+  ]), { pos: [...Bal, .62], dir: [0, 0, 1], dist: 2.5, stage: .2 });
+  const sp = []; for (let i = 0; i <= 420; i++) { const t = i / 420, a = t * 9 * TAU; sp.push(new V3((.12 + .45 * t) * Math.cos(a), (.12 + .45 * t) * Math.sin(a), 0)); }
+  const hs = makePart(m, 'Hairspring', 'A fine spiral that coils and uncoils as the balance swings and pulls it back to center. Its stiffness sets how fast the watch runs.', new THREE.TubeGeometry(new THREE.CatmullRomCurve3(sp), 600, .013, 4, false), { pos: [...Bal, .52], dir: [0, 0, 1], dist: 2.1, stage: .2 });
+  const pal = makePart(m, 'Pallet fork', 'Rocks with every swing of the balance, locking and releasing the escape wheel one tooth at a time and giving the balance a small kick to keep it going. This is the tick.', merge([
+    new THREE.BoxGeometry(.62, .06, .04).translate(.31, 0, 0), new THREE.BoxGeometry(.08, .05, .04).translate(.63, .06, 0), new THREE.BoxGeometry(.08, .05, .04).translate(.63, -.06, 0),
+    ...[1, -1].map(s => new THREE.BoxGeometry(.42, .05, .04).translate(-.18, 0, 0).rotateZ(s * .6)),
+    ...[1, -1].map(s => new THREE.BoxGeometry(.06, .12, .05).translate(-.36 * Math.cos(.6), s * .36 * Math.sin(.6) + s * .03, 0)),
+    AZ(new THREE.CylinderGeometry(.04, .04, .3, 10))
+  ]), { pos: [...Pf, .36], dir: [0, 0, 1], dist: 1.8, stage: .3 });
+  const W = (name, info, pos, wheel, pinion, dist, stage) => makePart(m, name, info, merge([wheel, pinion.translate(0, 0, -.12), arbor(-.2, .1)]), { pos, dir: [0, 0, 1], dist, stage });
+  const esc = W('Escape wheel', '15 teeth. Advances half a tooth on every beat. It turns 10× faster than the fourth wheel that drives it.', [...Es, .36], gearGeo(15, .42, .07, .03, .04), gearGeo(8, .072, .018, .02, .08), 1.45, .35);
+  const fourth = W('Fourth wheel', '80 teeth. Turns exactly once a minute, so this is the wheel that usually carries the seconds hand.', [...F, .24], gearGeo(80, .72, .018, .03, .04, 4), gearGeo(10, .1, .02, .03, .08), 1.15, .4);
+  const third = W('Third wheel', '75 teeth. A middle step that raises the speed between the center wheel and the fourth wheel.', [...T, .12], gearGeo(75, .75, .02, .03, .04, 4), gearGeo(10, .11, .022, .03, .08), .85, .45);
+  const center = makePart(m, 'Center wheel', '80 teeth. Turns once an hour and carries the minute hand on its long arbor.', merge([gearGeo(80, .88, .022, .03, .04, 4), gearGeo(10, .15, .03, .03, .08).translate(0, 0, -.2), arbor(-.6, .4)]), { pos: [0, 0, 0], dir: [0, 0, 1], dist: .6, stage: .5 });
+  const barrel = makePart(m, 'Mainspring barrel', 'Drum holding the coiled mainspring, the power source. Its 80 teeth turn slowly, about once every 8 hours, as the spring unwinds over roughly two days.', merge([
+    AZ(new THREE.CylinderGeometry(1.1, 1.1, .26, 56)), gearGeo(80, 1.2, .03, 1.0, .07).translate(0, 0, -.0), arbor(-.25, .2)
+  ]), { pos: [...Bp, -.2], dir: [0, 0, 1], dist: .3, stage: .55 });
+  m.ph = 0;
+  const A = 3.4, palA = toBal + PI;
+  m.animate = (m, dt, run) => {
+    m.ph += dt * run * PI;                           // 0.5 Hz swing = real 2.5 Hz slowed 5×
+    const n = Math.floor(m.ph / PI), fr = m.ph / PI - n, ease = clamp(fr / .15, 0, 1), e1 = ease * ease * (3 - 2 * ease);
+    const b = A * Math.sin(m.ph), e = -(n + e1) * TAU / 30;
+    bal.g.rotation.z = b; hs.g.rotation.z = b * .25; hs.g.scale.set(1 + .06 * b / A, 1 + .06 * b / A, 1);
+    pal.g.rotation.z = palA + .16 * Math.cos(PI * (n + e1));
+    esc.g.rotation.z = e;
+    const f = -e * 8 / 80, t = -f * 10 / 75, c = -t * 10 / 80;
+    fourth.g.rotation.z = f; third.g.rotation.z = t; center.g.rotation.z = c; barrel.g.rotation.z = -c * 10 / 80;
+  };
+  return finalize(m);
+}
+
+/* ---------- imported glTF ---------- */
+function buildGLB(obj, name) {
+  obj.updateMatrixWorld(true);
+  const meshes = []; obj.traverse(o => { if (o.isMesh && o.geometry) meshes.push(o); });
+  if (!meshes.length) throw new Error('No meshes found in that file.');
+  const box = new THREE.Box3().setFromObject(obj), c = box.getCenter(new V3()), s = 7 / (box.getSize(new V3()).length() || 1);
+  const m = newModel('glb', name, { view: { theta: -.7, phi: 1.1 } });
+  const items = meshes.map(o => {
+    const g = o.geometry.clone(); g.applyMatrix4(o.matrixWorld); g.translate(-c.x, -c.y, -c.z); g.scale(s, s, s);
+    if (!g.attributes.normal) g.computeVertexNormals();
+    g.computeBoundingBox(); const pc = g.boundingBox.getCenter(new V3()); g.translate(-pc.x, -pc.y, -pc.z);
+    return { g, pc, d: pc.length(), name: o.name };
+  });
+  const maxD = Math.max(...items.map(i => i.d), 1e-3);
+  items.forEach((it, i) => makePart(m, it.name || 'Part ' + (i + 1), 'Imported part. It moves outward along the line from the model center to its own center; parts farther out separate first.', it.g, {
+    pos: it.pc, dir: it.d > 1e-4 ? it.pc.clone() : new V3(0, 1, 0), dist: 1.2 + it.d * .9, stage: .5 * (1 - it.d / maxD)
+  }));
+  return finalize(m);
+}
+function disposeModel(m) {
+  m.root.traverse(o => { if (o.geometry) o.geometry.dispose(); if (o.material) o.material.dispose(); });
+}
+
+/* ---------- part details ---------- */
+const DETAILS = {
+  engine: {
+    'Nacelle': { how: 'The inlet slows incoming air slightly and hands it to the fan evenly, even in a steep climb or a crosswind. The rear section usually houses the thrust reverser, which redirects bypass air forward after landing to help slow the plane.', facts: ['The inlet lip is heated with hot air bled from the engine so ice can’t build up', 'Lined with honeycomb acoustic panels that soak up fan noise', 'The fan case inside it must contain a blade released at full power; engines are certified by actually doing this'], made: 'Aluminum and carbon-fiber composite, over a Kevlar-wrapped or composite fan case', links: ['Fan', 'Spinner', 'Exhaust nozzle'] },
+    'Spinner': { how: 'The blade roots near the hub move slowly and do little work, so the spinner’s cone steers air outward toward the faster, more effective part of each blade.', facts: ['Turns with the fan on the low-pressure spool', 'Many carry a painted spiral so ground crews can see at a glance that the engine is still turning', 'Its shape and spin help fling ice off before it reaches the blades'], made: 'Composite or aluminum', links: ['Fan', 'Shafts'] },
+    'Fan': { how: 'Each blade is a wing turned on its side. A turbofan’s core idea: accelerating a huge amount of air a little is far more fuel-efficient than accelerating a small amount of air a lot, which is what older turbojets did.', facts: ['Bypass ratio, the air going around the core vs. through it, runs about 5:1 to over 10:1 on modern airliner engines', 'Blade tips can pass the speed of sound at takeoff power', 'Wide, hollow or composite blades keep weight down on fans 2–3+ m across'], made: 'Titanium, or carbon-fiber composite with titanium leading edges', links: ['Spinner', 'Low-pressure compressor', 'Low-pressure turbine', 'Shafts'] },
+    'Low-pressure compressor': { how: 'Rows of spinning blades (rotors) alternate with rows of fixed vanes (stators). Each rotor speeds the air up; each stator slows it back down, turning that speed into pressure.', facts: ['Spins at fan speed, the slower of the two spools', 'Typically 2–4 stages', 'Bleed valves dump air at low power to keep the compressor from stalling'], made: 'Titanium alloys', links: ['Fan', 'High-pressure compressor', 'Shafts'] },
+    'High-pressure compressor': { how: 'Same rotor-and-stator principle as the booster, but faster, with more stages and tighter clearances. Some of this compressed air is tapped off to pressurize the cabin and heat the wings against ice.', facts: ['Usually 9–11 stages on large turbofans', 'Modern engines squeeze air to roughly 40–60 times outside pressure overall', 'Variable stator vanes swivel to keep airflow matched across the power range', 'Compression alone heats the air by several hundred °C'], made: 'Titanium at the front, nickel alloys in the hotter rear stages', links: ['Low-pressure compressor', 'Combustor', 'High-pressure turbine'] },
+    'Combustor': { how: 'Only part of the air is used to burn the fuel. The rest flows through rows of holes in the liner to cool its walls and dilute the gas before it hits the turbine. Igniters light it once at startup, then the flame burns continuously.', facts: ['Flame temperatures reach roughly 1,700–2,000 °C, above the melting point of the liner metal', 'Fuel nozzles atomize fuel into a fine mist for clean burning', 'Lean-burn designs cut nitrogen-oxide emissions'], made: 'Nickel superalloy liner with a ceramic thermal-barrier coating', links: ['High-pressure compressor', 'High-pressure turbine'] },
+    'High-pressure turbine': { how: 'A ring of fixed nozzle vanes aims the hot gas onto the turbine blades at the best angle. The gas expands and spins the turbine, which extracts enough power to drive the entire high-pressure compressor.', facts: ['Usually 1–2 stages', 'Cooling air bleeds through tiny holes to form a protective film on each blade', 'Blades are often cast as a single crystal of nickel superalloy so they resist stretching at red heat', 'Turns several times faster than the fan spool'], made: 'Single-crystal nickel superalloys with ceramic coatings', links: ['Combustor', 'High-pressure compressor', 'Shafts'] },
+    'Low-pressure turbine': { how: 'Larger, slower stages that pull most of the remaining energy out of the gas and send it up the inner shaft to the fan, which makes most of the thrust.', facts: ['Typically 3–7 stages', 'Grows in diameter toward the back as the gas expands', 'Geared turbofans put a reduction gearbox between this turbine and the fan so each can run at its best speed'], made: 'Nickel alloys; some newer engines use lightweight titanium-aluminide blades', links: ['Fan', 'Low-pressure compressor', 'Exhaust nozzle', 'Shafts'] },
+    'Exhaust nozzle': { how: 'The narrowing nozzle speeds up the core gas as it leaves; the tail cone (the plug) smooths the flow and reduces drag.', facts: ['On high-bypass engines the core exhaust provides only a minority of the thrust', 'Saw-tooth chevron edges on some nozzles mix the jet more gently and cut noise', 'Exhaust gas temperature (EGT) is one of the key engine-health readings in the cockpit'], made: 'Nickel and titanium alloys; some use ceramic-matrix composites', links: ['Low-pressure turbine', 'Nacelle'] },
+    'Shafts': { how: 'The low-pressure shaft runs through the hollow high-pressure shaft. Splitting them lets each compressor-and-turbine pair spin at its own best speed instead of being locked together.', facts: ['Two-spool designs are most common; some Rolls-Royce engines use three', 'The high-pressure spool turns several times faster than the low-pressure spool', 'Supported on oil-cooled ball and roller bearings'], made: 'High-strength steel and nickel alloys', links: ['Fan', 'Low-pressure turbine', 'High-pressure compressor', 'High-pressure turbine'] }
+  },
+  gear: {
+    'Front cover': { how: 'Locates the input shaft’s bearing and seal so the sun gear stays perfectly centered in the planets.', facts: ['Bolted on with 8 bolts here', 'A lip seal around the shaft keeps oil in and dirt out'], made: 'Cast aluminum or iron', links: ['Sun gear', 'Rear housing'] },
+    'Rear housing': { how: 'Holds everything in alignment and carries the output bearing. The bottom is partly filled with oil that the gears splash around to lubricate themselves.', facts: ['Splash lubrication needs no pump', 'Real housings often have cooling fins for heavy duty'], made: 'Cast iron or aluminum', links: ['Ring gear', 'Carrier'] },
+    'Ring gear': { how: 'Because the ring is locked in place, the planets have no choice but to roll around the inside of it, and as they roll they drag the carrier with them.', facts: ['48 internal teeth', 'Its tooth count must equal sun + 2 × planet: 12 + 2 × 18 = 48', 'Locking a different member gives a different ratio; this is how automatic transmissions shift gears'], made: 'Hardened steel', links: ['Planet gear', 'Rear housing'] },
+    'Sun gear': { how: 'The input spins the sun, which pushes on all three planets at once. That splits the torque three ways, so each tooth carries only a third of the load.', facts: ['12 teeth', 'The fastest-turning part of the set', 'Floats slightly so the three planets share the load evenly'], made: 'Case-hardened steel', links: ['Planet gear', 'Front cover'] },
+    'Planet gear': { how: 'Each planet meshes with the sun on one side and the ring on the other. Pushed by the sun and held by the ring, it spins on its pin and orbits the center at the same time.', facts: ['18 teeth each', 'Spaced 120° apart so the forces balance', 'Ride on needle bearings around the carrier pins', 'Sharing the load three ways is why planetary sets are so compact for the torque they handle'], made: 'Case-hardened steel', links: ['Sun gear', 'Ring gear', 'Carrier'] },
+    'Carrier': { how: 'The output. It turns the same direction as the sun but 5× slower, and with about 5× the torque.', facts: ['Ratio = 1 + ring ÷ sun = 1 + 48 ÷ 12 = 5:1', 'A good planetary stage loses only about 2–3% to friction', 'Stack two stages and the ratios multiply (5 × 5 = 25:1)'], made: 'Steel or ductile iron', links: ['Planet gear', 'Rear housing'] }
+  },
+  v8: {
+    'Engine block': { how: 'The cylinders are bored straight into the block and the pistons slide inside them. Below, the crankcase holds the crankshaft on main bearings. Coolant jackets around each bore carry heat away to the radiator.', facts: ['90° between banks is the natural angle for a V8 with a cross-plane crank', 'Cast iron, or aluminum with iron cylinder liners', 'Displacement = bore area × stroke × 8 cylinders'], made: 'Cast iron or aluminum alloy', links: ['Crankshaft', 'Piston', 'Cylinder head', 'Oil pan'] },
+    'Intake manifold': { how: 'Air enters through the throttle body at the front, fills the central plenum, then splits into a runner for each cylinder. Pressing the gas pedal opens the throttle, letting in more air, and the computer adds fuel to match.', facts: ['Runner length is tuned so pressure waves help pack in extra air at certain rpm', 'Plastic manifolds run cooler than aluminum, so the air is denser', 'Placed in the valley of the V to keep runners short and equal'], made: 'Aluminum or glass-filled nylon', links: ['Cylinder head', 'Engine block'] },
+    'Oil pan': { how: 'Collects oil draining down from the engine. A pickup tube near the bottom feeds the oil pump, which pressurizes the oil and sends it to every bearing.', facts: ['Holds about 5–8 quarts on many V8s', 'Internal baffles stop oil sloshing away from the pickup in hard corners', 'Race engines often use a dry sump with a separate tank instead'], made: 'Stamped steel or cast aluminum', links: ['Engine block', 'Crankshaft'] },
+    'Valve cover': { how: 'Seals in the oil that lubricates the valve gear while letting crankcase gases vent through a PCV valve to be burned again.', facts: ['Often carries the oil filler cap', 'Sealed to the head with a rubber gasket', 'Easy to remove for valve adjustments'], made: 'Stamped steel, aluminum or plastic', links: ['Cylinder head'] },
+    'Cylinder head': { how: 'Intake valves open to let the air-fuel mix in; exhaust valves open to let burned gas out. A camshaft times every opening. The spark plug fires at the top of the compression stroke.', facts: ['2 valves per cylinder on pushrod V8s, 4 on overhead-cam designs', 'Compression ratio typically around 9–11:1', 'A head gasket seals it to the block against combustion pressure'], made: 'Aluminum alloy with steel valve seats', links: ['Valve cover', 'Engine block', 'Piston', 'Intake manifold'] },
+    'Crankshaft': { how: 'Each connecting rod pushes on an offset crank pin, like your leg on a bicycle pedal, turning straight-line force into rotation. Counterweights opposite each pin cancel the vibration from the spinning mass.', facts: ['4 crank throws with 2 rods on each, one from each bank', 'Stroke = 2 × throw radius', 'Cross-plane pins at 90° steps give each bank uneven exhaust pulses, which is the source of the V8 burble', 'Flat-plane cranks (pins at 180°) rev higher and sound like a race car'], made: 'Forged steel or nodular cast iron', links: ['Connecting rod', 'Flywheel', 'Engine block'] },
+    'Flywheel': { how: 'Its mass resists changes in speed, so it soaks up energy during each power pulse and gives it back between them, smoothing out the engine.', facts: ['The teeth around the rim are where the starter motor engages', 'The clutch bolts to it on manual cars', 'Automatic cars use a thin flexplate instead, because the torque converter provides the mass'], made: 'Cast iron or steel', links: ['Crankshaft'] },
+    'Piston': { how: 'Each cylinder runs a four-stroke cycle: intake (down), compression (up), power (down), exhaust (up). It fires once every two crank revolutions, and with eight cylinders staggered that’s one power stroke every 90°.', facts: ['Usually 3 rings: two compression rings that seal and one oil-control ring', 'The wrist pin links it to the connecting rod', 'At 6,000 rpm a piston changes direction 200 times per second'], made: 'Cast or forged aluminum alloy', links: ['Connecting rod', 'Cylinder head', 'Engine block'] },
+    'Connecting rod': { how: 'Carries the push from the piston down to the crank pin. Its big end swings in a circle with the crank while its small end moves straight up and down with the piston.', facts: ['The big end splits in two and bolts around the crank pin over bearing shells', 'Pulled hard at the top of every exhaust stroke, so it’s built for tension as well as compression', 'Racing rods use titanium or forged aluminum to save weight'], made: 'Forged steel or powdered metal', links: ['Piston', 'Crankshaft'] }
+  },
+  drone: {
+    'Canopy': { how: 'A light shell that protects the flight controller and wiring from dust, rain and crash debris.', facts: ['Often carries status LEDs or the GPS antenna on top', 'Snap-fit so it comes off quickly for repairs'], made: 'Injection-molded plastic', links: ['Flight controller', 'Frame'] },
+    'Flight controller': { how: 'Senses the drone’s tilt and rotation, compares it to what you’re commanding, and adjusts each motor’s speed to close the gap, running this control loop hundreds to thousands of times a second.', facts: ['Combines gyroscope, accelerometer and barometer, plus GPS and compass on camera drones', 'Sends speed commands to an electronic speed controller (ESC) for each motor', 'Mounted on rubber grommets to isolate motor vibration'], made: 'Circuit board with a microcontroller and sensors', links: ['Motor', 'Battery', 'Canopy'] },
+    'Frame': { how: 'Holds all four motors the same distance from the center, so equal thrust means level flight. Stiffness matters: a frame that flexes confuses the flight controller.', facts: ['The diagonal motor-to-motor distance sets the largest prop it can swing', 'X layout gives equal control in pitch and roll', 'Arms are the usual crash casualty and are often replaceable'], made: 'Carbon-fiber plate and arms', links: ['Motor', 'Landing gear', 'Battery'] },
+    'Motor': { how: 'Brushless outrunner: electromagnets on the fixed center switch on in sequence and pull the magnets inside the spinning outer bell around. With no brushes to wear, they run for hundreds of hours.', facts: ['Rated in KV: rpm per volt with no load', 'Each one has its own electronic speed controller (ESC)', 'Diagonal pairs spin the same way; neighbors spin opposite, so the torques cancel'], made: 'Copper windings, neodymium magnets, aluminum bell', links: ['Propeller', 'Frame', 'Flight controller'] },
+    'Propeller': { how: 'Pushes air down to create lift. Every move is a speed difference: tilt forward by speeding up the rear props, turn by speeding up one diagonal pair against the other.', facts: ['Sized by diameter × pitch, such as 9 × 4.5 inches', 'Lift rises roughly with the square of rpm', 'Clockwise and counter-clockwise props are mirror images and aren’t interchangeable'], made: 'Glass-filled nylon or carbon fiber', links: ['Motor'] },
+    'Battery': { how: 'Supplies high current to all four motors at once. Hanging it underneath lowers the center of gravity for stability.', facts: ['LiPo cells run 3.7 V nominal each; a "4S" pack has 4 cells in series (14.8 V)', 'Typical flight time is about 5–30 minutes depending on size', 'Usually the single heaviest part of the drone'], made: 'Lithium-polymer cells in a protective wrap', links: ['Frame', 'Flight controller'] },
+    'Camera gimbal': { how: 'Its own sensors detect the body tilting and drive small brushless motors the opposite way, so the camera stays level and the footage stays smooth.', facts: ['Usually 3 axes: pitch, roll and yaw', 'Rubber dampers isolate it from motor vibration', 'Reacts faster than the airframe moves'], made: 'Aluminum or magnesium arms, brushless gimbal motors', links: ['Frame'] },
+    'Landing gear': { how: 'Lifts the body high enough that the camera and props clear the ground on takeoff and landing.', facts: ['Larger drones fold the legs up in flight to clear the camera’s view', 'Flexible enough to absorb a hard landing'], made: 'Carbon tube or plastic', links: ['Frame'] }
+  },
+  watch: {
+    'Main plate': { how: 'The foundation every other part screws onto. The bottom pivot of each wheel turns in a jewel set into this plate.', facts: ['Jewels are synthetic rubies, used because they’re hard and nearly frictionless', 'The dial and hands mount on its other side', 'Often decorated with circular graining (perlage)'], made: 'Brass, usually rhodium- or gold-plated', links: ['Train bridge', 'Barrel bridge'] },
+    'Balance cock': { how: 'Supports the top pivot of the balance staff. The regulator, which fine-tunes the watch’s rate, is usually mounted here.', facts: ['A shock-absorbing jewel setting protects the delicate balance pivots if the watch is dropped', 'Moving the regulator a hair speeds up or slows down the watch'], made: 'Brass or German silver', links: ['Balance wheel', 'Hairspring'] },
+    'Train bridge': { how: 'Holds the top pivots of the gear train so every wheel stands perfectly upright and meshes cleanly.', facts: ['Each pivot hole carries a jewel', 'Removed early in a service to get at the wheels'], made: 'Plated brass', links: ['Third wheel', 'Fourth wheel', 'Escape wheel'] },
+    'Barrel bridge': { how: 'Holds the mainspring barrel in place. On top sit the winding wheels that the crown turns to wind the spring.', facts: ['A small click spring stops the mainspring from unwinding backward through the crown', 'Often the largest bridge in the movement'], made: 'Plated brass', links: ['Mainspring barrel'] },
+    'Balance wheel': { how: 'Works like a pendulum that doesn’t care which way the watch is held: the hairspring pulls it back, it overshoots, and it swings back again. Each swing takes the same time, so it’s the watch’s reference for time.', facts: ['18,000 beats per hour = 2.5 full swings, or 5 ticks, per second', 'Swings about 270° each way when fully wound', 'Screws around the rim adjust its weight distribution and rate'], made: 'Glucydur (beryllium-copper alloy)', links: ['Hairspring', 'Pallet fork', 'Balance cock'] },
+    'Hairspring': { how: 'Stores energy as it winds and unwinds with each swing, always pulling the balance back toward center. Its stiffness and the balance’s weight together set the beat rate.', facts: ['Thinner than a human hair, a few hundredths of a millimeter thick', 'Special alloys or silicon keep it from drifting with temperature or magnetism'], made: 'Nivarox alloy or silicon', links: ['Balance wheel', 'Balance cock'] },
+    'Pallet fork': { how: 'A pin on the balance knocks the fork side to side on every swing. Each knock unlocks one escape-wheel tooth; the tooth slides across a pallet jewel and pushes the fork, which passes that push back to the balance to keep it swinging.', facts: ['Two jewels: entry pallet and exit pallet', 'This Swiss lever escapement was invented by Thomas Mudge in the 1750s', 'The tick-tock you hear is the teeth landing on the pallets'], made: 'Steel with synthetic ruby pallet jewels', links: ['Escape wheel', 'Balance wheel'] },
+    'Escape wheel': { how: 'The last wheel in the train. It wants to spin freely, but the pallet fork lets it advance just half a tooth per tick.', facts: ['15 teeth × 2 ticks per tooth × 10 rpm = 300 ticks per minute', 'Club-shaped tooth tips share the impulse work with the pallet jewels'], made: 'Hardened steel or silicon', links: ['Pallet fork', 'Fourth wheel'] },
+    'Fourth wheel': { how: 'Driven by the third wheel, it drives the escape pinion 10× faster. Because it turns exactly once a minute, the seconds hand sits on its arbor.', facts: ['80 teeth driving an 8-leaf pinion = 10:1', '1 turn per minute'], made: 'Brass wheel, steel pinion', links: ['Third wheel', 'Escape wheel'] },
+    'Third wheel': { how: 'A step-up stage between the center wheel and the fourth wheel. Splitting the speed increase across stages keeps each gear a practical size.', facts: ['75 teeth driving a 10-leaf pinion = 7.5:1', '1 turn every 7.5 minutes'], made: 'Brass wheel, steel pinion', links: ['Center wheel', 'Fourth wheel'] },
+    'Center wheel': { how: 'Driven straight from the mainspring barrel. It turns once an hour, so the minute hand fits on its long arbor through the center of the dial.', facts: ['80 teeth driving the third wheel’s 10-leaf pinion = 8:1', '1 turn per hour', 'The hour hand is geared down 12:1 from it through the motion works under the dial'], made: 'Brass wheel, steel pinion and arbor', links: ['Mainspring barrel', 'Third wheel'] },
+    'Mainspring barrel': { how: 'The coiled mainspring inside slowly unwinds and turns the barrel, which drives the whole gear train. Everything after it trades speed for time.', facts: ['Turns about once every 8 hours (80 teeth driving a 10-leaf pinion)', 'A full wind typically runs the watch for around two days', 'Automatic watches use a slipping spring end so they can’t be overwound'], made: 'Brass barrel with a steel-alloy mainspring', links: ['Center wheel', 'Barrel bridge'] }
+  }
+};
+function detailsFor(p) {
+  const d = DETAILS[M.key]; if (!d) return null;
+  const k = Object.keys(d).sort((a, b) => b.length - a.length).find(k => p.name.startsWith(k));
+  return k ? d[k] : null;
+}
+const esc = t => String(t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+let OPEN = false;
+function renderInfo(p) {
+  const d = detailsFor(p);
+  $('mtog').style.display = d ? '' : 'none';
+  $('info').classList.toggle('open', !!d && OPEN);
+  $('mtog').textContent = OPEN ? 'Less' : 'More details';
+  if (!d) { $('more').innerHTML = ''; return; }
+  const links = d.links.map(l => M.parts.find(q => q.name.startsWith(l) && q !== p)).filter(Boolean);
+  $('more').innerHTML = `<h3>How it works</h3><p>${esc(d.how)}</p><h3>Key facts</h3><ul>${d.facts.map(f => `<li>${esc(f)}</li>`).join('')}</ul><h3>Made of</h3><p>${esc(d.made)}</p>` +
+    (links.length ? `<h3>Works with</h3><div class="chips">${links.map((q, i) => `<button data-i="${M.parts.indexOf(q)}">${esc(q.label || q.name)}</button>`).join('')}</div>` : '');
+  $('more').querySelectorAll('.chips button').forEach(b => b.onclick = () => select(M.parts[+b.dataset.i]));
+}
+
+/* ---------- state ---------- */
+const cache = {};
+let M = null, SEL = null, ISO = false, LABELS = true, PINCH = 'explode';
+let E = 0, ET = 0, run = 0, RT = 0, idle = 0, STEP = -1;
+const view = { theta: 0, phi: 1.1, zoom: 1, z: 1, vt: 0, vp: 0, ex: 0 };
+let W = 1, H = 1, EDGE = 1;
+const GLOW = { low: [.45, .7, .15], medium: [.7, .85, .3], high: [1, 1, .5] };
+let glow = 'medium';
+try { glow = localStorage.getItem('holoGlow') || 'medium'; if (!GLOW[glow]) glow = 'medium'; } catch (e) {}
+function setGlow(g) {
+  glow = g; [uGlow.value, EDGE, bloom.strength] = GLOW[g];
+  $('glow').textContent = 'Glow: ' + g;
+  try { localStorage.setItem('holoGlow', g); } catch (e) {}
+}
+
+function setET(v) { ET = clamp(v, 0, 1); $('ex').value = Math.round(ET * 100); }
+function exitStep() { if (STEP < 0) return; const f = STEP / M.order.length; STEP = -1; E = f; setET(f); }
+function step(d) {
+  const n = M.order.length; if (!n) return;
+  if (STEP < 0) STEP = M.order.filter(p => p.k > .5).length;
+  const prev = STEP; STEP = clamp(STEP + d, 0, n);
+  if (STEP !== prev) select(d > 0 ? M.order[STEP - 1] : M.order[STEP]);
+  $('ex').value = Math.round(STEP / n * 100);
+  idle = 0; hideHint();
+}
+function fit() {
+  if (!M) return;
+  const vf = camera.fov * PI / 180, hf = 2 * Math.atan(Math.tan(vf / 2) * camera.aspect);
+  M.fit = M.R * .98 / Math.sin(Math.min(vf, hf) / 2);
+}
+function resize() {
+  W = stage.clientWidth; H = stage.clientHeight;
+  renderer.setSize(W, H); composer.setSize(W, H);
+  camera.aspect = W / H; camera.updateProjectionMatrix(); fit();
+}
+addEventListener('resize', resize);
+
+function switchModel(m) {
+  if (M) scene.remove(M.root);
+  if (M && M.key === 'glb' && M !== m) disposeModel(M);
+  M = m; scene.add(m.root); STEP = -1;
+  m.parts.forEach(p => p.k = 0);
+  select(null);
+  view.theta = m.view.theta; view.phi = m.view.phi; view.zoom = 1; view.vt = view.vp = 0;
+  rings.position.y = dust.position.y = m.floor;
+  $('mname').textContent = m.title;
+  document.querySelectorAll('#models .b[data-m]').forEach(b => b.classList.toggle('on', b.dataset.m === m.key));
+  fit(); buildLabels(); buildList();
+  E = 0; setET(0); setTimeout(() => { if (M === m && ET === 0 && STEP < 0) setET(.45); }, 700);
+}
+const BUILD = { engine: buildEngine, v8: buildV8, drone: buildDrone, watch: buildWatch, gear: buildGearbox };
+function getModel(k) { return cache[k] || (cache[k] = BUILD[k]()); }
+
+/* ---------- selection, labels, parts list ---------- */
+function select(p) {
+  if (SEL) { SEL.mat.uniforms.uC.value.copy(CY); SEL.lm.color.copy(CY); }
+  SEL = p;
+  if (p) {
+    p.mat.uniforms.uC.value.copy(HOT); p.lm.color.copy(HOT);
+    $('iname').textContent = p.name; $('itext').textContent = p.info; renderInfo(p); $('info').scrollTop = 0;
+    $('info').classList.add('show'); $('parts').classList.remove('show'); $('plist').classList.remove('on');
+  } else { $('info').classList.remove('show'); ISO = false; }
+  $('iso').classList.toggle('on', ISO); $('iso').textContent = ISO ? 'Show all' : 'Isolate';
+  if (M) {
+    M.labels && M.labels.forEach((d, i) => d.classList.toggle('sel', M.parts[i] === SEL));
+    document.querySelectorAll('#parts button').forEach((b, i) => b.classList.toggle('sel', M.parts[i] === SEL));
+  }
+}
+function buildLabels() {
+  const L = $('labs'); L.textContent = '';
+  M.labels = M.parts.length <= 60 ? M.parts.map(p => { const d = document.createElement('div'); d.className = 'lab'; d.textContent = p.label || p.name; d.onclick = () => select(p); L.appendChild(d); return d; }) : [];
+}
+function buildList() {
+  const P = $('parts'); P.textContent = '';
+  M.parts.forEach((p, i) => { const b = document.createElement('button'); b.textContent = p.name; b.onclick = () => select(M.parts[i]); P.appendChild(b); });
+}
+const tmp = new V3(), svgL = $('leaders');
+const visible = el => el.classList.contains('show') ? el.getBoundingClientRect() : null;
+// Callout layout: labels stack in two columns beside the model, never overlapping,
+// each tied to its part by a leader line.
+function updateLabels() {
+  const a = LABELS ? (STEP >= 0 ? 1 : clamp((E - .2) / .2, 0, 1)) : 0;
+  let top = $('top').getBoundingClientRect().bottom + 8;
+  const bot = $('dock').getBoundingClientRect().top - 10;
+  const covered = W < 640 && (visible($('info')) || visible($('parts')));
+  const vis = [], cx = W / 2;
+  M.labels.forEach((d, i) => {
+    const p = M.parts[i];
+    const txt = p === SEL ? p.name : (p.label || p.name);
+    if (d.textContent !== txt) { d.textContent = txt; d._w = 0; }
+    let o = p === SEL ? 1 : p.label === false ? 0 : a;
+    if (STEP >= 0 && p !== SEL && p.k < .5) o = 0;
+    if (ISO && SEL && p !== SEL) o = 0;
+    if (covered) o = 0;
+    if (o > .02) {
+      tmp.copy(p.c); p.g.localToWorld(tmp); tmp.project(camera);
+      if (tmp.z > 1) o = 0;
+    }
+    if (o <= .02) { d.style.opacity = 0; d.style.pointerEvents = 'none'; d._on = false; return; }
+    const ax = (tmp.x * .5 + .5) * W, ay = (-tmp.y * .5 + .5) * H;
+    let side = d._side;
+    if (!d._on || side === undefined) side = ax < cx ? 0 : 1;
+    else if (side === 0 && ax > cx + 50) side = 1;
+    else if (side === 1 && ax < cx - 50) side = 0;
+    if (!d._w) { d._w = d.offsetWidth; d._h = d.offsetHeight; }
+    vis.push({ d, p, ax, ay, o, side, fresh: !d._on });
+    d._side = side; d._on = true;
+  });
+  let svg = '';
+  [0, 1].forEach(s => {
+    const L = vis.filter(v => v.side === s).sort((u, v) => u.ay - v.ay);
+    if (!L.length) return;
+    let prev = -1e9, ph = 0;
+    for (const v of L) { v.ty = Math.max(v.ay, prev + (ph + v.d._h) / 2 + 6, top + v.d._h / 2); prev = v.ty; ph = v.d._h; }
+    let next = 1e9, nh = 0;
+    for (let i = L.length - 1; i >= 0; i--) { const v = L[i]; v.ty = Math.min(v.ty, next - (nh + v.d._h) / 2 - 6, bot - v.d._h / 2); next = v.ty; nh = v.d._h; }
+    const edge = s ? Math.max(...L.map(v => v.ax)) : Math.min(...L.map(v => v.ax));
+    for (const v of L) {
+      const d = v.d, w = d._w;
+      d._y = v.fresh || d._y === undefined ? v.ty : d._y + (v.ty - d._y) * .3;
+      const x = s ? clamp(edge + 36, cx + 8, W - 10 - w) : clamp(edge - 36 - w, 10, cx - 8 - w);
+      d.style.opacity = v.o; d.style.pointerEvents = 'auto';
+      d.style.transform = `translate(${x.toFixed(1)}px,${(d._y - d._h / 2).toFixed(1)}px)`;
+      const ex = s ? x : x + w, kx = ex + (s ? -12 : 12);
+      svg += `<g class="${v.p === SEL ? 's' : ''}" opacity="${v.o.toFixed(2)}"><path d="M${v.ax.toFixed(1)} ${v.ay.toFixed(1)}L${kx.toFixed(1)} ${d._y.toFixed(1)}L${ex.toFixed(1)} ${d._y.toFixed(1)}"/><circle cx="${v.ax.toFixed(1)}" cy="${v.ay.toFixed(1)}" r="2.5"/></g>`;
+    }
+  });
+  svgL.innerHTML = svg;
+}
+
+/* ---------- gestures ---------- */
+const ptrs = new Map(); let pinch0 = 0, tap = null, lastTap = 0;
+const pdist = () => { const [a, b] = [...ptrs.values()]; return Math.hypot(a.x - b.x, a.y - b.y); };
+const ray = new THREE.Raycaster(), ndc = new THREE.Vector2();
+function hitPart(x, y) {
+  const r = cv.getBoundingClientRect();
+  ndc.set((x - r.left) / r.width * 2 - 1, -(y - r.top) / r.height * 2 + 1);
+  ray.setFromCamera(ndc, camera);
+  const hit = ray.intersectObjects(M.parts.map(p => p.fill), false).find(h => h.object.userData.part.mat.uniforms.uO.value > .3);
+  return hit ? hit.object.userData.part : null;
+}
+function pick(x, y) { select(hitPart(x, y)); }
+cv.addEventListener('pointerdown', e => {
+  cv.setPointerCapture(e.pointerId);
+  ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY });
+  idle = 0; hideHint();
+  if (ptrs.size === 1) { tap = { x: e.clientX, y: e.clientY, t: performance.now() }; view.vt = view.vp = 0; }
+  else { tap = null; if (ptrs.size === 2) pinch0 = pdist(); }
+});
+cv.addEventListener('pointermove', e => {
+  const p = ptrs.get(e.pointerId); if (!p) return;
+  const dx = e.clientX - p.x, dy = e.clientY - p.y; p.x = e.clientX; p.y = e.clientY;
+  if (tap && Math.hypot(e.clientX - tap.x, e.clientY - tap.y) > 8) tap = null;
+  if (ptrs.size === 1) {
+    view.vt = -dx * .006; view.vp = -dy * .006;
+    view.theta += view.vt; view.phi = clamp(view.phi + view.vp, .12, PI - .12);
+  } else if (ptrs.size === 2) {
+    const d = pdist(), delta = (d - pinch0) / Math.min(W, H); pinch0 = d;
+    if (PINCH === 'explode') { exitStep(); setET(ET + delta * 2); }
+    else view.zoom = clamp(view.zoom * (1 - delta * 1.6), .3, 3);
+  }
+});
+function up(e) {
+  if (!ptrs.has(e.pointerId)) return;
+  ptrs.delete(e.pointerId);
+  if (ptrs.size === 2) pinch0 = pdist();
+  if (tap && e.type === 'pointerup' && performance.now() - tap.t < 350) {
+    const now = performance.now();
+    if (now - lastTap < 320) { exitStep(); setET(ET > .5 ? 0 : 1); lastTap = 0; }
+    else { lastTap = now; pick(e.clientX, e.clientY); }
+  }
+  tap = null;
+}
+cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
+cv.addEventListener('wheel', e => {
+  e.preventDefault(); idle = 0;
+  if (e.ctrlKey) { exitStep(); setET(ET - e.deltaY * .01); }              // trackpad pinch
+  else view.zoom = clamp(view.zoom * (1 + e.deltaY * .001), .3, 3);
+}, { passive: false });
+['gesturestart', 'gesturechange'].forEach(t => document.addEventListener(t, e => e.preventDefault()));
+
+/* ---------- controls ---------- */
+$('ex').addEventListener('input', e => { STEP = -1; ET = e.target.value / 100; idle = 0; hideHint(); });
+$('run').onclick = e => { RT = RT ? 0 : 1; e.currentTarget.classList.toggle('on', !!RT); e.currentTarget.textContent = RT ? 'Stop' : 'Run'; };
+$('lbl').onclick = e => { LABELS = !LABELS; e.currentTarget.classList.toggle('on', LABELS); };
+$('plist').onclick = e => { const on = $('parts').classList.toggle('show'); e.currentTarget.classList.toggle('on', on); if (on) $('info').classList.remove('show'); };
+$('pmode').onclick = e => { PINCH = PINCH === 'explode' ? 'zoom' : 'explode'; e.currentTarget.textContent = PINCH === 'explode' ? 'Pinch: separate' : 'Pinch: zoom'; e.currentTarget.classList.toggle('on', PINCH === 'zoom'); };
+$('reset').onclick = () => { view.theta = M.view.theta; view.phi = M.view.phi; view.zoom = 1; view.vt = view.vp = 0; };
+$('iso').onclick = () => { ISO = !ISO; select(SEL); };
+$('iclose').onclick = () => select(null);
+$('mtog').onclick = () => { OPEN = !OPEN; if (SEL) renderInfo(SEL); };
+$('next').onclick = () => step(1);
+$('glow').onclick = () => setGlow(glow === 'low' ? 'medium' : glow === 'medium' ? 'high' : 'low');
+$('prev').onclick = () => step(-1);
+document.querySelectorAll('#models .b[data-m]').forEach(b => b.onclick = () => switchModel(getModel(b.dataset.m)));
+const loader = new GLTFLoader();
+$('file').addEventListener('change', e => {
+  const f = e.target.files[0]; if (!f) return;
+  $('mname').textContent = 'Loading ' + f.name + '…';
+  f.arrayBuffer().then(buf => loader.parse(buf, '', g => {
+    try { switchModel(buildGLB(g.scene, f.name.replace(/\.(glb|gltf)$/i, ''))); }
+    catch (err) { $('mname').textContent = err.message; }
+  }, err => { $('mname').textContent = 'Could not read that file (Draco-compressed files are not supported).'; }));
+  e.target.value = '';
+});
+let hintGone = false;
+function hideHint() { if (hintGone) return; hintGone = true; $('hint').style.opacity = 0; }
+setTimeout(hideHint, 7000);
+
+/* ---------- webcam hand tracking ---------- */
+const TV = 'https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14';
+const MODEL = 'https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task';
+const BONES = [[0,1],[1,2],[2,3],[3,4],[0,5],[5,6],[6,7],[7,8],[5,9],[9,10],[10,11],[11,12],[9,13],[13,14],[14,15],[15,16],[13,17],[17,18],[18,19],[19,20],[0,17]];
+let lmk = null, stream = null, CAM = false, BACKDROP = false, lastVT = -1;
+const HS = { hands: new Map(), one: null, two: null, dwell: null, dwellT: 0, palmT: 0, flingT: 0 };
+const pvc = $('pvc'), pctx = pvc.getContext('2d'), cur = $('cur'), r1 = cur.querySelector('.r1'), hsvg = $('hsvg');
+function toast(t, ms = 4500) { const h = $('hint'); hintGone = true; h.textContent = t; h.style.opacity = 1; clearTimeout(toast.id); toast.id = setTimeout(() => h.style.opacity = 0, ms); }
+function coverScale() {
+  const va = (vid.videoWidth || 4) / (vid.videoHeight || 3), sa = W / H;
+  return sa > va ? [1, va / sa] : [sa / va, 1];
+}
+// video landmark (0..1) -> screen pixels, matching the mirrored, cover-fitted backdrop
+function toScreen(l, out = {}) {
+  const [sx, sy] = coverScale();
+  out.x = (((1 - l.x) - .5) / sx + .5) * W; out.y = ((l.y - .5) / sy + .5) * H; return out;
+}
+const d2 = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
+
+async function startCam() {
+  if (!window.isSecureContext) return toast('The camera only works on a secure (https) page.', 9000);
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return toast('This browser doesn’t allow camera access here.', 9000);
+  $('cam').textContent = 'Starting…';
+  try {
+    stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user', width: { ideal: 640 }, height: { ideal: 480 } }, audio: false });
+  } catch (e) {
+    $('cam').textContent = 'Camera';
+    return toast(e.name === 'NotAllowedError' ? 'Camera access was blocked. In Safari, tap aA in the address bar › Website Settings › Camera › Allow, then reload.' : 'Couldn’t open the camera: ' + e.message, 10000);
+  }
+  vid.srcObject = stream; try { await vid.play(); } catch (e) {}
+  if (!lmk) {
+    toast('Loading hand tracker… the first time takes a few seconds.', 20000);
+    try {
+      const V = await import(TV + '/vision_bundle.mjs');
+      const fs = await V.FilesetResolver.forVisionTasks(TV + '/wasm');
+      const opts = { baseOptions: { modelAssetPath: MODEL, delegate: 'GPU' }, runningMode: 'VIDEO', numHands: 2, minHandDetectionConfidence: .6, minHandPresenceConfidence: .5, minTrackingConfidence: .5 };
+      try { lmk = await V.HandLandmarker.createFromOptions(fs, opts); }
+      catch (e) { opts.baseOptions.delegate = 'CPU'; lmk = await V.HandLandmarker.createFromOptions(fs, opts); }
+    } catch (e) { toast('The hand tracker didn’t load: ' + e.message, 10000); stopCam(); return; }
+  }
+  CAM = true;
+  $('cam').textContent = 'Stop camera'; $('cam').classList.add('on'); $('bd').style.display = '';
+  $('pv').style.display = 'block';
+  let seen = false; try { seen = localStorage.getItem('holoGuide') === '1'; } catch (e) {}
+  if (!seen) $('guide').classList.add('show'); else toast('Hands on. Pinch to grab, pinch with both hands to pull it apart.');
+  setBackdrop(true);
+}
+function stopCam() {
+  CAM = false;
+  if (stream) stream.getTracks().forEach(t => t.stop()); stream = null; vid.srcObject = null;
+  $('cam').textContent = 'Camera'; $('cam').classList.remove('on'); $('bd').style.display = 'none';
+  $('pv').style.display = 'none'; cur.style.display = 'none'; hsvg.innerHTML = '';
+  HS.hands.clear(); HS.one = HS.two = HS.dwell = null;
+  setBackdrop(false);
+}
+function setBackdrop(on) {
+  BACKDROP = on && CAM;
+  bgPass.enabled = BACKDROP; mainPass.clear = !BACKDROP; scene.background = BACKDROP ? null : BG;
+  $('bd').classList.toggle('on', BACKDROP);
+}
+$('cam').onclick = () => CAM ? stopCam() : startCam();
+$('bd').onclick = () => setBackdrop(!BACKDROP);
+$('pv').onclick = () => $('guide').classList.add('show');
+$('gok').onclick = () => { $('guide').classList.remove('show'); try { localStorage.setItem('holoGuide', '1'); } catch (e) {} };
+
+// classify one hand: pinch (with hysteresis), pointing, open palm
+function readHand(lm, key, dt) {
+  const prev = HS.hands.get(key);
+  const palm = d2(lm[0], lm[9]) || 1e-3, ratio = d2(lm[4], lm[8]) / palm;
+  const pinch = prev && prev.pinch ? ratio < .5 : ratio < .3;
+  const ext = (t, j) => d2(lm[0], lm[t]) > d2(lm[0], lm[j]) * 1.12;
+  const point = !pinch && ext(8, 6) && !ext(12, 10) && !ext(16, 14);
+  const open = !pinch && ext(8, 6) && ext(12, 10) && ext(16, 14) && ext(20, 18) && d2(lm[4], lm[17]) > palm * .9;
+  const mid = { x: (lm[4].x + lm[8].x) / 2, y: (lm[4].y + lm[8].y) / 2 };
+  const pp = toScreen(mid), tip = toScreen(lm[8]);
+  const a = prev ? .55 : 1;                                  // smoothing
+  const h = { key, pinch, point, open, lm, seen: performance.now(),
+    px: prev ? prev.px + (pp.x - prev.px) * a : pp.x, py: prev ? prev.py + (pp.y - prev.py) * a : pp.y,
+    tx: prev ? prev.tx + (tip.x - prev.tx) * a : tip.x, ty: prev ? prev.ty + (tip.y - prev.ty) * a : tip.y };
+  HS.hands.set(key, h); return h;
+}
+function processHands(res, dt) {
+  const L = res.landmarks || [], keys = new Set();
+  const hs = L.map((lm, i) => {
+    let key = (res.handedness && res.handedness[i] && res.handedness[i][0] && res.handedness[i][0].categoryName) || 'h' + i;
+    if (keys.has(key)) key += i; keys.add(key);
+    return readHand(lm, key, dt);
+  });
+  for (const k of [...HS.hands.keys()]) if (!keys.has(k)) HS.hands.delete(k);
+  const S = Math.min(W, H);
+  const P = hs.filter(h => h.pinch);
+  if (hs.length) { idle = 0; }
+  // two-hand pull = separate
+  if (P.length >= 2) {
+    const d = Math.hypot(P[0].px - P[1].px, P[0].py - P[1].py) / S;
+    if (!HS.two) { HS.two = { d0: d, e0: STEP >= 0 ? STEP / M.order.length : ET }; exitStep(); }
+    setET(HS.two.e0 + (d - HS.two.d0) * 1.5);
+    HS.one = null;
+  } else {
+    HS.two = null;
+    if (P.length === 1) {                                    // one-hand grab = rotate
+      const h = P[0];
+      if (HS.one && HS.one.key === h.key) {
+        const dx = (h.px - HS.one.x) / S, dy = (h.py - HS.one.y) / S;
+        view.theta -= dx * 4; view.phi = clamp(view.phi - dy * 3.2, .12, PI - .12);
+        HS.one.vt = -dx * 4; HS.one.vp = -dy * 3.2;
+      }
+      HS.one = { key: h.key, x: h.px, y: h.py, vt: HS.one ? HS.one.vt : 0, vp: HS.one ? HS.one.vp : 0 };
+      view.vt = view.vp = 0;
+    } else if (HS.one) { view.vt = HS.one.vt * .5; view.vp = HS.one.vp * .5; HS.one = null; }   // release with a little fling
+  }
+  // point + hold = select
+  const ptr = !P.length && hs.find(h => h.point);
+  if (ptr) {
+    const part = hitPart(ptr.tx, ptr.ty);
+    if (part && part === HS.dwell) { HS.dwellT += dt; if (HS.dwellT >= 1 && HS.dwellT - dt < 1) select(part); }
+    else { HS.dwell = part; HS.dwellT = 0; }
+  } else { HS.dwell = null; HS.dwellT = 0; }
+  // open palm held = reset view
+  const palmUp = !P.length && hs.find(h => h.open);
+  if (palmUp) { HS.palmT += dt; if (HS.palmT >= 2 && HS.palmT - dt < 2) { view.theta = M.view.theta; view.phi = M.view.phi; view.zoom = 1; view.vt = view.vp = 0; toast('View reset', 1500); } }
+  else HS.palmT = 0;
+  drawHands(hs, P, ptr, palmUp);
+}
+function drawHands(hs, P, ptr, palmUp) {
+  // skeletons over the scene
+  let svg = '';
+  for (const h of hs) {
+    const pts = h.lm.map(l => toScreen(l));
+    svg += `<g class="${h.pinch ? 'pin' : ''}"><path d="${BONES.map(([a, b]) => `M${pts[a].x.toFixed(0)} ${pts[a].y.toFixed(0)}L${pts[b].x.toFixed(0)} ${pts[b].y.toFixed(0)}`).join('')}"/>` +
+      [4, 8, 12, 16, 20].map(i => `<circle cx="${pts[i].x.toFixed(0)}" cy="${pts[i].y.toFixed(0)}" r="${i === 8 || i === 4 ? 5 : 3.5}"/>`).join('') + '</g>';
+  }
+  if (P.length >= 2) {
+    const [a, b] = P;
+    svg += `<line x1="${a.px.toFixed(0)}" y1="${a.py.toFixed(0)}" x2="${b.px.toFixed(0)}" y2="${b.py.toFixed(0)}"/><text x="${((a.px + b.px) / 2).toFixed(0)}" y="${((a.py + b.py) / 2 - 12).toFixed(0)}" text-anchor="middle">${Math.round(ET * 100)}%</text>`;
+  }
+  hsvg.innerHTML = svg;
+  // cursor: pointing tip, or pinch point
+  const c = ptr ? { x: ptr.tx, y: ptr.ty } : P.length === 1 ? { x: P[0].px, y: P[0].py } : null;
+  if (c) {
+    cur.style.display = 'block'; cur.style.transform = `translate(${c.x.toFixed(0)}px,${c.y.toFixed(0)}px)`;
+    const prog = ptr ? clamp(HS.dwellT, 0, 1) : palmUp ? clamp(HS.palmT / 2, 0, 1) : 0;
+    r1.style.strokeDasharray = `${(prog * 113).toFixed(1)} 200`;
+  } else if (palmUp) {
+    cur.style.display = 'block'; cur.style.transform = `translate(${palmUp.px.toFixed(0)}px,${palmUp.py.toFixed(0)}px)`;
+    r1.style.strokeDasharray = `${(clamp(HS.palmT / 2, 0, 1) * 113).toFixed(1)} 200`;
+  } else cur.style.display = 'none';
+  // preview panel
+  const vw = vid.videoWidth || 4, vh = vid.videoHeight || 3;
+  if (pvc.height !== Math.round(240 * vh / vw)) pvc.height = Math.round(240 * vh / vw);
+  pctx.save(); pctx.translate(pvc.width, 0); pctx.scale(-1, 1);
+  pctx.filter = 'grayscale(1) brightness(.7)'; if (vid.readyState >= 2) pctx.drawImage(vid, 0, 0, pvc.width, pvc.height); pctx.filter = 'none';
+  pctx.lineWidth = 2;
+  for (const h of hs) {
+    pctx.strokeStyle = h.pinch ? '#ffab3d' : '#4fd8ff'; pctx.beginPath();
+    for (const [a, b] of BONES) { pctx.moveTo(h.lm[a].x * pvc.width, h.lm[a].y * pvc.height); pctx.lineTo(h.lm[b].x * pvc.width, h.lm[b].y * pvc.height); }
+    pctx.stroke();
+  }
+  pctx.restore();
+  $('pvs').textContent = !hs.length ? 'Looking for hands…' : P.length >= 2 ? 'Pulling apart' : P.length ? 'Grabbing' : ptr ? (HS.dwell ? 'Hold to select' : 'Pointing') : palmUp ? 'Hold to reset view' : hs.length + (hs.length > 1 ? ' hands' : ' hand') + ' tracked';
+}
+function trackStep(dt, now) {
+  if (!CAM || !lmk || vid.readyState < 2 || vid.currentTime === lastVT) return;
+  lastVT = vid.currentTime;
+  const [sx, sy] = coverScale(); bgMat.uniforms.uS.value.set(sx, sy);
+  try { processHands(lmk.detectForVideo(vid, now), Math.min(.1, (now - (trackStep.t || now)) / 1000)); } catch (e) {}
+  trackStep.t = now;
+}
+window.__holoFeed = (res, dt = 1 / 30) => processHands(res, dt);      // test hook
+window.__holoState = () => ({ ET, theta: view.theta, phi: view.phi, sel: SEL && SEL.name });
+
+/* ---------- loop ---------- */
+resize();
+setGlow(glow);
+switchModel(getModel('engine'));
+$('boot').remove();
+let last = performance.now();
+function frame(now) {
+  requestAnimationFrame(frame);
+  const dt = Math.min(.05, (now - last) / 1000); last = now;
+  uTime.value += dt;
+  E += (ET - E) * Math.min(1, dt * 6);
+  run += (RT - run) * Math.min(1, dt * 2.2);
+  if (!ptrs.size) {
+    view.theta += view.vt; view.phi = clamp(view.phi + view.vp, .12, PI - .12);
+    view.vt *= .92; view.vp *= .92; idle += dt;
+    if (idle > 6) view.theta += dt * .1;
+  }
+  view.z += (view.zoom - view.z) * Math.min(1, dt * 8);
+  rings.children.forEach(r => r.rotation.y += r.userData.spd * dt);
+  for (let i = 1; i < DUST * 3; i += 3) { dpos[i] += dt * .18; if (dpos[i] > 5) dpos[i] = -4; }
+  dgeo.attributes.position.needsUpdate = true;
+
+  M.animate && M.animate(M, dt, run, E);
+  const stepping = STEP >= 0, nOrd = M.order.length || 1;
+  for (const p of M.parts) {
+    let k;
+    if (stepping) k = p.oi >= 0 && p.oi < STEP ? 1 : 0;
+    else { const w = Math.max(1e-4, Math.min(.5, 1 - p.stage)); k = clamp((E - p.stage) / w, 0, 1); k = k * k * (3 - 2 * k); }
+    p.k += (k - p.k) * Math.min(1, dt * (stepping ? 5 : 14));
+    p.g.position.copy(p.base).addScaledVector(p.dir, p.dist * p.k * M.scale);
+    const u = p.mat.uniforms.uO, t = ISO && SEL && p !== SEL ? .06 : 1;
+    u.value += (t - u.value) * Math.min(1, dt * 8);
+    p.lm.opacity = (p === SEL ? 1 : .48) * u.value * EDGE;
+  }
+  view.ex += ((stepping ? STEP / nOrd : E) - view.ex) * Math.min(1, dt * 4);
+  const r = M.fit * view.z * (1 + .38 * view.ex), sp = Math.sin(view.phi);
+  camera.position.set(r * sp * Math.sin(view.theta), r * Math.cos(view.phi), r * sp * Math.cos(view.theta));
+  camera.lookAt(0, 0, 0);
+  composer.render();
+  updateLabels();
+  trackStep(dt, now);
+  $('pct').textContent = stepping ? STEP + '/' + M.order.length : Math.round(E * 100) + '%';
+}
+requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>
