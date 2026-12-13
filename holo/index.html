@@ -57,9 +57,11 @@ button,input,label{font:inherit;color:inherit}
 #pv{position:fixed;left:max(12px,env(safe-area-inset-left));top:calc(env(safe-area-inset-top) + 86px);width:184px;padding:6px;display:none;cursor:pointer}
 #pv canvas{display:block;width:100%;height:auto}
 #pv small{display:block;font-size:12px;color:var(--mute);padding:4px 2px 0}
-#guide{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(420px,calc(100% - 32px));padding:18px 20px;display:none}
-#guide.show{display:block}
-#guide h2{margin:0 0 10px;font-size:20px;color:var(--cy2);font-weight:600}
+#gwrap{position:fixed;inset:0;z-index:50;display:none;background:rgba(0,4,10,.6);padding:calc(env(safe-area-inset-top) + 16px) 16px calc(env(safe-area-inset-bottom) + 16px);overflow-y:auto}
+#gwrap.show{display:flex;align-items:flex-start;justify-content:center}
+#guide{position:relative;width:min(420px,100%);margin:auto 0;padding:18px 20px}
+#gx{position:absolute;top:8px;right:8px;width:44px;height:44px;background:none;border:0;color:var(--cy2);font-size:28px;line-height:1;cursor:pointer}
+#guide h2{margin:0 44px 10px 0;font-size:20px;color:var(--cy2);font-weight:600}
 #guide ol{margin:0 0 14px;padding-left:20px}#guide li{margin:6px 0}
 #guide b{color:#ffd9a3;font-weight:600}
 @media (max-width:640px){#pv{top:calc(env(safe-area-inset-top) + 128px);width:132px}}
@@ -68,7 +70,8 @@ button,input,label{font:inherit;color:inherit}
 <svg id="cur" viewBox="0 0 44 44" aria-hidden="true"><circle class="r0" cx="22" cy="22" r="18"/><circle class="r1" cx="22" cy="22" r="18"/><circle class="dot" cx="22" cy="22" r="4"/></svg>
 <video id="vid" playsinline muted autoplay style="position:fixed;width:1px;height:1px;opacity:0;pointer-events:none"></video>
 <div id="pv" class="panel" title="Show gestures"><canvas id="pvc" width="240" height="180"></canvas><small id="pvs">Looking for hands…</small></div>
-<div id="guide" class="panel" role="dialog" aria-label="Hand gestures">
+<div id="gwrap"><div id="guide" class="panel" role="dialog" aria-label="Hand gestures">
+  <button id="gx" aria-label="Close">×</button>
   <h2>Hand controls</h2>
   <ol>
     <li><b>Pinch and move</b> one hand to grab and spin the model.</li>
@@ -78,7 +81,7 @@ button,input,label{font:inherit;color:inherit}
   </ol>
   <p style="margin:0 0 14px;font-size:14px;color:var(--mute)">Works best with your hands 1–2 feet from the camera, in decent light. Touch still works too.</p>
   <button class="b" id="gok">Got it</button>
-</div>
+</div></div>
 
 <style>
 #top{position:fixed;left:0;right:0;top:0;padding:calc(env(safe-area-inset-top) + 10px) max(12px,env(safe-area-inset-right)) 0 max(12px,env(safe-area-inset-left));display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;pointer-events:none}
@@ -950,7 +953,7 @@ async function startCam() {
   $('cam').textContent = 'Stop camera'; $('cam').classList.add('on'); $('bd').style.display = '';
   $('pv').style.display = 'block';
   let seen = false; try { seen = localStorage.getItem('holoGuide') === '1'; } catch (e) {}
-  if (!seen) $('guide').classList.add('show'); else toast('Hands on. Pinch to grab, pinch with both hands to pull it apart.');
+  if (!seen) $('gwrap').classList.add('show'); else toast('Hands on. Pinch to grab, pinch with both hands to pull it apart.');
   setBackdrop(true);
 }
 function stopCam() {
@@ -968,8 +971,11 @@ function setBackdrop(on) {
 }
 $('cam').onclick = () => CAM ? stopCam() : startCam();
 $('bd').onclick = () => setBackdrop(!BACKDROP);
-$('pv').onclick = () => $('guide').classList.add('show');
-$('gok').onclick = () => { $('guide').classList.remove('show'); try { localStorage.setItem('holoGuide', '1'); } catch (e) {} };
+$('pv').onclick = () => $('gwrap').classList.add('show');
+const closeGuide = () => { $('gwrap').classList.remove('show'); try { localStorage.setItem('holoGuide', '1'); } catch (e) {} };
+$('gok').onclick = closeGuide; $('gx').onclick = closeGuide;
+$('gwrap').onclick = e => { if (e.target.id === 'gwrap') closeGuide(); };
+addEventListener('keydown', e => { if (e.key === 'Escape') closeGuide(); });
 
 // classify one hand: pinch (with hysteresis), pointing, open palm
 function readHand(lm, key, dt) {
