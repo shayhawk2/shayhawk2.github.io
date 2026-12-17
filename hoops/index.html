@@ -24,7 +24,7 @@ img{max-width:100%}
   --bg:#f4eee2; --surface:#fffcf6; --ink:#1b2333; --muted:#6a6355; --line:#e0d6c3;
   --accent:#d9581a; --accent-ink:#a8440f;
   --hero:#1b2333; --hero-ink:#f7f3ea; --hero-muted:#aeb6c4; --hero-line:#36425a;
-  --run:#1f6fd1; --lift:#7a4ad8; --rest:#2f8f62; --game:#d9581a; --ladder:#c2185b;
+  --run:#1f6fd1; --lift:#7a4ad8; --rest:#2f8f62; --game:#d9581a; --ladder:#c2185b; --gym:#8a6a12; --cg:#d9581a; --cq:#1f6fd1;
   --fig:#2b3448; --fig-b:#a39a86; --kit:#d9581a; --kit2:#3a5a8c; --equip:#5d6676; --feel:#f0a800;
   --font-display:"Avenir Next Condensed","Arial Narrow",Arial,sans-serif;
   --font-body:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
@@ -35,7 +35,7 @@ img{max-width:100%}
   --bg:#0e141e; --surface:#172030; --ink:#e8edf5; --muted:#9aa6b8; --line:#2b3748;
   --accent:#ff8a45; --accent-ink:#ffb27f;
   --hero:#1d2940; --hero-ink:#f4f6fa; --hero-muted:#a9b4c6; --hero-line:#3a4a66;
-  --run:#6aa8ff; --lift:#b394ff; --rest:#5fcf9a; --game:#ff8a45; --ladder:#ff6fa6;
+  --run:#6aa8ff; --lift:#b394ff; --rest:#5fcf9a; --game:#ff8a45; --ladder:#ff6fa6; --gym:#e8c35a; --cg:#e36f2c; --cq:#4a8be8;
   --fig:#e3e9f2; --fig-b:#66728a; --kit:#ff8a45; --kit2:#8ea4c8; --equip:#8f9bb0; --feel:#ffd24a;
   color-scheme:dark}
 *{box-sizing:border-box}
@@ -71,12 +71,16 @@ header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background
 .day.sel .dw{color:var(--bg);opacity:.75}
 .day.today{box-shadow:inset 0 -3px 0 var(--accent)}
 .day.done::after,.cell.done::after{content:"✓";position:absolute;top:1px;right:4px;font-size:11px;font-weight:700;color:var(--rest)}
-.seg{display:none;background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:3px}
-.seg button{flex:1;border:0;background:none;color:var(--muted);font:600 14px var(--font-body);padding:8px;border-radius:999px;cursor:pointer}
+.seg{display:flex;width:240px;max-width:100%;background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:3px}
+.seg button{flex:1 1 auto;white-space:nowrap;border:0;background:none;color:var(--muted);font:600 14px var(--font-body);padding:8px 4px;border-radius:999px;cursor:pointer}
 .seg button.on{background:var(--surface);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.15)}
 main .wrap{padding-block:18px 40px;display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:24px;align-items:start}
-aside{display:grid;gap:22px;position:sticky;top:calc(env(safe-area-inset-top,0px) + 176px);max-height:calc(100vh - 190px);overflow-y:auto}
-@media (max-width:860px){main .wrap{grid-template-columns:minmax(0,1fr)} aside{position:static;max-height:none;overflow:visible} .seg{display:flex}
+aside{display:grid;gap:22px;position:sticky;top:calc(env(safe-area-inset-top,0px) + 232px);max-height:calc(100vh - 246px);overflow-y:auto}
+#courtPane{display:none;grid-column:1/-1}
+body[data-view="court"] #courtPane{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:0 24px;align-items:start}
+body[data-view="court"] aside,body[data-view="court"] #dayCol{display:none}
+@media (min-width:861px){.seg .nar{display:none}}
+@media (max-width:860px){main .wrap{grid-template-columns:minmax(0,1fr)} aside{position:static;max-height:none;overflow:visible} .seg{width:auto}
   body[data-view="day"] aside{display:none} body[data-view="week"] #dayCol,body[data-view="block"] #dayCol,body[data-view="goals"] #dayCol{display:none}
   body[data-view="week"] #blockPane,body[data-view="week"] #goalPane,body[data-view="block"] #weekPane,body[data-view="block"] #goalPane,body[data-view="goals"] #weekPane,body[data-view="goals"] #blockPane{display:none}}
 /* goals + tests */
@@ -110,6 +114,88 @@ aside{display:grid;gap:22px;position:sticky;top:calc(env(safe-area-inset-top,0px
 .hand svg{display:block;width:100%;height:auto}
 .gnote{border-top:1px solid var(--line);padding-top:10px;margin:0!important}
 .lnk{background:none;border:0;padding:0;color:var(--accent-ink);font:600 14px var(--font-body);text-decoration:underline;cursor:pointer}
+/* court + shot log */
+.io.lt{border-color:var(--line);background:var(--bg)}
+.io.lt button{color:var(--muted);text-transform:none;letter-spacing:0;min-height:34px}
+.io.lt button.on{background:var(--ink);color:var(--bg)}
+.cmap{display:block;width:100%;max-width:460px;height:auto;margin:6px auto 0}
+.spot{cursor:pointer;outline:0}
+.spot:focus-visible circle:nth-child(2){stroke:var(--ink);stroke-width:4}
+.spc{border-top:1px solid var(--line);margin-top:10px;padding-top:10px;min-height:150px}
+.spc h4,.sheet h5{font-family:var(--font-display);text-transform:uppercase;letter-spacing:.03em;margin:0 0 6px;font-size:20px;font-weight:700}
+.mv{display:grid;grid-template-columns:72px minmax(0,1fr);gap:6px 10px;margin:0 0 12px}
+.mv dt{color:var(--muted);font-weight:600;font-size:14px}
+.mv dt.add{color:var(--accent-ink)}
+.mv dd{margin:0}
+.spt{margin:0 0 6px}
+.visits{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px}
+.visits span{border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:5px 10px;text-align:center}
+.visits b,.visits small{display:block;font-variant-numeric:tabular-nums}
+.visits small{font-size:11.5px;color:var(--muted)}
+.logc{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.logc b{font-weight:600}
+.logc small{display:block;color:var(--muted);font-size:13.5px}
+.logc .btn{flex:none;min-height:44px;padding-inline:20px}
+.trend{display:block;width:100%;max-width:520px;height:auto}
+.tp{cursor:pointer}
+.tip{margin:4px 0 0;font-size:14px;font-weight:600;font-variant-numeric:tabular-nums}
+.lgd{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12.5px;color:var(--muted);margin:2px 0 6px}
+.lgd i{display:inline-block;width:10px;height:10px;margin-right:5px;vertical-align:-1px}
+.lgd .o{border-radius:50%;background:var(--cg)}
+.lgd .q{border-radius:2px;background:var(--cq)}
+.lgd .d{height:0;width:16px;border-top:2px dashed var(--muted);vertical-align:4px}
+.msr{display:flex;flex-wrap:wrap;gap:6px;align-items:center;border-top:1px solid var(--line);margin-top:10px;padding-top:10px;font-size:13px;color:var(--muted)}
+.ms{border:1px solid var(--line);border-radius:8px;padding:3px 8px;text-align:center;line-height:1.25}
+.ms b{display:block;color:var(--ink);font-weight:600}
+.ms small{font-size:11.5px}
+.ms.m1{border-color:var(--rest)}
+.ms.m0{border-style:dashed;border-color:var(--accent)}
+.sk{padding:10px 0;border-top:1px solid var(--line)}
+.sk:first-of-type{border-top:0}
+.sk small{color:var(--muted);font-size:13px}
+.lh{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.lh b{font-weight:600}
+.sk .lh span{font:700 20px/1 var(--font-display);font-variant-numeric:tabular-nums}
+.sbar{position:relative;height:10px;border-radius:5px;background:var(--line);margin:6px 0 4px}
+.sbar i{display:block;height:100%;border-radius:5px;background:var(--cg)}
+.sbar u{position:absolute;top:-3px;width:2px;height:16px;background:var(--ink)}
+.ins{list-style:none;margin:0;padding:0}
+.ins li{padding:9px 0;border-top:1px solid var(--line);color:var(--muted)}
+.ins li:first-child{border-top:0}
+.ins b{display:block;color:var(--ink);font-weight:600}
+.hrow{display:grid;grid-template-columns:104px minmax(0,1fr);gap:10px;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--line);padding:10px 0;min-height:48px;cursor:pointer}
+.hrow small{display:block;font-weight:500;color:var(--muted);font-size:12.5px}
+.hrow span{color:var(--muted);font-size:14px}
+#copyBox{width:100%;min-height:120px;margin-top:10px;font:16px/1.4 var(--font-body);background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px}
+.lsum{margin:0 0 4px;color:var(--muted);min-height:44px}
+.sheet h5{margin:16px 0 2px;font-size:18px;color:var(--accent-ink)}
+.lrow{padding:10px 0;border-top:1px solid var(--line)}
+.sheet h5+.lrow{border-top:0}
+.lrow .chips{margin-top:8px;display:flex;flex-wrap:wrap}
+.tried{display:flex;align-items:center;gap:6px;color:var(--muted);font-weight:600;font-variant-numeric:tabular-nums}
+.tried i{font-style:normal;color:var(--ink);min-width:18px;text-align:center}
+.st{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--bg);font-size:18px;line-height:1;cursor:pointer;padding:0}
+.nums{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin-top:8px}
+.nb{min-height:44px;border:1px solid var(--line);background:var(--bg);border-radius:10px;font:700 20px/1 var(--font-display);font-variant-numeric:tabular-nums;cursor:pointer;padding:0}
+.nb.on{background:var(--accent);border-color:var(--accent);color:#fff}
+:root[data-hp="dark"] .nb.on,:root[data-hp="dark"] .gb.make{color:#1a1206}
+.gbtns{display:grid;grid-template-columns:1fr 1fr auto;gap:8px;margin-top:8px}
+.gb{min-height:52px;border:1px solid var(--line);background:var(--bg);border-radius:12px;font:600 15px var(--font-body);cursor:pointer;padding:0 14px}
+.gb.make{background:var(--accent);border-color:var(--accent);color:#fff}
+.gb:disabled{opacity:.4}
+.lfoot{margin:12px 0 0!important}
+.pmid .nums{width:min(400px,100%);margin:0;grid-template-columns:repeat(auto-fit,minmax(54px,1fr))}
+.pbot .main.quiet{background:var(--surface);color:var(--ink);border:1px solid var(--line);font-size:18px}
+.pmid .nb{min-height:60px;font-size:26px;background:var(--surface)}
+.pmid .nb.on{background:var(--accent)}
+.pmid .chips{display:flex;width:min(400px,100%)}
+.pmid .chips .chip{flex:1;min-height:60px;font-size:16px;border-radius:12px;background:var(--surface)}
+.pmid .chips .chip.on{background:var(--accent)}
+.tag{display:inline-block;font-size:11.5px;font-weight:700;color:var(--gym);border:1px solid var(--gym);border-radius:6px;padding:0 6px;margin-left:2px}
+.cell .gt{position:absolute;top:3px;left:4px;font:700 9px var(--font-body);color:var(--gym)}
+.thumb .clab{display:none}
+.bring{font-size:14px;color:var(--muted);margin:0}
+.bring b{color:var(--ink)}
 /* hero */
 .hero{background:var(--hero);color:var(--hero-ink);border-radius:18px;padding:18px 18px 16px;margin-bottom:14px;display:grid;gap:10px;position:relative;overflow:hidden}
 .hero .court{position:absolute;right:-70px;top:-70px;width:260px;height:260px;opacity:.5;pointer-events:none}
@@ -249,9 +335,10 @@ footer{color:var(--muted);font-size:13px;padding-block:0 32px}
     <div class="strip" id="strip"></div>
     <div class="seg" id="seg">
       <button type="button" data-v="day" class="on">Day</button>
-      <button type="button" data-v="week">Week</button>
-      <button type="button" data-v="block">6 weeks</button>
-      <button type="button" data-v="goals">Goals</button>
+      <button type="button" data-v="week" class="nar">Week</button>
+      <button type="button" data-v="block" class="nar">6 weeks</button>
+      <button type="button" data-v="court">Court</button>
+      <button type="button" data-v="goals" class="nar">Goals</button>
     </div>
   </div>
 </header>
@@ -259,9 +346,10 @@ footer{color:var(--muted);font-size:13px;padding-block:0 32px}
   <div class="wrap">
     <section id="dayCol"></section>
     <aside><div class="pane" id="weekPane"></div><div class="pane" id="blockPane"></div><div class="pane" id="goalPane"></div></aside>
+    <section id="courtPane" class="pane"></section>
   </div>
 </main>
-<div class="wrap"><footer>Return to Hoops · Block 2: speed, agility and vertical · Dec 9, 2026 – Jan 19, 2027 · Built around your dumbbells, kettlebells, bench, bands, ladder, cones and the driveway. Jumps land on the driveway, carpet or a mat, never the bare slab. Tap any row to see the move, why it&rsquo;s there, and how to do it. <i>Ad majorem Dei gloriam.</i></footer></div>
+<div class="wrap"><footer>Return to Hoops · Block 2: speed, agility and vertical · Dec 9, 2026 – Jan 19, 2027 · Built around your dumbbells, kettlebells, bench, bands, ladder, cones and the driveway, with gym lunches on Mondays and Thursdays. Jumps land on the driveway, carpet or a mat, never the bare slab. Tap any row to see the move, why it&rsquo;s there, and how to do it. <i>Ad majorem Dei gloriam.</i></footer></div>
 <div class="veil" id="veil" hidden><div class="sheet" id="sheet" role="dialog" aria-modal="true"></div></div>
 <div class="player" id="player" hidden role="dialog" aria-modal="true"></div>
 
@@ -355,6 +443,42 @@ const ANIM={
  proag:{path:2,pts:[[105,64],[150,61],[60,57],[105,54]],cones:[[60,72],[105,72],[150,72]],label:"5-10-5: touch each line, stay low"},
  shuttle:{path:2,pts:[[52,70],[158,66],[52,62],[158,58],[52,54]],cones:[[46,78],[164,78]],label:"touch the line, turn, go"}
 };
+/* ---------- Dec 17 update: shooting figures and half-court paths ---------- */
+const VS="20 -30 200 138";
+const HOOP=[["rect",{x:189,y:-16,width:3,height:24,rx:1,fill:"var(--equip)"}],["line",{x1:190.5,y1:8,x2:190.5,y2:105,stroke:"var(--line)","stroke-width":3}],["line",{x1:172,y1:3,x2:189,y2:3,stroke:"var(--accent)","stroke-width":2.6,"stroke-linecap":"round"}]];
+const JSIT=P(SH(LOAD,-18,0),{ef:[91,53],hf:[96,44],eb:[89,53],hb:[94,45]});
+const JUP=P(SH(ST,-16,0),{ef:[91,23],hf:[95,12],eb:[88,30],hb:[92,20]});
+const JAIR=P(SH(JUP,0,-7),{});
+const JPRE=P(SH(ST,-16,0),{ef:[92,49],hf:[96,40],eb:[90,49],hb:[94,41]});
+/* ball: held at the hand until release, then an arc into the rim; hidden while the figure resets */
+const shotBall=(hold,rel,fly)=>t=>{const q=hold(t);if(t<rel)return [[q[0],q[1],1]];const u=(t-rel)/fly;if(u>=1)return [[180,14,0]];const a=hold(rel);return [[a[0]+(180-a[0])*u,a[1]+(3-a[1])*u-21*Math.sin(Math.PI*u),1]]};
+const holdJ=up=>t=>{const u=Math.min(1,Math.max(0,(t-.16)/.14)),e=u*u*(3-2*u);return [100+(98-100)*e,38+(up-38)*e]};
+const HKA=P(FR,{ef:[112,48],hf:[106,50],eb:[88,48],hb:[96,50]});
+const HKB=P(SH(AS,4,0),{ef:[120,50],hf:[125,42],eb:[92,50],hb:[100,48]});
+const HKC=P(SH(FR,6,-7),{ef:[121,36],hf:[127,25],eb:[92,17],hb:[97,4]});
+const CT=p=>p.map(q=>[34+q[0]*.44375,10+q[1]*.44375]);
+const KN0={hd:[95,40],nk:[94,49],hp:[94,79],kf:[114,83],af:[116,102],tf:[125,104],kb:[88,100],ab:[70,101],tb:[64,103],ef:[104,64],hf:[112,78],eb:[92,64],hb:[96,77]};
+const KN1=P(KN0,{hd:[104,42],nk:[103,50],hp:[102,80],kf:[117,84],eb:[101,33],hb:[108,18],ef:[110,66],hf:[116,79]});
+Object.assign(ANIM,{
+ hipflex:{kf:[KN0,KN1,KN1],dur:4,focus:["hp","kb",.12]},
+ form1:{kf:[JPRE,JSIT,JUP,JUP,JUP,JPRE],dur:3,loop:"cycle",vb:VS,props:HOOP,ball:shotBall(t=>holdJ(8)(t+.02),.34,.3)},
+ three:{kf:[JPRE,JSIT,JAIR,JUP,JUP,JPRE],dur:3,loop:"cycle",vb:VS,props:HOOP,ball:shotBall(holdJ(2),.33,.36)},
+ hook:{kf:[HKA,HKB,HKC,P(SH(FR,6,0),{ef:[121,43],hf:[127,32],eb:[92,24],hb:[97,11]}),HKA],dur:3.2,loop:"cycle",vb:VS,hw:5,sw:9,props:HOOP,ball:shotBall(t=>{const u=Math.min(1,Math.max(0,(t-.2)/.18)),e=u*u*(3-2*u);return [101-4*e,46-48*e+2]},.38,.34)},
+ hookp:{path:2,court:1,pts:CT([[112,64],[132,70],[146,58]]),spots:["lb"],label:"left block: step middle, hook",zoom:1},
+ hookrp:{path:2,court:1,pts:CT([[208,64],[200,46],[186,42]]),spots:["rb"],label:"right block: turn baseline, hook",zoom:1},
+ turnp:{path:2,court:1,pts:CT([[204,68],[190,74],[212,50]]),spots:["rb"],label:"fake middle, turn over left shoulder",zoom:1},
+ counterp:{path:2,court:1,pts:CT([[116,64],[136,64],[150,48]]),spots:["lb","rb"],label:"show the shot, step past",zoom:1},
+ cutp:{path:2,court:1,pts:CT([[244,127],[160,78],[124,126]]),spots:["le"],label:"cut through the paint, catch, score"},
+ e1p:{path:2,court:1,bd:1,pts:CT([[248,124],[214,130],[196,126]]),spots:["re"],label:"left hand, hesitate, pull up"},
+ e2p:{path:2,court:1,bd:1,pts:CT([[72,124],[106,130],[124,126]]),spots:["le"],label:"right hand, hesitate, pull up"},
+ e3p:{path:2,court:1,bd:1,pts:CT([[276,52],[200,124],[184,64],[168,48]]),spots:["re"],label:"up to the elbow, spin back"},
+ e4p:{path:2,court:1,pts:CT([[76,127],[150,84],[196,126]]),spots:["re"],label:"cut through, catch, shoot"},
+ e5p:{path:2,court:1,bd:1,pts:CT([[244,127],[236,124],[252,78]]),spots:[],label:"jab, one dribble baseline"},
+ tripp:{path:2,bd:1,pts:[[44,66],[112,66],[128,66],[152,54]],cones:[[112,82]],label:"push it, hesitate, finish"},
+ dshuttle:{path:2,bd:1,pts:[[52,66],[158,62],[52,58],[158,54],[52,50]],cones:[[46,80],[164,80]],label:"right hand out, left hand back"},
+ movesp:{path:2,bd:1,pts:[[46,72],[84,72],[96,72],[118,54],[146,54]],cones:[[96,88]],label:"change speed, stop on two feet"},
+ slidep:{path:2,pts:[[46,60],[62,60],[78,60],[94,60],[160,44]],cones:[[164,38]],label:"slide, slide, slide, sprint"}
+});
 const BALL={
  b1:t=>[[124,73+26*bounce(t*2)]],
  b2:t=>{const u=(t*2)%1,d=t<.5;return [[d?124-48*u:76+48*u,73+26*Math.sin(Math.PI*u)]]},
@@ -366,7 +490,9 @@ const BALL={
  b8:t=>[[124,73+26*bounce(t<.5?t*4:2+(t-.5)*10)]],
  b9:t=>{const u=(t*2)%1;return [[124-(t<.5?9*Math.sin(Math.PI*u):0),73+26*Math.sin(Math.PI*u)]]},
  b10:t=>[[124,73+26*bounce(t*2)]],
- b11:t=>[[124,73+26*bounce(t*2)],[78,64-26*Math.sin(Math.PI*((t*1)%1)),1,3.2,"var(--rest)"]]
+ b11:t=>[[124,73+26*bounce(t*2)],[78,64-26*Math.sin(Math.PI*((t*1)%1)),1,3.2,"var(--rest)"]],
+ b12:t=>t<.6?[[76,73+26*bounce(t*5)]]:[[76-(t<.8?6*Math.sin(Math.PI*(t-.6)/.2):0),60-6*Math.sin(Math.PI*(t-.6)/.4)]],
+ b13:t=>t<.5?[[124-12*Math.sin(Math.PI*t*2),73+26*Math.sin(Math.PI*t*2)]]:[[124-48*(t-.5)*2,73+26*Math.sin(Math.PI*(t-.5)*2)]]
 };
 function lerpPose(def,t){const kf=def.kf,n=kf.length;if(n===1)return kf[0];let a,b,f;
  if(def.loop==="cycle"){const x=t*n,i=Math.floor(x)%n;f=x-Math.floor(x);a=i;b=(i+1)%n}
@@ -377,8 +503,8 @@ const mid=(a,b,f)=>[a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f];
 const tr=(x,y)=>"translate("+x.toFixed(1)+","+y.toFixed(1)+")";
 /* The figure: jersey torso, shorts, shoes, far-side limbs in a lighter tone, real-looking weights, a soft ground shadow and a pulsing "feel it here" dot. */
 function mountFig(host,def,ballFn){
- const s=E("svg",{viewBox:"34 10 142 98","aria-hidden":"true"});
- s.appendChild(E("line",{x1:34,y1:105.5,x2:176,y2:105.5,stroke:"var(--line)","stroke-width":2}));
+ const s=E("svg",{viewBox:def.vb||"34 10 142 98","aria-hidden":"true"});
+ s.appendChild(E("line",{x1:def.vb?20:34,y1:105.5,x2:def.vb?220:176,y2:105.5,stroke:"var(--line)","stroke-width":2}));
  const shd=E("ellipse",{cy:106,ry:2.4,fill:"var(--fig)",opacity:.14});s.appendChild(shd);
  (def.props||[]).forEach(p=>s.appendChild(E(p[0],p[1])));
  const mk=(c,w,o)=>{const l=E("polyline",{fill:"none",stroke:c,"stroke-width":w,"stroke-linecap":"round","stroke-linejoin":"round"});if(o)l.setAttribute("opacity",o);s.appendChild(l);return l};
@@ -411,22 +537,24 @@ function mountFig(host,def,ballFn){
   if(def.held==="kb")held[0].setAttribute("transform",tr(H[0]+2,H[1]+5));
   else if(held.length){held[0].setAttribute("transform",tr(H[0],H[1]+1.5));if(held[1])held[1].setAttribute("transform",tr(p.hb[0],p.hb[1]+1.5))}
   if(foc){const f=def.focus,c=mid(p[f[0]],p[f[1]],f[2]),pu=.5+.5*Math.sin(now*4.2);foc.setAttribute("cx",c[0].toFixed(1));foc.setAttribute("cy",c[1].toFixed(1));foc.setAttribute("r",(3.4+2.6*pu).toFixed(2));foc.setAttribute("opacity",(.85-.45*pu).toFixed(2))}
-  if(ballFn){const b=ballFn((now/2.4)%1);b.forEach((q,i)=>{const c=balls[i];c.setAttribute("cx",q[0]);c.setAttribute("cy",q[1]);c.setAttribute("opacity",q[2]==null?1:q[2]);if(q[3])c.setAttribute("r",q[3]);if(q[4])c.setAttribute("fill",q[4])})}
+  if(ballFn){const b=ballFn((now/(def.ball?def.dur:2.4))%1);b.forEach((q,i)=>{const c=balls[i];c.setAttribute("cx",q[0]);c.setAttribute("cy",q[1]);c.setAttribute("opacity",q[2]==null?1:q[2]);if(q[3])c.setAttribute("r",q[3]);if(q[4])c.setAttribute("fill",q[4])})}
  }}
 function mountPath(host,def){
- const s=E("svg",{viewBox:"34 10 142 98","aria-hidden":"true"});
- s.appendChild(E("polyline",{points:pt(def.pts),fill:"none",stroke:"var(--line)","stroke-width":3,"stroke-dasharray":"2 6","stroke-linecap":"round"}));
- def.cones.forEach(c=>s.appendChild(E("path",{d:"M"+(c[0]-5)+" "+(c[1]+5)+"L"+c[0]+" "+(c[1]-6)+"L"+(c[0]+5)+" "+(c[1]+5)+"Z",fill:"var(--accent)"})));
+ const z=def.zoom,s=E("svg",{viewBox:z?"65 8 80 55.2":"34 10 142 98","aria-hidden":"true"});
+ if(def.court){const g=E("g",{fill:"none",stroke:"var(--line)","stroke-width":2,"stroke-linecap":"round",transform:"translate(34,10) scale(.44375)"});g.innerHTML='<g stroke-width="4"><path d="M10 12H310"/><path d="M124 12V126H196V12"/><path d="M41.5 12V43.5A118.5 118.5 0 0 0 278.5 43.5V12"/></g><circle cx="160" cy="43.5" r="8" stroke="var(--accent)" stroke-width="5"/>';s.appendChild(g);
+  (def.spots||[]).forEach(k=>{const c=CT([SP[k]])[0];s.appendChild(E("circle",{cx:c[0],cy:c[1],r:7,fill:"var(--feel)",opacity:.45}))})}
+ s.appendChild(E("polyline",{points:pt(def.pts),fill:"none",stroke:def.court?"var(--muted)":"var(--line)","stroke-width":z?1.3:def.court?2:3,"stroke-dasharray":z?"1 3":"2 6","stroke-linecap":"round"}));
+ (def.cones||[]).forEach(c=>s.appendChild(E("path",{d:"M"+(c[0]-5)+" "+(c[1]+5)+"L"+c[0]+" "+(c[1]-6)+"L"+(c[0]+5)+" "+(c[1]+5)+"Z",fill:"var(--accent)"})));
  if(def.ticks)def.ticks.forEach((x,i)=>s.appendChild(E("rect",{x:x-1.5,y:i%2?63:52,width:5,height:3,rx:1.5,fill:i>=def.brakeFrom?"var(--accent)":"var(--muted)"})));
- const tx=E("text",{x:105,y:26,"text-anchor":"middle","font-size":8.5,"font-weight":600,fill:"var(--muted)"});tx.textContent=def.label;s.appendChild(tx);
- const dot=E("circle",{r:6,fill:"var(--kit)",stroke:"var(--fig)","stroke-width":2});s.appendChild(dot);host.appendChild(s);
+ const tx=E("text",{x:105,y:z?60.5:def.court?103:26,"text-anchor":"middle","font-size":z?4.6:def.court?8:8.5,"class":def.court?"clab":"","font-weight":600,fill:"var(--muted)"});tx.textContent=def.label;s.appendChild(tx);
+ const dot=E("circle",{r:z?3.2:def.court?5:6,fill:"var(--kit)",stroke:"var(--fig)","stroke-width":z?1.3:2});s.appendChild(dot);const bd=def.bd?E("circle",{r:3,fill:"var(--accent)",stroke:"var(--fig)","stroke-width":.8}):null;if(bd)s.appendChild(bd);host.appendChild(s);
  const seg=[];let tot=0;for(let i=1;i<def.pts.length;i++){const d=Math.hypot(def.pts[i][0]-def.pts[i-1][0],def.pts[i][1]-def.pts[i-1][1]);seg.push(d);tot+=d}
  return now=>{let t=(now/4)%1,f;
   if(def.path===1){f=t<.45?t/.45*.68:t<.8?.68+.32*(1-Math.pow(1-(t-.45)/.35,2)):1}
   else if(def.path===3){f=t<.45?Math.pow(t/.45,1.7):t<.55?1:1-(t-.55)/.45}
   else{const n=seg.length,x=Math.min(.999,t/.9)*n,i=Math.floor(x),u=x-i,e=u*u*(3-2*u);let acc=0;for(let k=0;k<i;k++)acc+=seg[k];f=(acc+seg[i]*e)/tot}
   let d=f*tot,i=0;while(i<seg.length-1&&d>seg[i]){d-=seg[i];i++}const a=def.pts[i],b=def.pts[i+1],u=Math.min(1,d/seg[i]);
-  dot.setAttribute("cx",a[0]+(b[0]-a[0])*u);dot.setAttribute("cy",a[1]+(b[1]-a[1])*u)}}
+  const px=a[0]+(b[0]-a[0])*u,py=a[1]+(b[1]-a[1])*u;dot.setAttribute("cx",px);dot.setAttribute("cy",py);if(bd){const q=Math.abs(Math.sin(now*6));bd.setAttribute("cx",px+(b[0]>=a[0]?5:-5));bd.setAttribute("cy",py+7);bd.setAttribute("r",(2.4+1.2*q).toFixed(2))}}}
 /* ladder footwork: step = [foot, box, lane, dx]. Shoe prints light up in order; only the last three stay bright so the pattern never looks crowded. */
 const R6=[0,1,2,3,4,5],R4=[0,1,2,3];
 const LCUE="Stay on the balls of your feet, knees soft, eyes up at the far end. Clean before fast.";
@@ -457,7 +585,7 @@ const reduce=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").m
 const io=("IntersectionObserver" in window)?new IntersectionObserver(es=>es.forEach(e=>{e.target.__vis=e.isIntersecting})):null;
 function mountAll(root){root.querySelectorAll("[data-a]").forEach(h=>{if(h.__m)return;h.__m=1;const k=h.dataset.a;let fn=null;
   if(k[0]==="L")fn=mountLadder(h,k.slice(2));else if(BALL[k])fn=mountFig(h,{kf:[BS],dur:1,hw:5,sw:9},BALL[k]);
-  else if(ANIM[k])fn=ANIM[k].path?mountPath(h,ANIM[k]):mountFig(h,ANIM[k]);
+  else if(ANIM[k])fn=ANIM[k].path?mountPath(h,ANIM[k]):mountFig(h,ANIM[k],ANIM[k].ball);
   if(!fn)return;fn(.3);h.__vis=true;if(io)io.observe(h);live.push({h,fn})})}
 function loop(ms){if(!reduce)requestAnimationFrame(loop);
  if(!reduce&&ms-lastF<32)return;lastF=ms;
@@ -513,8 +641,35 @@ const M={
  foam:{n:"Foam roll",a:null,how:["Quads, calves and glutes, 30–60 seconds each.","Stay off the outer knee."]}
 };
 Object.keys(DR).forEach(k=>M["l"+k]={n:"Ladder: "+DR[k].n,a:"L:"+k,why:"Quick, precise feet are your first step on offense and your slide on defense. The ladder also keeps your heart rate up indoors when it&rsquo;s cold out.",how:[DR[k].cue,"Blue is your left foot, orange is your right. Follow the order they light up.",LCUE,"Jog back beside the ladder and go again."]});
-const BD=[["Pound dribble, R then L","1 min each hand","Push it into the floor, hand on top.",[60,60]],["Crossover in front, low","1 min","Below the knee, quick snap.",[60]],["V-dribble, R then L","30 s each hand","Wide V; your palm turns over the ball.",[30,30]],["Between the legs, wide stance","30 s","Wide stance, no lunge. Switch lead foot every 10 s.",[30]],["Behind the back","30 s","Wrap it and push to the front hand.",[30]],["Figure-8 around the legs","30 s","Low and quick.",[30]],["Combo: cross, between, behind","1 min","Start with your weak hand.",[60]],["Speed changes on pound dribble","1 min each hand","Same height, change only the speed: 5 slow, 5 fast.",[60,60]],["Hesitation + in-and-out","30 s each hand","Feet stay put.",[30,30]],["Eyes-closed pound","10 s each hand, twice","Soft hands.",[10,10,10,10]],["Tennis-ball toss","1 min","Toss and catch with the free hand while you dribble. A kid can toss.",[60]]];
+const BD=[["Pound dribble, R then L","1 min each hand","Push it into the floor, hand on top.",[60,60]],["Crossover in front, low","1 min","Below the knee, quick snap.",[60]],["V-dribble, R then L","30 s each hand","Wide V; your palm turns over the ball.",[30,30]],["Between the legs, wide stance","30 s","Wide stance, no lunge. Switch lead foot every 10 s.",[30]],["Behind the back","30 s","Wrap it and push to the front hand.",[30]],["Figure-8 around the legs","30 s","Low and quick.",[30]],["Combo: cross, between, behind","1 min","Start with your weak hand.",[60]],["Speed changes on pound dribble","1 min each hand","Same height, change only the speed: 5 slow, 5 fast.",[60,60]],["Hesitation + in-and-out","30 s each hand","Feet stay put.",[30,30]],["Eyes-closed pound","10 s each hand, twice","Soft hands.",[10,10,10,10]],["Tennis-ball toss","1 min","Toss and catch with the free hand while you dribble. A kid can toss.",[60]],["Left-hand pound into a hesitation","30 s, twice","Three hard pounds, then rise like you&rsquo;re about to shoot. Eyes up.",[30,30]],["In-and-out, then crossover","1 min","Sell the first move with your shoulders.",[60]]];
 BD.forEach((b,i)=>M["b"+(i+1)]={n:b[0],a:"b"+(i+1),how:[b[2],"Silent ball on the basement slab or indoors, not carpet.","Weak hand gets double the reps."]});
+/* ---------- Dec 17 update: gym, post and handle moves ---------- */
+Object.assign(M,{
+ hipflex:{n:"Half-kneeling hip flexor stretch",a:"hipflex",feel:"front of the hip on the kneeling side",why:"The muscle at the front of your hip feeds into the IT band. Loosening it, and keeping the bands going, is how the outside of your knee stays quiet. It&rsquo;s #4 in your stretch guide.",how:["One knee down on a towel or mat, the other foot in front.","Squeeze the glute on the kneeling side and tuck your hips under.","Shift forward until you feel the front of that hip, then reach the same-side arm up and slightly over.","30 seconds, then switch. Mild stretch only."]},
+ form1:{n:"One-hand form shots",a:"form1",why:"Loosens your forearm and sets your arc before you back up.",how:["Start 3 feet away. Shooting hand under the ball, other hand off it.","Bend your knees and let the ball rise as your legs push.","Hold the finish with a loose wrist.","Step back a little after every 3 or 4 makes."]},
+ three:{n:"Spot-up 3",a:"three",feel:"",why:"Your misses were short because your forearm tightened and your legs held back. Legs give you distance and arc. The arm only aims.",how:["<b>Loose hand.</b> Shake it out and breathe out before the catch.","<b>Sit, then go.</b> Knees already bent when the ball arrives.","<b>One motion.</b> Ball rises as your legs push, with no pause at the top.","<b>Miss long.</b> If it&rsquo;s going to miss, hit the back rim.","Two short in a row? Step in 2 feet, make two, step back out."]},
+ hook:{n:"Right jump hook, left block",a:["hook","hookp"],why:"A post shot that doesn&rsquo;t need the backboard. Going to the middle from this side is the higher-percentage hook.",how:["Back to the basket, feet wide, ball at your chin. Small shoulder fake to the baseline.","Step into the lane with your left foot and bring the right foot under you. Two feet down.","<b>Left shoulder points at the rim</b>, left arm bent as a shield.","Ball goes straight up past your right ear. Flick your wrist over the front rim.","Too hard? You swung your arm. Push it straight up."]},
+ hookr:{n:"Right jump hook, right block",a:["hook","hookrp"],why:"Same shot from the other side. It starts with the same turn as your turnaround, so a defender can&rsquo;t tell which one is coming.",how:["Back to the basket, ball at your chin. Small shoulder fake to the middle.","Turn over your <b>left</b> shoulder, toward the baseline, and get two feet down.","Left shoulder points at the rim. Stay a step up from the baseline so the backboard isn&rsquo;t in the way.","Ball straight up past your right ear, soft over the front rim."]},
+ hookc:{n:"Right hook from 3 feet",a:"hook",why:"Rebuilds the touch before you add footwork.",how:["Stand sideways to the rim, left shoulder pointing at it.","No jump at first. Ball straight up past your right ear, then flick.","Make 4 of 5 before you add a small jump."]},
+ turn:{n:"Turnaround jumper, right block",a:["turnp","three"],why:"Your right-block shot when the drop step isn&rsquo;t there. Turning over your left shoulder is usually the easier turn for a right-hander.",how:["Back to the basket, ball at your chin. Look and fake toward the middle.","Turn over your <b>left</b> shoulder, toward the baseline.","<b>Let both heels come up so your feet turn with your knees.</b> Don&rsquo;t twist on a planted right foot.","Land square on two feet, then jump straight up. No fade.","Aim just over the front rim."]},
+ turnc:{n:"Turnaround, feet on the floor",a:"turnp",why:"Footwork first, so the knee turns cleanly every time.",how:["4 to 5 feet out, half speed.","Fake middle, turn over your left shoulder, get square.","Shoot without jumping. Move back once you make 4 of 5."]},
+ counter:{n:"Fake, then step through",a:"counterp",why:"You already own this one. It works better once a defender has to respect the hook and the turnaround.",how:["Show the shot: ball up, eyes on the rim.","When the defender leaves his feet, take one long step past him.","Finish at the rim off the glass. Split the reps between blocks."]},
+ cutin:{n:"Cut to a spot, then score",a:"cutp",why:"This is how you already get open: through the paint to an elbow or block.",how:["Start on a wing with no dribble. Toss the ball ahead with backspin to the spot.","Cut through the paint, catch it on two feet.","Elbow: shoot it. Block: hook, turnaround or drop step.","Switch sides each rep."]},
+ mix:{n:"Mixed calls",a:["hook","turnp"],why:"In a game you choose the move on the catch. Mixing the order makes it stick better than ten in a row.",how:["Catch on either block with your back to the basket.","The timer calls a move every 20 seconds. Do that one.","Easy pace. Reset your feet every time."]},
+ e1:{n:"Right wing, left hand to the elbow",a:"e1p",why:"Your favorite drive. The hesitation keeps a defender from sitting on your left hand.",how:["Two left-hand dribbles from the right wing toward the right elbow.","<b>Hesitate:</b> rise as if to shoot, eyes on the rim, then stop on two feet.","Hips down, nose over your toes, pull up.","Same legs as the 3: sit, then go."]},
+ e2:{n:"Left wing, right hand to the elbow",a:"e2p",why:"You go all the way to the rim from here. This is the stop in between.",how:["Two right-hand dribbles from the left wing toward the left elbow.","Hesitate, then stop on two feet.","If you drift forward on the shot, you were going too fast."]},
+ e3:{n:"Corner to elbow, then spin back",a:"e3p",why:"Your corner move, plus the shot for when the defender waits for the spin.",how:["Dribble from the right corner up to the elbow.","Odd reps: spin back, drop step, layup.","Even reps: stop at the elbow and shoot.","On the spin, let your heel lift so the foot turns with your knee."]},
+ e4:{n:"Cut to the elbow, catch and shoot",a:"e4p",why:"Your off-ball cut, finished with a shot you already make.",how:["Toss the ball ahead with backspin to the far elbow.","Cut through the paint and catch on two feet.","Shoot right away. Switch sides each rep."]},
+ e5:{n:"Right wing, one dribble baseline",a:"e5p",why:"You don&rsquo;t love this side. Two reps keep it available, so a defender can&rsquo;t sit on your left.",how:["Jab left, then one right-hand dribble toward the baseline.","Stop on two feet and pull up. Don&rsquo;t drive it all the way."]},
+ trip:{n:"Full-court dribble into a finish",a:"tripp",why:"Handles at transition speed, and it replaces the sprints on gym days.",how:["Push the ball out in front, eyes up. Three dribbles from half court to the elbow is a good target.","1: right hand, pull up at the left elbow. 2: left hand, pull up at the right elbow.","3: right hand, crossover at half court, layup. 4: left hand, hesitate at the top, pull up.","5 and 6: your choice, weak hand first. Walk back and rest 30 seconds.","Half a court only? Start at half court and do twice as many."]},
+ late:{n:"3s while you&rsquo;re tired",a:"three",why:"3s drop off faster than midrange shots when your legs are tired. Practicing a few at the end is how they hold up in game three.",how:["Wings and top only. Jog after your own rebound.","Sit a little deeper than feels natural.","Stop if your forearm starts doing the work."]},
+ ft:{n:"Free throws",a:"form1",why:"A calm rep of the same motion: legs first, loose hand.",how:["Same routine every time. Breathe out, then bend.","Hold your finish until the ball lands."]},
+ dshuttle:{n:"Dribble shuttles",a:"dshuttle",why:"Same wind work as the shuttles, now with the ball. This is bringing it up in transition when you&rsquo;re tired.",how:["Two cones 20–25 ft apart on the driveway, real ball.","Right hand out, left hand back. Switch hands as you turn.","Push the ball out in front, eyes up at the far cone. About 7 out of 10.","Lost it? Grab it and keep going until the timer ends."]},
+ moves:{n:"Moves into a stop",a:"movesp",why:"Creating your own shot starts with a change of speed and a balanced stop.",how:["Hesitation, then go: 3 with each hand.","Crossover, then stop: 3 each way.","Finish on two feet with the ball in your shooting pocket. No shot on the low hoop.","First rep of each at half speed."]},
+ slide:{n:"Slide to sprint",a:"slidep",why:"Staying in front, then recovering when you&rsquo;re beat. That&rsquo;s on-ball defense.",how:["Three hard slides, hips low, feet never crossing.","Open your hips and sprint 3–4 steps.","Ease down over a few steps. Switch directions."]},
+ postwalk:{n:"Post footwork, walking speed",a:["hookp","turnp"],why:"Learns the steps with no load on your knee, so gym time goes to shooting.",how:["No jumping. Silent ball or no ball.","10 hook steps: half as if on the left block, half on the right.","10 turnarounds over your left shoulder.","5 of each into a step-through. Let your heels lift on every turn.","Skip it if your knee is 4 or more."]},
+ laps:{n:"Two brisk laps of the gym",a:["walk","jog"],why:"Just enough to raise your temperature.",how:["Walk the first, jog the second.","Walked over from the office? Skip it."]}
+});
 
 /* ================= quotes ================= */
 const QUOTES=[
@@ -559,32 +714,45 @@ const QUOTES=[
  ["Fear is the mind-killer.","Frank Herbert","Dune"],
  ["Do not be afraid.","St. John Paul II"]
 ];
+/* Fixed for good. A new block must never move this date: that is what restarted the quotes in December. */
+const QUOTE_EPOCH=Date.UTC(2026,11,9),quoteIdx=i=>Math.round((dateOf(i).getTime()-QUOTE_EPOCH)/864e5);
 const quoteHTML=(n,tag)=>{const q=QUOTES[((n%QUOTES.length)+QUOTES.length)%QUOTES.length];return '<'+tag+' class="quote"'+(tag==="button"?' type="button" id="quote" aria-label="Show another quote"':'')+'><q>'+q[0]+'</q><cite>'+q[1]+(q[2]?' <span>· '+q[2]+'</span>':'')+'</cite></'+tag+'>'};
 
 /* ================= plan ================= */
 /* Block 2 (Dec 9, 2026 - Jan 19, 2027): speed, agility and a 10% higher vertical, conditioning held by the games plus one shuttle day. Weeks run Wed-Tue. */
 const START=new Date(Date.UTC(2026,11,9)),DAYS=42,NW=6;
 const GAME="3–4 games is your normal now. Pace the first two; the last one, especially if it goes long, is where Saturday&rsquo;s shuttles pay off.";
+/* Dec 17 update: games are capped and week 1 doses repeat in week 2. */
+const CAP="Three games, then stop. Stop sooner at the first tightness on the outside of your knee.",CAP4=CAP+" Four is fine once two Wednesdays in a row were under 4 with normal stairs.";
 /* per week: snap/pogo/cmj/broad/sk/rdl/br/cf = [sets, reps]; spr, pa = reps; sh = [sets, reps, on s, off s]; sq = [sets, reps, squat jumps after each set] */
 const WEEK={
  1:{label:"Week 1 · Baseline",goal:"Test your vertical Thursday and learn to land quietly. Jump volume is low on purpose.",snap:[2,5],pogo:[2,10],cmj:[3,4],broad:[0,0],spr:4,sk:[2,3],pa:4,sh:[2,6,30,30],sq:[3,6,0],rdl:[3,6],br:[2,10],cf:[2,10],test:1,rim:0,co:60,game:GAME},
- 2:{label:"Week 2 · Build",goal:"More jumps, first broad jumps, and squat jumps after each squat set.",snap:[2,5],pogo:[3,10],cmj:[4,4],broad:[3,2],spr:6,sk:[3,4],pa:6,sh:[2,8,30,30],sq:[3,5,3],rdl:[3,6],br:[3,10],cf:[3,10],test:0,rim:1,co:60,game:GAME+" Rim check tonight."},
- 3:{label:"Week 3 · Christmas",goal:"Lighter on purpose for the holiday. Keep the habit; a skipped day costs nothing.",snap:[2,4],pogo:[2,10],cmj:[3,3],broad:[2,2],spr:4,sk:[2,3],pa:4,sh:[1,8,30,30],sq:[2,5,3],rdl:[2,6],br:[2,10],cf:[2,10],test:0,rim:0,co:70,game:"Holiday week. Play if the run is on; if not, take an easy 20-minute walk."},
- 4:{label:"Week 4 · Retest",goal:"Retest Thursday (Dec 31), then build again.",snap:[2,5],pogo:[3,12],cmj:[4,4],broad:[3,3],spr:6,sk:[3,5],pa:6,sh:[3,6,30,30],sq:[4,5,3],rdl:[3,6],br:[3,8],cf:[3,12],test:1,rim:1,co:75,game:GAME+" Rim check tonight."},
- 5:{label:"Week 5 · Peak",goal:"The hardest week: the most jumps and the densest shuttles.",snap:[2,5],pogo:[3,15],cmj:[4,4],broad:[3,3],spr:8,sk:[4,5],pa:8,sh:[3,6,30,20],sq:[4,4,3],rdl:[3,5],br:[3,8],cf:[3,12],test:0,rim:0,co:75,game:GAME},
- 6:{label:"Week 6 · Final test",goal:"Less volume so your legs are fresh for the final test Thursday (Jan 14).",snap:[2,4],pogo:[2,12],cmj:[3,3],broad:[2,2],spr:5,sk:[2,4],pa:5,sh:[2,6,30,30],sq:[2,4,3],rdl:[2,5],br:[2,8],cf:[2,10],test:1,rim:1,co:75,game:GAME+" Rim check tonight."}
+ 2:{label:"Week 2 · Hold",goal:"Hold week 1 doses while the knee settles. First gym lunch Monday.",snap:[2,5],pogo:[2,10],cmj:[3,4],broad:[0,0],spr:4,sk:[2,3],pa:4,sh:[2,6,30,30],sq:[3,6,0],rdl:[3,6],br:[2,10],cf:[2,10],test:0,rim:0,co:60,game:CAP},
+ 3:{label:"Week 3 · Christmas",goal:"Lighter on purpose for the holiday. Keep the habit; a skipped day costs nothing.",snap:[2,4],pogo:[2,10],cmj:[3,3],broad:[0,0],spr:4,sk:[2,3],pa:4,sh:[1,8,30,30],sq:[2,5,0],rdl:[2,6],br:[2,10],cf:[2,10],test:0,rim:0,co:70,game:"Holiday week. If the run is on, three games max. If not, take an easy 20-minute walk."},
+ 4:{label:"Week 4 · Retest",goal:"Retest Thursday (Dec 31). Broad jumps and squat jumps start if the knee is quiet.",snap:[2,5],pogo:[3,10],cmj:[4,4],broad:[3,2],spr:6,sk:[3,4],pa:6,sh:[2,8,30,30],sq:[3,5,3],rdl:[3,6],br:[3,10],cf:[3,10],test:1,rim:1,co:75,game:CAP4+" Rim check tonight if the knee is quiet."},
+ 5:{label:"Week 5 · Peak",goal:"The hardest week, capped for the knee. Two gym lunches.",snap:[2,5],pogo:[3,10],cmj:[4,4],broad:[3,3],spr:6,sk:[3,5],pa:6,sh:[3,6,30,30],sq:[4,5,3],rdl:[3,6],br:[3,8],cf:[3,12],test:0,rim:0,co:75,game:CAP4},
+ 6:{label:"Week 6 · Final test",goal:"Less volume so your legs are fresh for the final test Thursday (Jan 14).",snap:[2,4],pogo:[2,12],cmj:[3,3],broad:[2,2],spr:5,sk:[2,4],pa:5,sh:[2,6,30,30],sq:[2,4,3],rdl:[2,5],br:[2,8],cf:[2,10],test:1,rim:1,co:75,game:CAP4+" Rim check tonight if the knee is quiet."}
 };
-const TYPE={rec:{c:"var(--rest)",n:"Recovery"},spd:{c:"var(--ladder)",n:"Speed + jumps"},str:{c:"var(--lift)",n:"Strength"},cond:{c:"var(--run)",n:"Conditioning"},agi:{c:"var(--ladder)",n:"Agility + jumps"},mon:{c:"var(--rest)",n:"Recovery"},game:{c:"var(--game)",n:"Game day"}};
+const TYPE={rec:{c:"var(--rest)",n:"Recovery"},spd:{c:"var(--ladder)",n:"Speed + jumps"},str:{c:"var(--lift)",n:"Strength"},cond:{c:"var(--run)",n:"Conditioning"},agi:{c:"var(--ladder)",n:"Agility + jumps"},mon:{c:"var(--rest)",n:"Recovery"},game:{c:"var(--game)",n:"Game day"},gymM:{c:"var(--gym)",n:"Gym · post + spot-ups"},gymT:{c:"var(--gym)",n:"Gym · shoot + create"}};
 const ORDER=["rec","spd","str","cond","agi","mon","game"];
 const DW=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"],DL=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],MO=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
 const dateOf=i=>new Date(START.getTime()+i*864e5), iso=d=>d.toISOString().slice(0,10);
 const idxOf=s=>Math.round((Date.parse(s+"T00:00:00Z")-START.getTime())/864e5);
 function chi(){try{const o={};new Intl.DateTimeFormat("en-CA",{timeZone:"America/Chicago",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",hour12:false}).formatToParts(new Date()).forEach(p=>o[p.type]=p.value);return {iso:o.year+"-"+o.month+"-"+o.day,h:(+o.hour)%24,m:+o.minute}}catch(e){const d=new Date();return {iso:d.toISOString().slice(0,10),h:d.getHours(),m:d.getMinutes()}}}
 let todayIdx=idxOf(chi().iso);
+/* gym lunches: [day kind, level, no max jumps]. Mondays and Thursdays only; every other day is home. */
+const GYM={"2026-12-21":["mon",1],"2026-12-28":["mon",2],"2027-01-07":["thu",2],"2027-01-11":["mon",3],"2027-01-14":["thu",2,1],"2027-01-18":["mon",1]},LVN=["Starter","Build","Full"];
+const LV={mon:{th:[3,4,5],hkc:[5,5,5],hk:[4,6,8],tac:[5,5,5],ta:[5,7,10],ctr:[4,6,6],cut:[0,4,6],mix:[0,4,8]},thu:{trip:[4,4,6],th:[2,3,4],e1:[3,4,6],e2:[3,4,6],e3:[1,2,3],e4:[1,2,3],late:[5,5,10]}};
+const NIGHT={13:"Legs on every 3. Shoot them only off a pass, with your feet set.",20:"Two elbow pull-ups, one from each wing.",27:"One hook from each block and one turnaround from the right.",34:"Two pushes in transition that end in a pull-up.",41:"Play. Use whatever feels ready."};
+const keyOf=i=>iso(dateOf(i)),canGym=i=>i>=12&&(ORDER[i%7]==="mon"||ORDER[i%7]==="spd");
+const placeOf=i=>canGym(i)?places[keyOf(i)]||(GYM[keyOf(i)]?"gym":"home"):"home",lvOf=i=>gymlv[keyOf(i)]||(GYM[keyOf(i)]||[])[1]||1;
+const typeOf=i=>i===8||i===10?"rec":placeOf(i)==="gym"?(ORDER[i%7]==="mon"?"gymM":"gymT"):ORDER[i%7];
 const ex=(nm,dose,det,m,p,load)=>({nm,dose,det,m:m||[],p:p||null,load:load||""});
 const T=(t,i)=>({t,i:i||2}), S=(sets,rest,per,work)=>({sets,rest,per,work:work||45}), G=segs=>({segs});
 /* time estimates: a set takes "work" seconds; untimed rows can carry an est in seconds */
 const X=(e,s)=>(e.est=s,e);
+/* a shooting step: n shots at sec each; the guided player and the log both ask how many went in */
+const SHT=(nm,n,sec,det,m,k,dose)=>Object.assign(ex(nm,dose||n+" shots",det,m),{est:n*sec,i:4,log:k?{k,n}:null});
 const estTxt=s=>"≈ "+Math.max(1,Math.round(s/60))+" min";
 const mmss=s=>{s=Math.max(0,Math.ceil(s));return Math.floor(s/60)+":"+String(s%60).padStart(2,"0")};
 const PT={
@@ -599,29 +767,64 @@ const LANDNOTE="Land on the driveway, carpet or a rubber mat, never the bare bas
 /* landings per week: snap-downs, pogo hops, jumps for height, broad jumps, squat jumps and skater bounds */
 function landings(w){const k=WEEK[w];return k.snap[0]*k.snap[1]+k.pogo[0]*k.pogo[1]+(k.test?Math.max(2,k.cmj[0]-1):k.cmj[0])*k.cmj[1]+(k.test?3:0)+k.broad[0]*k.broad[1]+k.sq[0]*k.sq[2]+k.sk[0]*k.sk[1]*2}
 /* Warm-up order: every stretch and exercise first, indoors. Walking and jogging come last, so you only go out the door once. */
-const MOB=()=>[
+const HIPF=()=>ex("Hip flexor stretch","30 s each side","Half-kneeling. Squeeze the back glute, shift forward, reach up and over.",["hipflex"],G([{k:"work",t:30,l:"Right knee down",i:2},{k:"work",t:30,l:"Left knee down",i:2}]));
+const MOB=w=>(w>1?[HIPF()]:[]).concat([
  ex("Calf raises + ankle rocks","1 min","Hold a wall if needed.",["calf"],T(60,2)),
  ex("Squats + hip hinges","1 min","Body weight, alternating, comfortable depth.",["squat","hinge"],T(60,2.5)),
  ex("Side steps + leg swings","1 min","Both directions, both legs.",["sidestep","swing"],T(60,2.5)),
- ex("Open / close the gate","1 min","Slow and controlled, both legs.",["gate"],T(60,2))];
-function ladderWarm(){const ds=["fwd","lat"],sg=[];ds.forEach(k=>{for(let r=1;r<=2;r++){sg.push({k:"work",t:20,l:DR[k].n+" · "+r+" of 2",m:"l"+k,i:4});sg.push({k:"rest",t:40,l:"Walk back and reset"})}});
- return ex("Ladder warm-up","2 × 20 s each",ds.map(k=>DR[k].n).join(", then ")+". Easy rhythm, 40 s between.",ds.map(k=>"l"+k),G(sg))}
+ ex("Open / close the gate","1 min","Slow and controlled, both legs.",["gate"],T(60,2))]);
+function ladderWarm(w){const ds=["fwd","lat"],sg=[],nr=w>1?1:2;ds.forEach(k=>{for(let r=1;r<=nr;r++){sg.push({k:"work",t:20,l:DR[k].n+(nr>1?" · "+r+" of 2":""),m:"l"+k,i:4});sg.push({k:"rest",t:40,l:"Walk back and reset"})}});
+ return ex("Ladder warm-up",nr+" × 20 s each",ds.map(k=>DR[k].n).join(", then ")+". Easy rhythm, 40 s between.",ds.map(k=>"l"+k),G(sg))}
 const ROPE=w=>ex("Jump rope",w===1?"1 × 30 s":"2 × 30 s","Easy rhythm, small hops. No rope? Same hops without one.",["jrope"],S(w===1?1:2,30,"30 s easy",30));
-const CLOSEOUT=p=>X(ex("Closeout: accelerate to stop","4 reps","Like closing out on a shooter: 3–4 quick steps at about <b>"+p+"%</b>, chop your feet, stop low and balanced with a hand up. Walk back.",["stops"]),120);
+const CLOSEOUT=(p,n)=>X(ex("Closeout: accelerate to stop",n+" reps","Like closing out on a shooter: 3–4 quick steps at about <b>"+p+"%</b>, chop your feet, stop low and balanced with a hand up. Walk back.",["stops"]),n*30);
 const CUTS=()=>ex("Shallow 45° cuts","2 each way","Like getting open or cutting off a driver: jog in, plant the outside foot, push off at 45°.",["cuts"]);
-function warmBlocks(w,indoor){const inside=MOB().concat([ladderWarm(),ROPE(w)]);
+function warmBlocks(w,indoor){const inside=MOB(w).concat([ladderWarm(w),ROPE(w)]);
  if(indoor)return [{title:"Warm-up",items:inside.concat([ex("Quick march in place","2 min","Knees up, arms pumping. Build to a light sweat.",["walk"],T(120,3))])}];
  const out=[ex("Brisk walk","2 min","Out the door. Build the pace.",["walk"],T(120,2)),ex("Very easy jog","1 min","Short, quick steps.",["jog"],T(60,3)),X(ex("Build-up runs","2 × 10 yd","About 70%, then 80%. Walk back.",["accel"]),60)];
  return [{title:"Warm-up · inside",sub:"All the stretching and exercises happen indoors first. Then you head out once.",items:inside},{title:"Warm-up · outside",items:out}]}
 const cool=(txt)=>({title:"Cool-down",items:[ex("Easy walk","3 min",txt||"Note your right-knee number.",["walk"],T(180,1.5))]});
 const PLANK2=()=>G([{k:"work",t:20,l:"Front plank",i:5},{k:"work",t:20,l:"Left side",i:5},{k:"work",t:20,l:"Right side",i:5},{k:"rest",t:30,l:"Rest"},{k:"work",t:20,l:"Front plank",i:5},{k:"work",t:20,l:"Left side",i:5},{k:"work",t:20,l:"Right side",i:5}]);
 const sxr=a=>a[0]+" × "+a[1];
+const POSTW=()=>({title:"Post footwork",sub:"Skip it if your knee is 4 or more, or stairs are hard.",items:[ex("Post footwork, walking speed","5 min","10 hook steps, 10 turnarounds, 5 of each into a step-through. No jumping.",["postwalk"],T(300,2))]});
+/* ---- gym lunches ---- */
+function gymWarm(thu){return {title:"Warm-up",sub:"Just enough to be lightly sweating with loose hips. The last part is shooting.",items:[
+  ex("Two brisk laps","1 min","Walk one, jog one. Skip it if you walked over.",["laps"],T(60,2.5)),HIPF(),
+  ex("Open / close the gate","5 each leg","Slow and controlled.",["gate"],T(40,2)),
+  ex("Squats, then calf raises","10 + 10","Rehearses the leg drive for your shot.",["squat","calf"],T(40,3)),
+  ex("Defensive slides","2 trips each way","Across the lane. Hips low, feet never crossing.",["sidestep"],T(30,4))].concat(thu?[ex("Build-up runs","2 to half court","60%, then 80%.",["run"],T(30,5))]:[],[
+  X(ex("One-hand form shots","10 shots","From 3 to 6 feet. Loose hand, hold the finish.",["form1"]),90),
+  Object.assign(ex("Optional","if a hip feels sleepy","10 leg swings a side, or band walks 10 steps each way.",["swing","bandwalk"]),{np:1})])}}
+function threes(n,title){const e=ex("3s from 5 spots",n+" each · "+n*5+" shots","Right corner, right wing, top, left wing, left corner. Sit, then go. Miss long.",["three"]);
+ e.sub=F3.map(k=>Object.assign(SHT(SN[k]+" 3s",n,15,"Sit, then go. If it&rsquo;s going to miss, miss long.",["three"],k),{spot:k}));
+ e.sub.push(Object.assign(X(ex("Your misses","one tap","Mostly short, mostly long, or a mix?"),0),{miss:1}));return {title:title||"3-pointers",sub:"Two short in a row? Step in 2 feet, make two, step back out.",items:[e]}}
+const gymEnd=x=>({title:"Finish",items:(x||[]).concat([ex("Easy walk","90 s","Let your breathing settle. Note your right-knee number.",["walk"],T(90,1.5))])});
+function gymBlocks(i,kind){const v=lvOf(i)-1,L=LV[kind],noj=(GYM[keyOf(i)]||[])[2];
+ if(kind==="mon"){const calls=["Hook","Turnaround","Step through","Drop step"],mk=[["hook"],["turnp"],["counter"],["hook"]],n=L.mix[v],sg=[];for(let k=0;k<n;k++){const c=(k*3+i)%4;sg.push({k:"work",t:20,l:calls[c]+" · "+(k+1)+" of "+n,m:["hook","turn","counter","mix"][c],i:4})}
+  const cut=[SHT("Fake, then step through",L.ctr[v],15,"Half from each block. Show the shot first.",["counter"],null,L.ctr[v]+" reps")];
+  if(L.cut[v])cut.push(SHT("Cut to a block or elbow",L.cut[v],20,"Through the paint, catch your own toss, score.",["cutin"],null,L.cut[v]+" reps"));
+  if(n)cut.push(ex("Mixed calls",n+" × 20 s","The timer names a move. Do that one.",["mix"],G(sg)));
+  return [gymWarm(0),threes(L.th[v]),
+   {title:"Right hook",sub:"Left shoulder at the rim, ball straight up past your right ear.",items:[SHT("Hook from 3 feet",L.hkc[v],12,"No jump at first. Touch before footwork.",["hookc"],null),SHT("Hook, left block",L.hk[v],12,"Step to the middle, two feet down, then up.",["hook"],"hkl"),SHT("Hook, right block",L.hk[v],12,"Turn over your left shoulder toward the baseline.",["hookr"],"hkr")]},
+   {title:"Turnaround, right block",sub:"Let both heels lift so your feet turn with your knees.",items:[SHT("Turnaround, feet on the floor",L.tac[v],14,"4 to 5 feet out, half speed.",["turnc"],null),SHT("Turnaround jumper",L.ta[v],14,"Fake middle, turn over your left shoulder, land square, straight up.",["turn"],"tar")]},
+   {title:"Put it together",items:cut},
+   gymEnd([SHT("Free throws",10,12,"Breathe out, then bend. Same routine every time.",["ft"],"ft")].concat(v===0?[ex("Stationary handles","5 min","Pound, crossover, between the legs. Left hand first.",["b1","b2","b4"],T(300,3))]:[]))]}
+ const b=[gymWarm(1)];
+ if(!noj)b.push({title:"Jumps",sub:"Free throws are your rest: five after each of the first two sets.",items:[ex("Snap-down to stick","1 × 5","Arms up, snap down, freeze 2 s. Quiet feet.",["snap"],S(1,0,"5 reps",30)),ex("Jump for height","3 × 3","Max effort, stick it, 15–20 s between jumps. Shoot <b>5 free throws</b> between sets.",["cmj"],S(3,60,"3 jumps, then 5 free throws",60)),Object.assign(SHT("Free throws from your rests",10,0,"How many of the 10?",["ft"],"ft","10 shots"))]});
+ b.push({title:"Full-court handles",items:[X(ex("Dribble into a finish",L.trip[v]+" trips","Pull up at an elbow or lay it in. Walk back, rest 30 s. Half court only? Start there and do twice as many.",["trip"]),L.trip[v]*45),ex("Water","1 min","Sip and breathe.",[],T(60,1))]});
+ b.push(threes(L.th[v]));
+ b.push({title:"Elbow package",sub:"Your hub. Same legs as the 3.",items:[SHT("Right wing, left hand to the elbow",L.e1[v],20,"Two dribbles, hesitate, pull up.",["e1"],"e1"),SHT("Left wing, right hand to the elbow",L.e2[v],20,"Two dribbles, hesitate, pull up.",["e2"],"e2"),SHT("Corner to elbow, spin back",L.e3[v],20,"Odd reps: spin, drop step, layup. Even reps: stop and shoot.",["e3"],null,L.e3[v]+(L.e3[v]>1?" reps":" rep")),SHT("Cut to the elbow, catch and shoot",L.e4[v],20,"Through the paint, catch your own toss.",["e4"],null,L.e4[v]+(L.e4[v]>1?" reps":" rep")),SHT("Right wing, one dribble baseline",2,20,"Jab left, one right-hand dribble, pull up.",["e5"],"e5")]});
+ b.push({title:"Tired 3s",items:[SHT("3s from the wings and top",L.late[v],15,"Legs are heavy now, so sit deeper.",["late"],"late")]});
+ b.push(gymEnd(noj?[SHT("Free throws",10,12,"Breathe out, then bend.",["ft"],"ft")]:[]));return b}
 function session(i,indoor){
- const d=dateOf(i),w=Math.floor(i/7)+1,wk=WEEK[w],t=ORDER[i%7],s={i,type:t,date:d,w,wk,blocks:[],canIndoor:false,indoor:false};
+ const d=dateOf(i),w=Math.floor(i/7)+1,wk=WEEK[w],t=typeOf(i),nu=i>=8,s={i,type:t,date:d,w,wk,blocks:[],canIndoor:false,indoor:false};
  const gate5=ex("Open / close the gate","5 each leg, each way","Slow, wall for balance.",["gate"]),calf10=ex("Calf raises","1 × 10","Slow up, slow down.",["calf"],S(1,0,"10 reps",30));
- if(t==="rec"){s.title="Recovery + full PT";s.why="The day after games: the full band routine at easy effort, then an easy walk. No jumping today.";
-  s.blocks.push({title:"Familiar PT block",sub:"From your clinician&rsquo;s handout. About 30 s between sets.",items:[gate5,calf10,PT[1],PT[2],PT[3],PT[5],PT[6],PT[7]]});
-  s.blocks.push({title:"Easy walk",items:[ex("Easy walk","20 min","Flat, talking pace.",["walk"],T(1200,2))]});
+ if(i===10){s.title="Short day: bands + handles";s.why="About 15 minutes, anywhere. A loop band and a ball are all you need.";
+  s.blocks.push({title:"Anywhere set",items:[HIPF(),PT[1],PT[2],PT[5],ex("Stationary handles","5 min","Low and quiet on carpet, or work on ball grips if it&rsquo;s too loud. Left hand first.",["b1","b2","b12"],T(300,3))]});
+  s.easier="Hip flexor stretch and one set of #1 and #2."}
+ else if(t==="rec"){s.title=i===8?"Easy day back":"Recovery + full PT";s.why="The day after games: the full band routine at easy effort, then an easy walk. No jumping today.";if(i===8)s.why="Quiet knee, sore muscles. Move today, and leave the jumps and sprints for next time.";
+  s.blocks.push({title:"Familiar PT block",sub:"From your clinician&rsquo;s handout. About 30 s between sets.",items:(nu?[HIPF()]:[]).concat([gate5,calf10,PT[1],PT[2],PT[3],PT[5],PT[6],PT[7]])});
+  if(i>=14)s.blocks.push(POSTW());
+  s.blocks.push({title:"Easy walk",items:[ex("Easy walk",nu?"15 min":"20 min","Flat, talking pace.",["walk"],T(nu?900:1200,2))]});
   s.easier="#1 bridge 2 × 15, #7 stork 1 × 10 per side, then a 10-minute easy walk."}
  if(t==="spd"){s.canIndoor=true;s.indoor=!!indoor;const test=!!wk.test;s.title=test?"Speed + jumps · vertical test":"Speed + jumps";
   s.why=(indoor?"Indoor version: same jumps on carpet or a mat, ladder fast feet instead of sprints, no broad jumps.":"Freshest legs of the week. Jumps and sprints only work at full effort, so rest fully and stop when you slow down.")+(test?" Test first, while you&rsquo;re fresh.":"");
@@ -638,7 +841,8 @@ function session(i,indoor){
   else s.blocks.push({title:"Sprints",sub:"Driveway or sidewalk, dry pavement only.",items:[ex("10-yard sprint",wk.spr+" reps","All-out first 3 steps, run through the cone, walk back. <b>45–60 s</b> rest.",["accel"],S(wk.spr,50,"1 sprint",12))]});
   s.blocks.push(cool());s.easier="Warm-up, 2 × 3 jumps for height, 3 sprints (or 3 × 10 s fast feet). Stop there."}
  if(t==="str"){s.title="Strength: power";s.why="Heavier squats with a fast way up, then a few jumps while your legs are switched on. End every set with 2–3 good reps left."+(w===3?" Holiday week: fewer sets.":"");
-  s.blocks.push({title:"Warm-up",items:MOB().concat([ex("Quick march in place","2 min","Knees up, arms pumping.",["walk"],T(120,3))])});
+  if(i===9)s.why="Best done this morning. "+s.why;if(!wk.sq[2])s.why=s.why.replace(", then a few jumps while your legs are switched on","");
+  s.blocks.push({title:"Warm-up",items:MOB(w).concat([ex("Quick march in place","2 min","Knees up, arms pumping.",["walk"],T(120,3))])});
   const q=wk.sq,j=q[2];
   s.blocks.push({title:"Lifts",sub:"Heavier than block 1, fewer reps. Move the weight fast on the way up.",items:[
    ex(j?"Goblet squat → 3 squat jumps":"Goblet squat",q[0]+" × "+q[1]+(j?" + 3 jumps":""),"Lower in 2 s, stand up fast."+(j?" Within 20 s, 3 jumps with no weight.":"")+" <b>2 min</b> rest.",j?["powsq","sqjump"]:["powsq"],S(q[0],120,q[1]+" reps"+(j?" + 3 jumps":""),j?55:35),"40-lb KB · 50-lb DB by one end when 6 feel easy"),
@@ -646,54 +850,63 @@ function session(i,indoor){
    ex("Bridge with a dumbbell",sxr(wk.br),"Squeeze 1 s at the top, 2 s down. <b>60 s</b> rest.",["dbbridge"],S(wk.br[0],60,wk.br[1]+" reps",40),"40–50 lb on the hips"),
    ex("Single-leg calf raise",sxr(wk.cf)+" / side","Hand on a wall, pause at the top, 2–3 s down. <b>45 s</b> rest.",["slcalf"],S(wk.cf[0],45,wk.cf[1]+" each side",60),"25–40 lb"),
    ex("Plank series","2 rounds","20 s front, 20 s left, 20 s right. 30 s between rounds.",["plank"],PLANK2())]});
-  s.blocks.push({title:"PT bands",items:[PT[1],PT[5],PT[7]]});
+  s.blocks.push({title:"PT bands",items:nu?[PT[1],PT[2],PT[5],PT[7]]:[PT[1],PT[5],PT[7]]});
   s.easier="Warm-up, goblet squat 2 × 5, RDL 2 × 6, #1 bridge 2 × 20."}
- if(t==="cond"){s.canIndoor=true;s.indoor=!!indoor;const h=wk.sh;s.title="Conditioning: shuttles";
-  s.why=indoor?"Indoor version: down the ladder, shuffle back, same work and rest times.":"The extra-time fix: hard 30-second efforts with short rests, the way a long game feels.";
+ if(t==="cond"){s.canIndoor=true;s.indoor=!!indoor;const h=wk.sh;s.title=nu?"Dribble shuttles":"Conditioning: shuttles";
+  s.why=indoor?"Indoor version: down the ladder, shuffle back, same work and rest times.":(nu?"Handles and wind at once: 30 seconds pushing the ball, short rests, the way transition feels late in a game.":"The extra-time fix: hard 30-second efforts with short rests, the way a long game feels.");
   warmBlocks(w,indoor).forEach(b=>s.blocks.push(b));const sg=[];
-  for(let a=1;a<=h[0];a++){for(let r=1;r<=h[1];r++){sg.push({k:"work",t:h[2],l:(indoor?"Ladder + shuffle":"Shuttle")+" · set "+a+", rep "+r,m:indoor?"shuttlein":"shuttle",i:7.5});if(r<h[1])sg.push({k:"rest",t:h[3],l:"Walk",m:"walk",i:2})}if(a<h[0])sg.push({k:"rest",t:120,l:"Walk between sets",m:"walk"})}
-  s.blocks.push({title:"Shuttles",items:[ex(indoor?"Ladder down, shuffle back":"Shuttle runs",h[0]+" × "+h[1]+" × "+h[2]+" s","<b>"+h[2]+" s on, "+h[3]+" s walk</b>"+(h[0]>1?", <b>2 min</b> between sets":"")+". About 7–8/10.",[indoor?"shuttlein":"shuttle"],G(sg))]});
+  for(let a=1;a<=h[0];a++){for(let r=1;r<=h[1];r++){sg.push({k:"work",t:h[2],l:(indoor?"Ladder + shuffle":"Shuttle")+" · set "+a+", rep "+r,m:indoor?"shuttlein":nu?"dshuttle":"shuttle",i:7.5});if(r<h[1])sg.push({k:"rest",t:h[3],l:"Walk",m:"walk",i:2})}if(a<h[0])sg.push({k:"rest",t:120,l:"Walk between sets",m:"walk"})}
+  s.blocks.push({title:"Shuttles",items:[ex(indoor?"Ladder down, shuffle back":nu?"Dribble shuttles":"Shuttle runs",h[0]+" × "+h[1]+" × "+h[2]+" s","<b>"+h[2]+" s on, "+h[3]+" s walk</b>"+(h[0]>1?", <b>2 min</b> between sets":"")+". About 7–8/10."+(nu&&!indoor?" Right hand out, left hand back.":""),[indoor?"shuttlein":nu?"dshuttle":"shuttle"],G(sg))]});
+  if(nu&&indoor)s.blocks.push({title:"Optional: handles after",items:[Object.assign(ex("Stationary handles","5 min","Silent ball. Left-hand pound into a hesitation, then crossovers.",["b12","b2"]),{np:1})]});
   s.blocks.push(cool("Breathing should settle within about 2 minutes."));s.easier="Warm-up, then 1 set of 6 × 30 s with 30 s walks."}
- if(t==="agi"){s.canIndoor=true;s.indoor=!!indoor;s.title="Agility + jumps + upper body";
-  s.why=indoor?"Indoor version: skater bounds on carpet or a mat, ladder patterns and short shuffles instead of the shuttle. Then upper body.":"Sideways power and changes of direction: bounds, shuttles, closeouts and cuts. Then upper body inside.";
+ if(t==="agi"){s.canIndoor=true;s.indoor=!!indoor;s.title=nu?"Agility + moves + upper body":"Agility + jumps + upper body";
+  s.why=indoor?"Indoor version: skater bounds on carpet or a mat, ladder patterns and short shuffles instead of the shuttle. Then upper body.":(nu?"Sideways quickness for defense, then your moves at real speed with the ball. Upper body inside after.":"Sideways power and changes of direction: bounds, shuttles, closeouts and cuts. Then upper body inside.");if(i===11)s.why="An afternoon session today. "+s.why;
   warmBlocks(w,indoor).forEach(b=>s.blocks.push(b));
   const sk=ex("Skater bounds",sxr(wk.sk)+" / side","Stick each landing 2 s. Short and quiet before long. <b>60 s</b> rest.",["skater"],S(wk.sk[0],60,wk.sk[1]+" each side",wk.sk[1]*10));
   if(indoor){const lg=[];["inout","ickey"].forEach(k=>{for(let r=1;r<=2;r++){lg.push({k:"work",t:20,l:DR[k].n+" · "+r+" of 2",m:"l"+k,i:6});lg.push({k:"rest",t:40,l:"Walk back"})}});
    const sh=[];for(let k=1;k<=wk.pa;k++){sh.push({k:"work",t:10,l:"Shuffle and touch · "+k+" of "+wk.pa,m:"sidestep",i:7});if(k<wk.pa)sh.push({k:"rest",t:40,l:"Rest"})}
    s.blocks.push({title:"Agility",sub:LANDNOTE,items:[sk,ex("Ladder: in-in out-out + Ickey","2 × 20 s each","Quick and clean. 40 s between.",["linout","lickey"],G(lg)),ex("Lateral shuffle and touch",wk.pa+" × 10 s","Three big shuffles each way, touch the floor at each end. Stay low.",["sidestep"],G(sh))]})}
-  else s.blocks.push({title:"Agility",sub:LANDNOTE,items:[sk,ex("Pro-agility shuttle",wk.pa+" reps","Cones 4 yd apart. Stay low through the turns. Walk back, <b>45 s</b> rest.",["proag"],S(wk.pa,45,"1 rep",10)),CLOSEOUT(wk.co),CUTS()]});
+  else s.blocks.push({title:"Agility",sub:LANDNOTE,items:[sk,ex("Pro-agility shuttle",wk.pa+" reps","Cones 4 yd apart. Stay low through the turns. Walk back, <b>45 s</b> rest.",["proag"],S(wk.pa,45,"1 rep",10))].concat(nu?[X(ex("Slide to sprint","3 each way","Three hard slides, open your hips, sprint 3–4 steps. Walk back.",["slide"]),150),CLOSEOUT(wk.co,2),X(ex("Moves into a stop","12 reps","Hesitation 3 each hand, crossover 3 each way. Two feet down, ball in your shooting pocket. No shot on the low hoop.",["moves"]),180)]:[CLOSEOUT(wk.co,4),CUTS()])});
   s.blocks.push({title:indoor?"Upper body + plank":"Back inside: upper body + plank",sub:"From your 2025 push and pull days.",items:[
    ex("Superset: bench press → incline row","2 rounds","Press <b>8–12</b> on the flat bench, then incline row <b>8–10</b> with a 2 s hold at the top. <b>60 s</b> after the pair.",["press","irow"],S(2,60,"press 8–12, row 8–10",110),"Press 25–40 lb each · row 25–35 lb each"),
    ex("Plank series","1 round","20 s front, 20 s left, 20 s right.",["plank"],G([{k:"work",t:20,l:"Front plank",i:5},{k:"work",t:20,l:"Left side",i:5},{k:"work",t:20,l:"Right side",i:5}])),PT[1],PT[7]]});
   s.easier="Warm-up, 2 × 3 skater bounds a side, 3 pro-agility reps, one round of press and row."}
  if(t==="mon"){s.title="Recovery";s.why="Fresh legs for tomorrow. No jumping and no tiring leg work today.";
-  s.blocks.push({title:"Easy recovery",sub:"Mobility inside first, walk last.",items:[ex("Open / close the gate","5 each leg, each way","",["gate"]),ex("Calf raises","1 × 10","",["calf"],S(1,0,"10 reps",30)),X(ex("Foam roll (optional)","3–5 min","Quads, calves, glutes.",["foam"]),240),ex("Easy walk","15–20 min","Flat, talking pace.",["walk"],T(1050,2))]});
+  s.blocks.push({title:"Easy recovery",sub:"Mobility inside first, walk last.",items:[ex("Open / close the gate","5 each leg, each way","",["gate"]),ex("Calf raises","1 × 10","",["calf"],S(1,0,"10 reps",30)),X(ex("Foam roll (optional)","3–5 min","Quads, calves, glutes.",["foam"]),240),ex("Easy walk","15–20 min","Flat, talking pace.",["walk"],T(1050,2))]});if(nu){s.blocks[0].items.unshift(HIPF());s.blocks.unshift(POSTW())}
   s.easier="A 10-minute walk is plenty."}
+ if(t==="gymM"){s.title="Gym: post + spot-ups";s.why="The day before games, so keep it easy. Footwork and touch, no max jumps.";s.blocks=gymBlocks(i,"mon");s.easier="Warm-up, 15 threes and 10 hooks. Or switch to Home."}
+ if(t==="gymT"){const noj=(GYM[keyOf(i)]||[])[2];s.title="Gym: shoot + create";s.why=noj?"Final vertical test at home this morning. At lunch, shoot and handle the ball with no max jumps.":"Your harder gym day. Handles and pull-ups take the place of sprints, and the last 3s come on tired legs.";
+  s.blocks=gymBlocks(i,"thu");if(noj){s.split=1;s.blocks.forEach(b=>b.grp="pm");s.blocks.unshift({title:"Morning at home: vertical test",grp:"am",sub:"Outside wall with at least 11 ft clear. Enter reach and best touch under Goals.",items:MOB(w).concat([ROPE(w),ex("Vertical jump test","Reach + 3 jumps","Standing reach, then 3 standstill jumps 60 s apart.",["vtest"],S(3,60,"1 test jump",15))])})}
+  s.easier="Warm-up, 10 threes, and the first two elbow drills. Or switch to Home."}
  if(t==="game"){s.title="Game day";s.why=wk.game;
   s.blocks.push({title:"Morning: band work",grp:"am",sub:"Easy effort. This wakes the hips up; it shouldn&rsquo;t tire your legs.",items:[PT[1],PT[2],PT[5],PT[7]]});
   s.blocks.push({title:"Fuel for game day",np:1,items:[
    ex("Late lunch","Your main meal","Familiar carbs plus protein: rice or pasta, chicken, a sandwich. Go easy on grease and fiber."),
    ex("No dinner","Before the game","You play on the late lunch. If you feel flat by game time, half a banana on the way is the fix."),
    ex("Water","Heavy, all day","Front-load it. Taper in the last hour so it isn&rsquo;t sloshing at tip-off."),
-   ex("Electrolytes","At home, before you leave","One serving in water when you get home, before you head to the gym. With 3–4 games, bring a second serving for the bench."),
+   ex("Electrolytes","At home, before you leave","One serving in water when you get home, before you head to the gym. Bring a second serving for the bench."),
    ex("Creatine","5 g","Same as every day, any time."),
    ex("After the game","Shake, then a real meal","Protein shake when you get home, then a normal meal with carbs. Keep drinking water.")]});
-  s.blocks.push({title:"At home, before you leave",grp:"pm",sub:"All the stretching here, then the walk. About 10 minutes.",items:MOB().concat([ex("Brisk walk","5 min","Around the block or the house. Arrive warm.",["walk"],T(300,2.5))])});
-  const gym=[ex("Quick stretch (optional)","1–2 min","Leg swings and a few open / close the gates if you&rsquo;ve stiffened up on the drive.",["swing","gate"]),ex("Shooting + layups","6–8 min","Form shots in close, then mid-range, then layups. Build to game speed for the last minute. Anything feels off: don&rsquo;t play.",["shoot"],T(420,4))];
+  s.blocks.push({title:"At home, before you leave",grp:"pm",sub:"All the stretching here, then the walk. About 10 minutes.",items:MOB(w).concat([ex("Brisk walk","5 min","Around the block or the house. Arrive warm.",["walk"],T(300,2.5))])});
+  const gym=[ex("Quick stretch (optional)","1–2 min","Leg swings and a few open / close the gates if you&rsquo;ve stiffened up on the drive.",["swing","gate"]),].concat(w===1?[ex("Shooting + layups","6–8 min","Form shots in close, then mid-range, then layups. Build to game speed for the last minute. Anything feels off: don&rsquo;t play.",["shoot"],T(420,4))]:[
+   X(ex("One-hand form shots","10 shots","Close in. Loose hand.",["form1"]),90),Object.assign(SHT("Warm-up 3s",10,15,"Two from each spot. Legs first, miss long.",["three"],"wu"),{}),
+   X(ex("Elbow pull-ups","4 shots","Two left hand, two right hand.",["e1","e2"]),80),X(ex("Post shots","8 shots","3 hooks from the left block, 2 from the right, 3 turnarounds.",["hook","hookr","turn"]),100),
+   X(ex("Layups","4","Both sides, building to game speed. Anything feels off: don&rsquo;t play.",["shoot"]),60)]);
   if(wk.rim)gym.push(X(ex("Rim check","3 jumps","Three running jumps at the rim, 30–60 s apart. Note the highest part of your hand that touched, and tap it under Goals.",["rim"]),120));
-  s.blocks.push({title:"At the gym",grp:"pm",sub:"Mostly a ball in your hands.",items:gym});
-  s.blocks.push({title:"During the games",np:1,items:[ex("Pace yourself","Every game","Jog back on defense when the ball&rsquo;s turned over at half court. Rest on every dead ball. Don&rsquo;t sprint every possession."),ex("Between games","Every break","Walk, sip water, stay loose. Sitting cold for a full game? Re-warm for 2 minutes before you go back on."),ex("Call it a night for","Any game","Knee discomfort, a limp or guarding, landings that feel unsteady, or breathing you can&rsquo;t control.")]});
+  s.blocks.push({title:"At the gym",grp:"pm",sub:w===1?"Mostly a ball in your hands.":"About 12 minutes with a shared hoop.",items:gym});
+  if(NIGHT[i])s.blocks.unshift({title:"Tonight&rsquo;s focus",np:1,items:[ex(NIGHT[i],"","One thing to work on. Everything else, just play.")]});
+  s.blocks.push({title:"During the games",np:1,items:[ex("Pace yourself","Every game","Jog back on defense when the ball&rsquo;s turned over at half court. Rest on every dead ball."+(w>1?" "+(w>=4?"Three games, or four once two Wednesdays in a row were quiet.":"Three games max tonight."):" Don&rsquo;t sprint every possession.")),ex("Between games","Every break","Walk, sip water, stay loose. Sitting cold for a full game? Re-warm for 2 minutes before you go back on."+(w>1?" One hip flexor stretch each side, 20 s. Forearm tight? Shake it out.":"")),ex("Call it a night for","Any game","Tightness on the outside of your knee, a limp or guarding, landings that feel unsteady, or breathing you can&rsquo;t control.")]});
   s.blocks.push({title:"After",np:1,items:[ex("Cool-down","5–10 min","Easy walk. Note games, minutes, and your knee number after and at bedtime.")]});
   s.easier="Not playing tonight? Do the morning bands and take an easy 20-minute walk."}
- s.ball=t==="game"?"Optional 5 min, stationary":(t==="rec"||t==="mon"?"5–15 min, stationary":"5–15 min, any time");
- s.steps=[];s.blocks.forEach(b=>{b.steps=[];if(!b.np)b.items.forEach(e=>{const st=Object.assign({blk:b.title,grp:b.grp||""},e);b.steps.push(st);s.steps.push(st)})});
- s.secs=s.steps.reduce((a,e)=>a+stepDur(e),0);s.time=t==="game"?"Tip-off 8 PM":"≈ "+Math.round(s.secs/60)+" min";
+ s.ball=t==="gymM"||t==="gymT"?"Covered at the gym":t==="game"?"Optional 5 min, stationary":(t==="rec"||t==="mon"?"5–15 min, stationary":"5–15 min, any time");
+ s.steps=[];s.blocks.forEach(b=>{b.steps=[];if(!b.np)b.items.forEach(x=>{if(!x.np)(x.sub||[x]).forEach(e=>{const st=Object.assign({blk:b.title,grp:b.grp||""},e);if(st.log)st.log=Object.assign({d:keyOf(i),kind:t==="game"?"game":"gym"},st.log);if(st.miss)st.day=keyOf(i);b.steps.push(st);s.steps.push(st)})})});
+ s.secs=s.steps.reduce((a,e)=>a+stepDur(e),0);s.time=t==="game"?"Tip-off 8:15 PM":s.split?"≈ "+["am","pm"].map(g=>Math.round(s.steps.filter(x=>x.grp===g).reduce((a,e)=>a+stepDur(e),0)/60)).join(" + ")+" min":"≈ "+Math.round(s.secs/60)+" min";
  return s}
-function stepDur(e){if(e.est)return e.est;const p=e.p;if(!p)return 90;if(p.t)return p.t;if(p.segs)return p.segs.reduce((a,x)=>a+x.t,0);return p.sets*(p.work||45)+Math.max(0,p.sets-1)*p.rest}
-function summary(i){const w=Math.floor(i/7)+1,wk=WEEK[w],t=ORDER[i%7];
- return {rec:"Full PT + walk 20 min",spd:(wk.test?"Vertical test · ":"")+"jumps "+sxr(wk.cmj)+", pogo, "+wk.spr+" sprints",str:"Goblet squat "+sxr(wk.sq)+(wk.sq[2]?" + jumps":"")+", RDL, bridge, calves, plank, bands",cond:"Shuttles "+wk.sh[0]+" × "+wk.sh[1]+" ("+wk.sh[2]+" on / "+wk.sh[3]+" off)",agi:"Skater bounds, pro-agility × "+wk.pa+", closeouts + upper",mon:"Mobility + easy walk",game:"3–4 games"+(wk.rim?" · rim check":"")}[t]}
+function stepDur(e){if(e.sub)return e.sub.reduce((a,x)=>a+stepDur(x),0);if(e.est!=null)return e.est;const p=e.p;if(!p)return 90;if(p.t)return p.t;if(p.segs)return p.segs.reduce((a,x)=>a+x.t,0);return p.sets*(p.work||45)+Math.max(0,p.sets-1)*p.rest}
+function summary(i){const w=Math.floor(i/7)+1,wk=WEEK[w],t=typeOf(i),nu=i>=8;if(i===8)return "Full PT + walk, no jumps";if(i===10)return "Bands + handles, 15 min";
+ return {gymM:LVN[lvOf(i)-1]+": 3s, hooks, turnaround",gymT:LVN[lvOf(i)-1]+": handles, 3s, elbow pull-ups",rec:nu?"Full PT, post footwork, walk 15 min":"Full PT + walk 20 min",spd:(wk.test?"Vertical test · ":"")+"jumps "+sxr(wk.cmj)+", pogo, "+wk.spr+" sprints",str:"Goblet squat "+sxr(wk.sq)+(wk.sq[2]?" + jumps":"")+", RDL, bridge, calves, plank, bands",cond:(nu?"Dribble shuttles ":"Shuttles ")+wk.sh[0]+" × "+wk.sh[1]+" ("+wk.sh[2]+" on / "+wk.sh[3]+" off)",agi:nu?"Bounds, pro-agility × "+wk.pa+", slide to sprint, moves + upper":"Skater bounds, pro-agility × "+wk.pa+", closeouts + upper",mon:nu?"Post footwork, mobility, easy walk":"Mobility + easy walk",game:(w===1?"3–4 games":"3 games max")+(wk.rim?" · rim check":"")}[t]}
 /* daily fuel: his creatine plan plus plain, familiar nutrition notes */
-function fuelRows(s){const t=s.type,run=t==="spd"||t==="cond"||t==="agi",lift=t==="str";
+function fuelRows(s){const t=s.type,run=t==="spd"||t==="cond"||t==="agi"||t==="gymM"||t==="gymT",lift=t==="str";
  return [
   ex("Creatine","5 g","Once a day, any time, rest days too. Missed a day? Just take today&rsquo;s. No doubling up."),
   ex("Protein","Every meal","About 0.7–1 g per pound of body weight across the day. A palm-size serving at each meal covers most of it; a shake fills the gap."),
@@ -706,81 +919,231 @@ let sel=0,indoor=false,done=new Set(),dbDoc=null,writing=Promise.resolve(),qShif
 try{JSON.parse(localStorage.getItem("hoops.done")||"[]").forEach(x=>done.add(x));indoor=localStorage.getItem("hoops.indoor")==="1"}catch(e){}
 const TK=["vj","rim","pa","wind"];let tests={vj:{},rim:{},pa:{},wind:{}};
 try{const t=JSON.parse(localStorage.getItem("hoops.tests")||"null");if(t)TK.forEach(k=>{if(t[k]&&typeof t[k]==="object")tests[k]=t[k]})}catch(e){}
-function pushDb(){if(!dbDoc)return;const days={};done.forEach(x=>days[x]=true);const t=JSON.parse(JSON.stringify(tests));writing=writing.then(()=>dbDoc.set({days,tests:t})).catch(()=>{})}
+/* new in the Dec 17 update, each under its own key so nothing older is touched */
+const getJ=k=>{try{const v=JSON.parse(localStorage.getItem(k)||"null");return v&&typeof v==="object"&&!Array.isArray(v)?v:{}}catch(e){return {}}},putJ=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+let places=getJ("hoops.place"),gymlv=getJ("hoops.gymlv"),shots=cleanShots(getJ("hoops.shots"));
+function cleanShots(o){const r={};Object.keys(o||{}).forEach(d=>{const e=o[d];if(!/^\d{4}-\d\d-\d\d$/.test(d)||!e||typeof e!=="object")return;const v={};Object.keys(e.v||{}).forEach(k=>{const q=e.v[k];if(Array.isArray(q)&&q.length===2&&q.every(n=>Number.isInteger(n)&&n>=0)&&q[0]<=q[1]&&q[1]>0&&/^[a-z0-9]{2,4}$/.test(k))v[k]=[q[0],q[1]]});const x={k:e.k==="game"?"game":"gym",v};if(e.miss===0||e.miss===1||e.miss===2)x.miss=e.miss;if(Object.keys(v).length||x.miss!=null)r[d]=x});return r}
+function saveShots(){putJ("hoops.shots",shots);pushDb()}
+function savePlace(){putJ("hoops.place",places);putJ("hoops.gymlv",gymlv);pushDb()}
+function pushDb(){if(!dbDoc)return;const days={};done.forEach(x=>days[x]=true);const t=JSON.parse(JSON.stringify({tests,shots,place:places,gymlv}));writing=writing.then(()=>dbDoc.set(Object.assign({days},t))).catch(()=>{})}
 function saveDone(){try{localStorage.setItem("hoops.done",JSON.stringify([...done]))}catch(e){}pushDb()}
 function saveTests(){try{localStorage.setItem("hoops.tests",JSON.stringify(tests))}catch(e){}pushDb()}
-function setDone(k,v){if(v)done.add(k);else done.delete(k);saveDone();paintMarks()}
+function setDone(k,v){if(v){done.add(k);const i=idxOf(k);if(canGym(i)&&!places[k]){places[k]=placeOf(i);putJ("hoops.place",places)}}else done.delete(k);saveDone();paintMarks();renderTrial()}
 
 
 /* ================= render ================= */
-function exHTML(e,timed){const a=e.m.map(k=>M[k]).find(m=>m&&m.a);const can=e.m.length>0,tm=timed===true&&!(e.p&&e.p.t)?' <span class="tm">· '+estTxt(stepDur(e))+'</span>':'';
+function exHTML(e,timed){if(e.np)timed=false;const a=e.m.map(k=>M[k]).find(m=>m&&m.a);const can=e.m.length>0,tm=timed===true&&!(e.p&&e.p.t)&&stepDur(e)>0?' <span class="tm">· '+estTxt(stepDur(e))+'</span>':'';
  return (can?'<button type="button" class="ex" data-m="'+e.m.join(",")+'">':'<div class="ex plain">')+(can?'<div class="thumb">'+(a?A(first(a.a)):'<span class="tap">How to</span>')+'</div>':'')+'<div><div class="hd"><span class="nm">'+e.nm+'</span><span class="dose">'+e.dose+tm+'</span></div>'+(e.det?'<div class="det">'+e.det+'</div>':'')+(e.load?'<div class="load">Weight: '+e.load+'</div>':'')+'</div>'+(can?'</button>':'</div>')}
 function blockHTML(b,n){const st=b.steps&&b.steps.length;return '<div class="card"><h3><span>'+b.title+(st?' <small class="btime">'+estTxt(b.steps.reduce((a,e)=>a+stepDur(e),0))+'</small>':'')+'</span>'+(st?'<button type="button" class="bplay" data-bp="'+n+'">&#9654; Start</button>':'')+'</h3>'+(b.sub?'<p class="sub">'+b.sub+'</p>':'')+b.items.map(e=>exHTML(e,!!st)).join("")+'</div>'}
-function profileSVG(s){const bars=[];s.steps.forEach(e=>{const p=e.p;if(p&&p.segs)p.segs.forEach(x=>bars.push([x.t,x.i||(x.k==="work"?7:1.5)]));else if(p&&p.sets){for(let k=0;k<p.sets;k++){bars.push([45,5.5]);if(k<p.sets-1)bars.push([p.rest,1.2])}}else bars.push([stepDur(e),p&&p.i||2])});
+function profileSVG(s){const bars=[];s.steps.forEach(e=>{const p=e.p;if(!stepDur(e))return;if(p&&p.segs)p.segs.forEach(x=>bars.push([x.t,x.i||(x.k==="work"?7:1.5)]));else if(p&&p.sets){for(let k=0;k<p.sets;k++){bars.push([45,5.5]);if(k<p.sets-1)bars.push([p.rest,1.2])}}else bars.push([stepDur(e),p&&p.i||e.i||2])});
  const tot=bars.reduce((a,b)=>a+b[0],0)||1;let x=0,h='<svg viewBox="0 0 1000 54" preserveAspectRatio="none" role="img" aria-label="Effort across the session">';
  bars.forEach(b=>{const w=b[0]/tot*1000,ht=Math.max(3,b[1]/8*52);h+='<rect x="'+x.toFixed(1)+'" y="'+(54-ht).toFixed(1)+'" width="'+Math.max(1.5,w-1.5).toFixed(1)+'" height="'+ht.toFixed(1)+'" rx="1.5" fill="'+(b[1]>=5?"var(--accent)":"var(--hero-line)")+'"/>';x+=w});
  return h+'</svg>'}
 const COURT='<svg class="court" viewBox="0 0 260 260" aria-hidden="true"><g fill="none" stroke="var(--hero-line)" stroke-width="3"><circle cx="130" cy="130" r="118"/><circle cx="130" cy="130" r="46"/><line x1="130" y1="12" x2="130" y2="248"/></g></svg>';
 /* what the big button runs: the whole workout, or on game day the morning bands before noon and the pre-game warm-up after */
-function heroPlay(s,k){if(s.type!=="game")return {label:"Start workout",title:s.title,steps:s.steps,key:k};
+function heroPlay(s,k){if(s.split){const am=sel!==todayIdx||chi().h<11;return {label:am?"Start vertical test":"Start gym session",title:am?"Vertical test":s.title,steps:s.steps.filter(x=>x.grp===(am?"am":"pm")),key:am?null:k}}
+ if(s.type!=="game")return {label:s.type==="gymM"||s.type==="gymT"?"Start gym session":"Start workout",title:s.title,steps:s.steps,key:k};
  const am=sel!==todayIdx||chi().h<12,g=am?"am":"pm";
  return {label:am?"Start morning bands":"Start pre-game warm-up",title:am?"Morning bands":"Pre-game warm-up",steps:s.steps.filter(x=>x.grp===g),key:null}}
 function renderDay(){
  const s=session(sel,indoor),ty=TYPE[s.type],k=iso(s.date),isDone=done.has(k),hp=heroPlay(s,k);
- let h='<div class="hero">'+COURT+'<div class="kicker">'+DL[s.date.getUTCDay()]+", "+MO[s.date.getUTCMonth()]+" "+s.date.getUTCDate()+" · "+s.wk.label+(sel===todayIdx?" · Today":"")+'</div><h2>'+s.title+'</h2><p class="why">'+s.why+'</p><div class="meta"><span class="pill"><i style="background:'+ty.c+'"></i>'+ty.n+'</span><span class="pill">'+s.time+'</span><span class="pill gp" id="count"></span>'+(s.canIndoor?'<span class="io" role="group" aria-label="Where"><button type="button" data-io="0" class="'+(indoor?"":"on")+'">Outside</button><button type="button" data-io="1" class="'+(indoor?"on":"")+'">Inside · ladder</button></span>':'')+'</div>';
+ let h='<div class="hero">'+COURT+'<div class="kicker">'+DL[s.date.getUTCDay()]+", "+MO[s.date.getUTCMonth()]+" "+s.date.getUTCDate()+" · "+s.wk.label+(sel===todayIdx?" · Today":"")+'</div><h2>'+s.title+'</h2><p class="why">'+s.why+'</p><div class="meta"><span class="pill"><i style="background:'+ty.c+'"></i>'+ty.n+'</span><span class="pill">'+s.time+'</span><span class="pill gp" id="count"></span>'+(s.canIndoor?'<span class="io" role="group" aria-label="Where"><button type="button" data-io="0" class="'+(indoor?"":"on")+'">Outside</button><button type="button" data-io="1" class="'+(indoor?"on":"")+'">Inside · ladder</button></span>':'')+(canGym(sel)?'<span class="io" role="group" aria-label="Gym or home"><button type="button" data-pl="gym" class="'+(placeOf(sel)==="gym"?"on":"")+'">Gym</button><button type="button" data-pl="home" class="'+(placeOf(sel)==="gym"?"":"on")+'">Home</button></span>':'')+(placeOf(sel)==="gym"?'<span class="io" role="group" aria-label="Level">'+LVN.map((n,v)=>'<button type="button" data-lv="'+(v+1)+'" class="'+(lvOf(sel)===v+1?"on":"")+'">'+n+'</button>').join("")+'</span>':'')+'</div>';
  if(s.steps.length)h+='<div class="profile">'+profileSVG(s)+'<div class="cap"><span>Start</span><span>Effort across the session</span><span>Finish</span></div></div>';
  h+='<div class="go">'+(hp.steps.length?'<button type="button" class="start" id="startBtn">&#9654; '+hp.label+'</button>':'')+'<button type="button" class="donebtn'+(isDone?" on":"")+'" id="doneBtn">'+(isDone?"Done ✓":"Mark done")+'</button></div></div>';
- h+=quoteHTML(sel+qShift,"button");
- h+='<div class="card"><p class="knee"><b>Knee check first.</b> Walk the house and one flight of stairs. Right knee <b>0–3.5</b> and moving normally: go as written. <b>4+</b>, a limp, swelling, locking or giving way: use the easier option or walk only.</p></div>';
+ h+=quoteHTML(quoteIdx(sel)+qShift,"button");
+ h+='<div class="card"><p class="knee"><b>Knee check first.</b> Walk the house and one flight of stairs. Right knee <b>0–3.5</b> and moving normally: go as written. <b>4+</b>, a limp, swelling, locking or giving way: use the easier option or walk only.'+(placeOf(sel)==="gym"?' <b>Level:</b> move up if the morning after your last gym day was under 4 with normal stairs. If not, repeat.':'')+'</p></div>';
+ {const lc=logCardHTML(sel);if(lc)h+='<div class="card logc" id="logCard">'+lc+'</div>'}
+ if(placeOf(sel)==="gym")h+='<div class="card"><p class="bring"><b>Bring:</b> ball, court shoes, towel, water, loop band, $10 for the day pass. A hoop may be busier after 12:15, when pickleball starts.</p></div>';
  s.blocks.forEach((b,n)=>h+=blockHTML(b,n));
  if(s.type!=="game")h+='<div class="card"><h3><span>Fuel today</span></h3><p class="sub">Simple and repeatable beats perfect.</p>'+fuelRows(s).map(e=>exHTML(e)).join("")+'</div>';
  h+='<div class="card"><h3>Easier option <small>~15 min</small></h3><p class="sub" style="margin:0">'+s.easier+' Use it when time is short or the knee check says so. No make-ups later.</p></div>';
- h+='<div class="card"><h3>Ball handling <small>'+s.ball+'</small></h3><p class="sub">Never replaces the workout. Pick a length and the timer walks you through the drills.</p><div class="ballgo"><button type="button" class="btn" data-ball="5">&#9654; 5 min</button><button type="button" class="btn" data-ball="10">&#9654; 10 min</button><button type="button" class="btn" data-ball="15">&#9654; 15 min</button></div>'+BD.map((b,n)=>exHTML(ex((n+1)+". "+b[0],b[1],b[2],["b"+(n+1)]))).join("")+'</div>';
+ if(placeOf(sel)!=="gym")h+='<div class="card"><h3>Ball handling <small>'+s.ball+'</small></h3><p class="sub">Never replaces the workout. Pick a length and the timer walks you through the drills.</p><div class="ballgo"><button type="button" class="btn" data-ball="5">&#9654; 5 min</button><button type="button" class="btn" data-ball="10">&#9654; 10 min</button><button type="button" class="btn" data-ball="15">&#9654; 15 min</button></div>'+BD.map((b,n)=>exHTML(ex((n+1)+". "+b[0],b[1],b[2],["b"+(n+1)]))).join("")+'</div>';
  h+='<div class="card rules"><details class="rules"><summary>Knee rules</summary><table class="kn"><tr><td>0–3.5</td><td>Train as planned. Note it and watch the trend.</td></tr><tr><td>4</td><td>Finish that rep at a walk and reassess. Still 4: walk only today.</td></tr><tr><td>5–6</td><td>Stop running and impact for the day. Hold progress until under 4 and steady.</td></tr><tr><td>7–8</td><td>Stop leg work. PT advice if it lasts more than a day or two.</td></tr><tr><td>9–10</td><td>Stop and get it looked at urgently.</td></tr></table><ul><li>Swelling, locking, giving way or loss of motion: stop and get clinician advice at any number.</li><li>Worse that evening or the next morning: repeat the week instead of moving up.</li><li>Burning lungs and wanting to stop are not knee signals. Ease the pace instead.</li><li>Chest pain, fainting or unusually bad breathlessness: stop and get care right away.</li></ul></details></div>';
  const col=$("#dayCol");col.innerHTML=h;mountAll(col);
  col.querySelectorAll(".ex[data-m]").forEach(b=>b.addEventListener("click",()=>openSheet(b.dataset.m.split(","))));
  col.querySelectorAll("[data-io]").forEach(b=>b.addEventListener("click",()=>{indoor=b.dataset.io==="1";try{localStorage.setItem("hoops.indoor",indoor?"1":"0")}catch(e){}renderDay()}));
+ col.querySelectorAll("[data-pl]").forEach(b=>b.addEventListener("click",()=>{places[k]=b.dataset.pl;savePlace();go(sel)}));
+ col.querySelectorAll("[data-lv]").forEach(b=>b.addEventListener("click",()=>{gymlv[k]=+b.dataset.lv;savePlace();go(sel)}));
+ {const lc=$("#logCard");if(lc)lc.addEventListener("click",e=>{if(e.target.closest("[data-log]"))openLog(sel)})}
  col.querySelectorAll("[data-ball]").forEach(b=>b.addEventListener("click",()=>startBall(+b.dataset.ball)));
  col.querySelectorAll("[data-bp]").forEach(b=>b.addEventListener("click",()=>{const bk=s.blocks[+b.dataset.bp];startPlayer(bk.title,bk.steps,null)}));
- const qb=$("#quote");if(qb)qb.addEventListener("click",()=>{qShift++;const t=document.createElement("div");t.innerHTML=quoteHTML(sel+qShift,"div");qb.querySelector("q").innerHTML=t.querySelector("q").innerHTML;qb.querySelector("cite").innerHTML=t.querySelector("cite").innerHTML});
+ const qb=$("#quote");if(qb)qb.addEventListener("click",()=>{qShift++;const t=document.createElement("div");t.innerHTML=quoteHTML(quoteIdx(sel)+qShift,"div");qb.querySelector("q").innerHTML=t.querySelector("q").innerHTML;qb.querySelector("cite").innerHTML=t.querySelector("cite").innerHTML});
  const sb=$("#startBtn");if(sb)sb.addEventListener("click",()=>startPlayer(hp.title,hp.steps,hp.key));
  $("#doneBtn").addEventListener("click",()=>{setDone(k,!done.has(k));renderDay()});countdown()}
 function renderWeek(){const w=Math.floor(sel/7)+1,wk=WEEK[w],base=(w-1)*7;
  let h='<h3>'+wk.label.split(" · ")[0]+' at a glance</h3><p class="goal">'+wk.goal+'</p>';
- for(let k=0;k<7;k++){const i=base+k,d=dateOf(i),ty=TYPE[ORDER[k]];
-  h+='<button type="button" class="wkrow'+(i===sel?" sel":"")+'" data-i="'+i+'"><div class="d">'+DW[d.getUTCDay()]+'<span>'+d.getUTCDate()+'</span></div><div><div class="s"><i style="background:'+ty.c+'"></i>'+session(i).title+(done.has(iso(d))?' <em>✓</em>':'')+'</div><div class="x">'+summary(i)+'</div></div></button>'}
+ for(let k=0;k<7;k++){const i=base+k,d=dateOf(i),ty=TYPE[typeOf(i)];
+  h+='<button type="button" class="wkrow'+(i===sel?" sel":"")+'" data-i="'+i+'"><div class="d">'+DW[d.getUTCDay()]+'<span>'+d.getUTCDate()+'</span></div><div><div class="s"><i style="background:'+ty.c+'"></i>'+session(i).title+(placeOf(i)==="gym"?' <span class="tag">Lunch</span>':'')+(done.has(iso(d))?' <em>✓</em>':'')+'</div><div class="x">'+summary(i)+'</div></div></button>'}
  $("#weekPane").innerHTML=h;
  $("#weekPane").querySelectorAll(".wkrow").forEach(b=>b.addEventListener("click",()=>{go(+b.dataset.i);setView("day");window.scrollTo(0,0)}))}
 function renderBlock(){let h='<h3>All '+NW+' weeks</h3><div class="grid">'+["W","T","F","S","S","M","T"].map(x=>'<div class="h">'+x+'</div>').join("");
- for(let i=0;i<DAYS;i++){const d=dateOf(i),t=ORDER[i%7];h+='<button type="button" class="cell'+(t==="game"?" game":"")+(i===sel?" sel":"")+(i===todayIdx?" today":"")+(done.has(iso(d))?" done":"")+'" data-i="'+i+'" aria-label="'+MO[d.getUTCMonth()]+" "+d.getUTCDate()+", "+TYPE[t].n+'">'+d.getUTCDate()+'<i style="background:'+TYPE[t].c+'"></i></button>'}
- h+='</div><div class="legend"><span><i style="background:var(--ladder)"></i>Speed + jumps</span><span><i style="background:var(--run)"></i>Conditioning</span><span><i style="background:var(--lift)"></i>Strength</span><span><i style="background:var(--rest)"></i>Recovery</span><span><i style="background:var(--accent)"></i>Game</span></div>';
+ for(let i=0;i<DAYS;i++){const d=dateOf(i),t=typeOf(i);h+='<button type="button" class="cell'+(t==="game"?" game":"")+(i===sel?" sel":"")+(i===todayIdx?" today":"")+(done.has(iso(d))?" done":"")+'" data-i="'+i+'" aria-label="'+MO[d.getUTCMonth()]+" "+d.getUTCDate()+", "+TYPE[t].n+'">'+(placeOf(i)==="gym"?'<span class="gt">Gym</span>':'')+d.getUTCDate()+'<i style="background:'+TYPE[t].c+'"></i></button>'}
+ h+='</div><div class="legend"><span><i style="background:var(--ladder)"></i>Speed + jumps</span><span><i style="background:var(--run)"></i>Conditioning</span><span><i style="background:var(--lift)"></i>Strength</span><span><i style="background:var(--rest)"></i>Recovery</span><span><i style="background:var(--gym)"></i>Gym lunch</span><span><i style="background:var(--accent)"></i>Game</span></div>';
  const lj=[];for(let w=1;w<=NW;w++)lj.push(landings(w));const mx=Math.max.apply(null,lj);
- h+='<h3 style="margin-top:18px">Jump landings per week</h3><p class="goal">Hops, jumps and bounds outside the games. Week 3 dips for Christmas, week 5 peaks, week 6 drops so you test fresh.</p><div class="bars">'+lj.map((v,n)=>'<div><span>'+v+'</span><b style="height:'+Math.round(v/mx*56)+'px"></b><small>Wk '+(n+1)+'</small></div>').join("")+'</div>';
+ h+='<h3 style="margin-top:18px">Jump landings per week</h3><p class="goal">Planned hops, jumps and bounds on home days. Weeks 2 and 3 hold for the knee, week 5 is capped, and week 6 drops so you test fresh. Games and jump shots are extra.</p><div class="bars">'+lj.map((v,n)=>'<div><span>'+v+'</span><b style="height:'+Math.round(v/mx*56)+'px"></b><small>Wk '+(n+1)+'</small></div>').join("")+'</div>';
  $("#blockPane").innerHTML=h;
  $("#blockPane").querySelectorAll(".cell").forEach(b=>b.addEventListener("click",()=>{go(+b.dataset.i);setView("day");window.scrollTo(0,0)}))}
 function renderStrip(){const w=Math.floor(sel/7)+1,base=(w-1)*7,a=dateOf(base),b=dateOf(base+6);
  $("#weekLabel").textContent=WEEK[w].label.split(" · ")[0]+" · "+MO[a.getUTCMonth()]+" "+a.getUTCDate()+" – "+MO[b.getUTCMonth()]+" "+b.getUTCDate();
- let h="";for(let k=0;k<7;k++){const i=base+k,d=dateOf(i),ty=TYPE[ORDER[k]];
+ let h="";for(let k=0;k<7;k++){const i=base+k,d=dateOf(i),ty=TYPE[typeOf(i)];
   h+='<button type="button" class="day'+(i===sel?" sel":"")+(i===todayIdx?" today":"")+(done.has(iso(d))?" done":"")+'" data-i="'+i+'" aria-pressed="'+(i===sel)+'"><div class="dw">'+DW[d.getUTCDay()]+'</div><div class="dn">'+d.getUTCDate()+'</div><i class="dot" style="background:'+ty.c+'"></i></button>'}
  $("#strip").innerHTML=h;$("#strip").querySelectorAll(".day").forEach(b=>b.addEventListener("click",()=>{go(+b.dataset.i);setView("day")}));
  $("#prevWk").disabled=w===1;$("#nextWk").disabled=w===NW}
 function paintMarks(){renderStrip();renderWeek();renderBlock();const b=$("#doneBtn");if(b){const on=done.has(iso(dateOf(sel)));b.classList.toggle("on",on);b.textContent=on?"Done ✓":"Mark done"}}
 function countdown(){const c=chi();todayIdx=idxOf(c.iso);let g=-1;for(let i=Math.max(0,todayIdx);i<DAYS;i++)if(ORDER[i%7]==="game"){g=i;break}
- let t="";if(todayIdx>=DAYS||g<0)t="Block complete";else if(g===todayIdx){const m=20*60-(c.h*60+c.m);t=m>0?"Tip-off in <b>"+(m>=60?Math.floor(m/60)+" h ":"")+(m%60)+" min</b>":"<b>Game night is on</b>"}else{const n=g-Math.max(todayIdx,0);t="Game night "+(n===1&&todayIdx>=0?"<b>tomorrow</b>":"in <b>"+(g-todayIdx)+" days</b>")}
+ let t="";if(todayIdx>=DAYS||g<0)t="Block complete";else if(g===todayIdx){const m=20*60+15-(c.h*60+c.m);t=m>0?"Tip-off in <b>"+(m>=60?Math.floor(m/60)+" h ":"")+(m%60)+" min</b>":"<b>Game night is on</b>"}else{const n=g-Math.max(todayIdx,0);t="Game night "+(n===1&&todayIdx>=0?"<b>tomorrow</b>":"in <b>"+(g-todayIdx)+" days</b>")}
  const ce=$("#count");if(ce)ce.innerHTML=t;refreshGoals()}
 function go(i){sel=Math.max(0,Math.min(DAYS-1,i));const h="#"+iso(dateOf(sel));try{if(location.hash!==h)history.replaceState(null,"",h)}catch(e){}renderStrip();renderDay();renderWeek();renderBlock()}
-function setView(v){document.body.dataset.view=v;document.querySelectorAll("#seg button").forEach(b=>b.classList.toggle("on",b.dataset.v===v))}
+function setView(v){document.body.dataset.view=v;if(v==="court")renderCourt();document.querySelectorAll("#seg button").forEach(b=>b.classList.toggle("on",b.dataset.v===v))}
 const clampToday=()=>Math.max(0,Math.min(DAYS-1,todayIdx));
 function fromHash(){const m=/^#(\d{4}-\d{2}-\d{2})$/.exec(location.hash);if(m){const i=idxOf(m[1]);if(i>=0&&i<DAYS)return i}return clampToday()}
 $("#todayBtn").addEventListener("click",()=>{go(clampToday());setView("day");window.scrollTo(0,0)});
 $("#prevWk").addEventListener("click",()=>go(sel-7));$("#nextWk").addEventListener("click",()=>go(sel+7));
-document.querySelectorAll("#seg button").forEach(b=>b.addEventListener("click",()=>setView(b.dataset.v)));
+document.querySelectorAll("#seg button").forEach(b=>b.addEventListener("click",()=>{setView(b.dataset.v);window.scrollTo(0,0)}));
 window.addEventListener("hashchange",()=>{const i=fromHash();if(i!==sel)go(i)});
+
+/* ================= court: shot map, one-tap log, progress ================= */
+/* shots = {date:{k:"gym"|"game", v:{spotKey:[made,tried]}, miss:0 short|1 even|2 long}}. Saved the moment a number is tapped. */
+const SN={rc:"Right corner",rw:"Right wing",tp:"Top of key",lw:"Left wing",lc:"Left corner",late:"Tired 3s",hkl:"Hook, left block",hkr:"Hook, right block",tar:"Turnaround, right block",e1:"Right wing, left hand",e2:"Left wing, right hand",e5:"Right wing, baseline",ft:"Free throws",wu:"Warm-up 3s",g3:"3s in games",gp:"Pull-ups in games",gh:"Hooks + turnarounds in games"};
+const F3=["rc","rw","tp","lw","lc"],SGRP=[["3-pointers",["rc","rw","tp","lw","lc","late","wu","g3"]],["Post",["hkl","hkr","tar","gh"]],["Off the dribble",["e1","e2","e5","gp"]],["Free throws",["ft"]]];
+const MISS=["Short","Even","Long"];
+/* the one set of numbers he gave in chat, so the trend has a real starting point; a log for that date replaces it */
+const BASE={"2026-12-15":{k:"game",v:{g3:[1,12]},miss:0,told:1}};
+const allShots=()=>Object.assign({},BASE,shots);
+const shotDates=k=>{const a=allShots();return Object.keys(a).filter(d=>!k||a[d].k===k).sort()};
+const pct=(m,a)=>a?Math.round(m/a*100):0;
+function pool(keys,dates){const s=allShots();let m=0,a=0;(dates||shotDates()).forEach(d=>keys.forEach(k=>{const v=s[d]&&s[d].v[k];if(v){m+=v[0];a+=v[1]}}));return {m,a,p:pct(m,a)}}
+function editShots(d,kind){if(!shots[d])shots[d]=BASE[d]?{k:BASE[d].k,v:Object.assign({},BASE[d].v),miss:BASE[d].miss}:{k:kind,v:{}};return shots[d]}
+function logShot(d,k,m,a,kind){const e=editShots(d,kind);if(m==null)delete e.v[k];else e.v[k]=[m,a];if(!Object.keys(e.v).length&&e.miss==null)delete shots[d];saveShots()}
+function logMiss(d,v,kind){const e=editShots(d,kind);if(v==null)delete e.miss;else e.miss=v;if(!Object.keys(e.v).length&&e.miss==null)delete shots[d];saveShots()}
+const kindOf=i=>ORDER[i%7]==="game"?"game":"gym";
+/* what there is to log on a day, straight from that day's workout */
+function logItems(i){const d=keyOf(i);if(kindOf(i)==="game")return [["wu",10],["g3",0],["gp",0],["gh",0]];
+ const t=typeOf(i),L=t==="gymM"||t==="gymT"?session(i).steps.filter(s=>s.log).map(s=>[s.log.k,s.log.n]):F3.map(k=>[k,5]).concat([["hkl",5],["hkr",5],["tar",5],["e1",5],["e2",5],["ft",10]]);
+ const e=allShots()[d];if(e)Object.keys(e.v).forEach(k=>{if(!L.some(x=>x[0]===k))L.push([k,e.v[k][1]])});return L}
+function line3(e){const ks=e.k==="game"?["g3"]:F3;let m=0,a=0;ks.forEach(k=>{if(e.v[k]){m+=e.v[k][0];a+=e.v[k][1]}});return a?{m,a}:null}
+function shotLine(d){const e=allShots()[d];if(!e)return "";const o=[],t=line3(e);if(t)o.push("3s "+t.m+" of "+t.a);
+ [["late","tired 3s"],["wu","warm-up 3s"],["hkl","left hook"],["hkr","right-block hook"],["tar","turnaround"],["gh","post"],["gp","pull-ups"],["ft","FT"]].forEach(x=>{const v=e.v[x[0]];if(v)o.push(x[1]+" "+v[0]+" of "+v[1])});
+ const p=["e1","e2","e5"].reduce((q,k)=>{const v=e.v[k];return v?[q[0]+v[0],q[1]+v[1]]:q},[0,0]);if(p[1])o.push("pull-ups "+p[0]+" of "+p[1]);
+ if(e.miss!=null)o.push("misses "+MISS[e.miss].toLowerCase());return o.join(" · ")}
+
+/* ---- the log sheet ---- */
+let logI=null,logN={};
+const numBtns=(n,on,attr)=>Array.from({length:n+1},(_,m)=>'<button type="button" class="nb'+(on===m?" on":"")+'" '+attr+' data-m="'+m+'" aria-pressed="'+(on===m)+'">'+m+'</button>').join("");
+function logRow(i,k,n){const d=keyOf(i),e=allShots()[d],v=e&&e.v[k],game=k==="g3"||k==="gp"||k==="gh";
+ if(game){const m=v?v[0]:0,a=v?v[1]:0;return '<div class="lrow" data-row="'+k+'"><div class="lh"><b>'+SN[k].replace(" in games","")+'</b><span>'+(v?m+" of "+a:"—")+'</span></div><div class="gbtns"><button type="button" class="gb make" data-g="'+k+'" data-r="1">+ Made</button><button type="button" class="gb" data-g="'+k+'" data-r="0">+ Missed</button><button type="button" class="gb undo" data-g="'+k+'" data-r="-1"'+(a?"":" disabled")+' aria-label="Undo the last '+SN[k]+'">Undo</button></div></div>'}
+ const a=v?v[1]:(logN[k]||n);
+ return '<div class="lrow" data-row="'+k+'"><div class="lh"><b>'+SN[k]+'</b><span class="tried">'+(v?v[0]+" of ":"of ")+'<button type="button" class="st" data-st="'+k+'" data-by="-1" aria-label="One fewer shot tried">−</button><i>'+a+'</i><button type="button" class="st" data-st="'+k+'" data-by="1" aria-label="One more shot tried">+</button></span></div><div class="nums">'+numBtns(a,v?v[0]:null,'data-lk="'+k+'"')+'</div></div>'}
+function logSheetHTML(i){const d=keyOf(i),L=logItems(i),e=allShots()[d],g=kindOf(i)==="game";
+ let h='<button type="button" class="btn x" id="shx">Done</button><h4>Shot log</h4><p class="lsum" id="lsum">'+(shotLine(d)||dLab(d)+". "+(g?"Tap once for each shot.":"Tap how many went in. It saves as you go."))+'</p>';
+ SGRP.forEach(gr=>{const rows=L.filter(x=>gr[1].indexOf(x[0])>=0);if(!rows.length)return;h+='<h5>'+gr[0]+'</h5>'+rows.map(x=>logRow(i,x[0],x[1])).join("");
+  if(gr[0]==="3-pointers")h+='<div class="lrow"><div class="lh"><b>Misses were mostly</b></div><div class="chips">'+MISS.map((n,v)=>'<button type="button" class="chip'+(e&&e.miss===v?" on":"")+'" data-miss="'+v+'" aria-pressed="'+!!(e&&e.miss===v)+'">'+n+'</button>').join("")+'</div></div>'});
+ return h+'<p class="sub lfoot">Tap a number again to clear it. Took more or fewer shots? Use − and +.</p>'}
+const gameTrail={};
+function openLog(i){logI=i;logN={};const sh=$("#sheet");sh.innerHTML='<div id="logBody">'+logSheetHTML(i)+'</div>';$("#veil").hidden=false;sh.scrollTop=0;$("#shx").focus()}
+function redrawLog(){const b=$("#logBody");if(b&&logI!=null){const ae=document.activeElement,sel=ae&&ae.dataset?["lk","m","st","by","g","r","miss"].filter(k=>ae.dataset[k]!=null).map(k=>'[data-'+k+'="'+ae.dataset[k]+'"]').join(""):"";b.innerHTML=logSheetHTML(logI);if(sel){const n=b.querySelector(sel);if(n&&!n.disabled)n.focus({preventScroll:true})}}}
+$("#sheet").addEventListener("click",ev=>{if(logI==null)return;const t=ev.target.closest("button");if(!t)return;const i=logI,d=keyOf(i),kd=kindOf(i),x=t.dataset;
+ if(t.id==="shx")return closeSheet();
+ const cur=allShots()[d];
+ if(x.lk){const v=cur&&cur.v[x.lk],a=v?v[1]:(logN[x.lk]||(logItems(i).find(q=>q[0]===x.lk)||[0,5])[1]),m=+x.m;logShot(d,x.lk,v&&v[0]===m?null:m,a,kd);beep(740,.08)}
+ else if(x.st){const v=cur&&cur.v[x.st],a0=v?v[1]:(logN[x.st]||(logItems(i).find(q=>q[0]===x.st)||[0,5])[1]),a=Math.max(1,Math.min(30,a0+ +x.by));logN[x.st]=a;if(v)logShot(d,x.st,Math.min(v[0],a),a,kd)}
+ else if(x.g){const v=cur&&cur.v[x.g]||[0,0],tr=gameTrail[d+x.g]||(gameTrail[d+x.g]=[]);if(x.r==="-1"){const last=tr.length?tr.pop():(v[1]>v[0]?0:1),a=v[1]-1;logShot(d,x.g,a<=0?null:Math.max(0,v[0]-last),a,kd)}else{tr.push(+x.r);logShot(d,x.g,v[0]+ +x.r,v[1]+1,kd);beep(x.r==="1"?740:420,.07)}}
+ else if(x.miss!=null){const v=+x.miss;logMiss(d,cur&&cur.miss===v?null:v,kd)}
+ else return;
+ redrawLog()});
+function logCardHTML(i){const t=typeOf(i),g=t==="game";if(!g&&t!=="gymM"&&t!=="gymT")return "";const d=keyOf(i),l=shotLine(d);
+ return '<div><b>'+(l?"Shots logged":g?"Log tonight&rsquo;s shots":"Log your shots")+'</b><small>'+(l||(g?"One tap per shot, between games or after.":"One tap per spot. The guided workout asks as you go."))+'</small></div><button type="button" class="btn'+(l?"":" primary")+'" data-log="'+i+'">'+(l?"Edit":"Log")+'</button>'}
+function refreshShots(){const c=$("#logCard");if(c)c.innerHTML=logCardHTML(sel);if(document.body.dataset.view==="court")renderCourt();renderTrial()}
+
+/* ---- half court, basket at the top so left and right match what he sees ---- */
+const SP={rc:[278,52],rw:[244,127],tp:[160,164],lw:[76,127],lc:[42,52],re:[196,126],le:[124,126],rb:[204,60],lb:[116,60]};
+const SPN={rc:"Right corner",rw:"Right wing",tp:"Top of key",lw:"Left wing",lc:"Left corner",re:"Right elbow",le:"Left elbow",rb:"Right block",lb:"Left block"};
+const SPK={rc:["rc"],rw:["rw"],tp:["tp"],lw:["lw"],lc:["lc"],re:["e1"],le:["e2"],rb:["hkr","tar"],lb:["hkl"]};
+const GMAP={
+ rw:["3 off the pass, or left hand to the elbow.","A hesitation before the elbow pull-up.","One right-hand dribble to the baseline, pull up.","e1"],
+ rc:["Up to the elbow, spin back, drop step for a layup.","Stop at the elbow and shoot.","The spin itself, once they respect the shot.","e3"],
+ tp:["Shoot or pass right away. Keep it.","In transition: hesitate here, pull up at an elbow.","Pass and cut through the paint.","trip"],
+ lw:["3 off the pass, or right hand to the rim.","A pull-up at the left elbow.","Baseline into your reverse layup.","e2"],
+ lc:["Nothing set from here yet.","Spot-up 3 with the same legs as the wings.","Drive it to the left elbow.","three"],
+ re:["Where your left-hand drive and corner move end.","Catch and shoot off a cut.","Spin back to the rim.","e4"],
+ le:["Where your cuts through the paint end.","Pull-up off the right-hand drive.","Keep going to the rim.","e2"],
+ rb:["Drop step or step-through.","Turnaround over your left shoulder, and a right hook off the same turn.","Step through to the middle when they jump.","turn"],
+ lb:["Step-through first, then the drop step.","Right hook to the middle.","Step through to the rim when they jump.","hook"]
+};
+const courtLines='<g fill="none" stroke="var(--line)" stroke-width="2.5" stroke-linecap="round"><path d="M10 12H310"/><rect x="124" y="12" width="72" height="114" fill="var(--bg)"/><path d="M124 126a36 36 0 0 0 72 0"/><path d="M41.5 12V43.5A118.5 118.5 0 0 0 278.5 43.5V12"/></g><path d="M142 33H178" stroke="var(--equip)" stroke-width="3" stroke-linecap="round"/><circle cx="160" cy="43.5" r="6.5" fill="none" stroke="var(--accent)" stroke-width="3"/>';
+const miniCourt=k=>'<svg viewBox="0 0 320 196" role="img" aria-label="Shoot from the '+SPN[k].toLowerCase()+'">'+courtLines+Object.keys(SP).filter(x=>F3.indexOf(x)>=0).map(x=>'<circle cx="'+SP[x][0]+'" cy="'+SP[x][1]+'" r="'+(x===k?15:8)+'" fill="'+(x===k?"var(--accent)":"var(--line)")+'"/>').join("")+'</svg>';
+let cMode="moves",cSpot="rw";
+function courtSVG(){let h='<svg viewBox="0 0 320 200" class="cmap" role="group" aria-label="Half court, basket at the top">'+courtLines;
+ Object.keys(SP).forEach(k=>{const p=SP[k],on=k===cSpot,v=pool(SPK[k]),sh=cMode==="shots";
+  const fill=sh?(v.a?"color-mix(in srgb,var(--accent) "+Math.round(14+Math.min(1,v.p/60)*66)+"%,var(--surface))":"var(--surface)"):on?"var(--accent)":"var(--surface)";
+  h+='<g class="spot" data-sp="'+k+'" role="button" tabindex="0" aria-pressed="'+on+'" aria-label="'+SPN[k]+(sh&&v.a?", "+v.m+" of "+v.a:"")+'"><circle cx="'+p[0]+'" cy="'+p[1]+'" r="23" fill="transparent"/><circle cx="'+p[0]+'" cy="'+p[1]+'" r="'+(sh?17:on?13:10)+'" fill="'+fill+'" stroke="'+(on?"var(--ink)":"var(--accent)")+'" stroke-width="'+(on?3:2)+'"/>'+(sh?'<text x="'+p[0]+'" y="'+(p[1]+4)+'" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--ink)">'+(v.a?v.p+"%":"–")+'</text>':"")+'</g>'});
+ return h+'</svg>'}
+function spotCard(){const k=cSpot,g=GMAP[k];
+ if(cMode==="moves")return '<h4>'+SPN[k]+'</h4><dl class="mv"><dt>Go-to</dt><dd>'+g[0]+'</dd><dt class="add">Adding</dt><dd>'+g[1]+'</dd><dt>Counter</dt><dd>'+g[2]+'</dd></dl><button type="button" class="btn" data-how="'+g[3]+'">See the drill</button>';
+ const s=allShots(),ks=SPK[k];let h='<h4>'+SPN[k]+'</h4>';
+ ks.forEach(q=>{const v=pool([q]),ds=shotDates().filter(d=>s[d].v[q]);h+='<p class="spt"><b>'+SN[q]+'</b> '+(v.a?v.m+" of "+v.a+" ("+v.p+"%)":"no shots logged yet")+'</p>'+(ds.length?'<div class="visits">'+ds.slice(-6).map(d=>'<span><b>'+s[d].v[q][0]+"/"+s[d].v[q][1]+'</b><small>'+dLab(d).slice(4)+'</small></span>').join("")+'</div>':"")});return h}
+
+/* ---- progress ---- */
+const TGT={three:32,hkl:60,hkr:60,tar:50,pull:67};
+function trend(){const s=allShots(),ds=shotDates().filter(d=>line3(s[d])).slice(-12);if(!ds.length)return "";
+ const W=340,H=150,x0=34,x1=W-40,y0=14,y1=H-24,X=n=>ds.length===1?(x0+x1)/2:x0+12+(x1-x0-24)*n/(ds.length-1);
+ const pts=ds.map((d,n)=>{const l=line3(s[d]);return {d,n,k:s[d].k,m:l.m,a:l.a,p:l.m/l.a*100}}),top=Math.max(50,Math.ceil(Math.max.apply(null,pts.map(p=>p.p))/25)*25),Y=v=>y1-(y1-y0)*v/top;
+ let h='<svg viewBox="0 0 '+W+' '+H+'" class="trend" role="img" aria-label="3-point percentage by session. '+pts.map(p=>dLab(p.d)+" "+p.k+" "+p.m+" of "+p.a).join("; ")+'">';
+ for(let v=0;v<=top;v+=25)h+='<line x1="'+x0+'" x2="'+x1+'" y1="'+Y(v)+'" y2="'+Y(v)+'" stroke="var(--line)" stroke-width="1"/><text x="'+(x0-6)+'" y="'+(Y(v)+4)+'" text-anchor="end" font-size="11" fill="var(--muted)">'+v+'%</text>';
+ h+='<line x1="'+x0+'" x2="'+x1+'" y1="'+Y(TGT.three)+'" y2="'+Y(TGT.three)+'" stroke="var(--muted)" stroke-width="1.5" stroke-dasharray="4 4"/>';
+ [["game","var(--cq)"],["gym","var(--cg)"]].forEach(sr=>{const q=pts.filter(p=>p.k===sr[0]);if(!q.length)return;
+  if(q.length>1)h+='<polyline fill="none" stroke="'+sr[1]+'" stroke-width="2" stroke-linejoin="round" points="'+q.map(p=>X(p.n).toFixed(1)+","+Y(p.p).toFixed(1)).join(" ")+'"/>';
+  q.forEach(p=>h+='<g class="tp" data-tip="'+p.n+'"><circle cx="'+X(p.n)+'" cy="'+Y(p.p)+'" r="14" fill="transparent"/>'+(sr[0]==="gym"?'<circle cx="'+X(p.n)+'" cy="'+Y(p.p)+'" r="5" fill="'+sr[1]+'" stroke="var(--surface)" stroke-width="2"/>':'<rect x="'+(X(p.n)-4.5)+'" y="'+(Y(p.p)-4.5)+'" width="9" height="9" rx="1.5" fill="'+sr[1]+'" stroke="var(--surface)" stroke-width="2"/>')+'</g>');
+  const z=q[q.length-1];h+='<text x="'+(X(z.n)+(sr[0]==="gym"?9:8))+'" y="'+(Y(z.p)+(sr[0]==="gym"||z.p<top*.16?-8:17))+'" font-size="12" font-weight="700" fill="var(--ink)">'+Math.round(z.p)+'%</text>'});
+ const lab=ds.length>6?[0,ds.length-1]:ds.map((_,n)=>n);lab.forEach(n=>h+='<text x="'+X(n)+'" y="'+(H-7)+'" text-anchor="middle" font-size="11" fill="var(--muted)">'+dLab(ds[n]).slice(4)+'</text>');
+ h+='</svg>';trend.pts=pts;
+ const ms=ds.filter(d=>s[d].miss!=null);
+ return '<div class="lgd"><span><i class="o"></i>Gym</span><span><i class="q"></i>Games</span><span><i class="d"></i>Target 32%</span></div>'+h+'<p class="tip" id="tip"></p>'+(ms.length?'<div class="msr"><span>Misses</span>'+ms.map(d=>'<span class="ms m'+s[d].miss+'"><b>'+MISS[s[d].miss]+'</b><small>'+dLab(d).slice(4)+'</small></span>').join("")+'</div>':"")}
+const tipText=p=>dLab(p.d)+" · "+(p.k==="gym"?"gym":"games")+" · "+p.m+" of "+p.a+" ("+Math.round(p.p)+"%)";
+function skills(){const L=[["3s at the gym",F3,TGT.three],["3s when tired",["late"],TGT.three],["Hook, left block",["hkl"],TGT.hkl],["Hook, right block",["hkr"],TGT.hkr],["Turnaround, right block",["tar"],TGT.tar],["Elbow pull-ups",["e1","e2"],TGT.pull],["Free throws",["ft"],null]],s=allShots();let h="";
+ L.forEach(x=>{const ds=shotDates("gym").filter(d=>x[1].some(k=>s[d].v[k]));if(!ds.length)return;const now=pool(x[1],ds.slice(-2)),f=pool(x[1],ds.slice(0,1)),dl=ds.length>1?pool(x[1],ds.slice(-1)).p-f.p:null;
+  h+='<div class="sk"><div class="lh"><b>'+x[0]+'</b><span>'+now.p+'%</span></div><div class="sbar"><i style="width:'+now.p+'%"></i>'+(x[2]?'<u style="left:'+x[2]+'%"></u>':"")+'</div><small>'+now.m+" of "+now.a+(ds.length>1?", last 2 visits":", first visit")+(x[2]?" · target "+x[2]+"%":"")+(dl!=null?" · "+(dl>0?"up "+dl:dl<0?"down "+(-dl):"level")+(dl?" points":"")+" since the first":"")+'</small></div>'});return h}
+/* plain readings of the log. Each one needs enough shots to mean something. */
+function insights(){const s=allShots(),gy=shotDates("gym"),o=[],all=pool(F3,gy),sp=F3.map(k=>Object.assign({k},pool([k],gy))).filter(v=>v.a>=8).sort((a,b)=>b.p-a.p);
+ const vis=gy.filter(d=>line3(s[d]));
+ if(vis.length>=2){const n=vis.length>=4?2:1,a=pool(F3,vis.slice(0,n)),b=pool(F3,vis.slice(-n));o.push(["3s: "+a.m+" of "+a.a+", now "+b.m+" of "+b.a,b.p>=a.p+5?"Moving the right way. Keep the same cues.":b.p<=a.p-5?"Down a bit. Step in 2 feet to start the next one.":"About level so far. Volume is doing its job."])}
+ const ms=shotDates().filter(d=>s[d].miss!=null).slice(-4),sh=ms.filter(d=>s[d].miss===0).length,lo=ms.filter(d=>s[d].miss===2).length;
+ if(ms.length>=2){if(sh>ms.length/2)o.push(["Still mostly short: "+sh+" of the last "+ms.length,"Sit deeper before the catch, and aim for the back rim."]);else if(lo>ms.length/2)o.push(["Misses are long now","Your legs are in it. Keep them and soften the hand."]);else o.push(["Misses are evening out","Short was the problem, so this is progress."])}
+ if(sp.length>=2&&sp[0].p-sp[sp.length-1].p>=15){const w=sp[sp.length-1];o.push(["Best: "+SN[sp[0].k].toLowerCase()+", "+sp[0].m+" of "+sp[0].a,"Weakest is "+SN[w.k].toLowerCase()+", "+w.m+" of "+w.a+". Start there next time, while you&rsquo;re fresh."])}
+ const lt=pool(["late"],gy);if(lt.a>=10&&all.a>=15&&Math.abs(all.p-lt.p)>=10)o.push(all.p>lt.p?["Tired legs cost you "+(all.p-lt.p)+" points","That&rsquo;s game three. Add five more at the end."]:["Your 3 holds up tired",lt.m+" of "+lt.a+" at the end of sessions."]);
+ const hl=pool(["hkl"],gy),hr=pool(["hkr"],gy);if(hl.a>=10&&hr.a>=10&&Math.abs(hl.p-hr.p)>=15){const L=hl.p>hr.p;o.push(["The hook is better from the "+(L?"left":"right")+" block",hl.m+" of "+hl.a+" left, "+hr.m+" of "+hr.a+" right. Use the "+(L?"left":"right")+" in games first."])}
+ const e1=pool(["e1"],gy),e2=pool(["e2"],gy);if(e1.a>=8&&e2.a>=8&&Math.abs(e1.p-e2.p)>=15)o.push(["Pull-ups: "+(e1.p>e2.p?"left hand":"right hand")+" is ahead",e1.m+" of "+e1.a+" going left, "+e2.m+" of "+e2.a+" going right."]);
+ return {list:o.slice(0,4),n:all.a}}
+function copyText(){const s=allShots();return "Hoops shot log, as of "+dLab(chi().iso)+"\n"+shotDates().map(d=>{const e=s[d];return dLab(d)+", "+e.k+(e.k==="gym"&&idxOf(d)>=0&&idxOf(d)<DAYS?" ("+LVN[lvOf(idxOf(d))-1]+")":"")+(e.told?" (from chat)":"")+": "+Object.keys(SN).filter(k=>e.v[k]).map(k=>SN[k]+" "+e.v[k][0]+"/"+e.v[k][1]).join(", ")+(e.miss!=null?"; misses "+MISS[e.miss].toLowerCase():"")}).join("\n")}
+/* the session he'd most likely want to log now: today if it has shots, else the last gym or game day */
+function logTarget(){const t=Math.min(DAYS-1,todayIdx),has=i=>{const x=typeOf(i);return x==="game"||x==="gymM"||x==="gymT"};if(t<0)return null;for(let i=t;i>=Math.max(0,t-7);i--)if(has(i))return i;return null}
+function renderCourt(){const el=$("#courtPane"),s=allShots(),ds=shotDates(),lt=logTarget(),gy=shotDates("gym"),ins=insights();
+ let nx=null;for(let i=Math.max(0,todayIdx);i<DAYS;i++)if(typeOf(i)==="gymM"||typeOf(i)==="gymT"){nx=i;break}
+ let h='<div class="ccol"><div class="card"><h3><span>Your court</span><span class="io lt" role="group" aria-label="What the map shows"><button type="button" data-cm="moves" class="'+(cMode==="moves"?"on":"")+'">Moves</button><button type="button" data-cm="shots" class="'+(cMode==="shots"?"on":"")+'">Shooting</button></span></h3><p class="sub">'+(cMode==="moves"?"Tap a spot: your go-to, what you&rsquo;re adding, and the counter.":"Makes by spot, all sessions. Tap one for its history.")+'</p>'+courtSVG()+'<div class="spc">'+spotCard()+'</div></div></div>';
+ h+='<div class="ccol"><div class="card logc">'+(lt!=null?'<div><b>'+(lt===todayIdx?"Today":dLab(keyOf(lt)))+", "+(typeOf(lt)==="game"?"game night":"gym")+'</b><small>'+(shotLine(keyOf(lt))||"Nothing logged yet.")+'</small></div><button type="button" class="btn primary" data-log="'+lt+'">'+(shots[keyOf(lt)]?"Edit":"Log")+'</button>':'<div><b>Shot log</b><small>Opens on your first gym day.</small></div>')+'</div>';
+ h+='<div class="card"><h3><span>3-point progress</span></h3>'+trend()+(gy.length?"":'<p class="sub">Tuesday&rsquo;s 1 of 12 is your starting point. '+(nx!=null?"Your next gym day is "+dLab(keyOf(nx))+".":"")+'</p>')+'</div>';
+ if(gy.length){h+='<div class="card"><h3><span>What it says</span></h3>'+(ins.list.length?'<ul class="ins">'+ins.list.map(x=>'<li><b>'+x[0]+'</b>'+x[1]+'</li>').join("")+'</ul>'+(ins.n<60?'<p class="sub">Only '+ins.n+' gym 3s so far, so treat these as hints.</p>':""):'<p class="sub">Patterns show up after your second gym visit.</p>')+'</div>';
+  h+='<div class="card"><h3><span>Skill by skill</span></h3>'+skills()+'</div>'}
+ h+='<div class="card"><h3><span>Every session</span>'+(ds.length?'<button type="button" class="bplay" id="copyLog">Copy for Claude</button>':"")+'</h3>'+ds.slice().reverse().map(d=>{const i=idxOf(d),ok=i>=0&&i<DAYS;return '<button type="button" class="hrow"'+(ok?' data-log="'+i+'"':" disabled")+'><b>'+dLab(d)+'<small>'+(s[d].k==="gym"?"Gym":"Games")+(s[d].told?", from chat":"")+'</small></b><span>'+shotLine(d)+'</span></button>'}).join("")+'<p class="sub lfoot">Saved on this device. Paste the copied log in chat and I&rsquo;ll adjust the plan to it.</p><textarea id="copyBox" readonly hidden aria-label="Shot log text"></textarea></div></div>';
+ el.innerHTML=h;const tp=$("#tip");if(tp&&trend.pts)tp.textContent=tipText(trend.pts[trend.pts.length-1])}
+$("#courtPane").addEventListener("click",ev=>{const q=x=>ev.target.closest(x);let t;
+ if(t=q("[data-cm]")){cMode=t.dataset.cm;renderCourt()}
+ else if(t=q("[data-sp]")){cSpot=t.dataset.sp;renderCourt();const n=$('#courtPane [data-sp="'+cSpot+'"]');if(n)n.focus({preventScroll:true})}
+ else if(t=q("[data-how]"))openSheet([t.dataset.how]);
+ else if(t=q("[data-log]"))openLog(+t.dataset.log);
+ else if(t=q("[data-tip]"))$("#tip").textContent=tipText(trend.pts[+t.dataset.tip]);
+ else if(t=q("#copyLog")){const tx=copyText(),ok=()=>{t.textContent="Copied"},no=()=>{const b=$("#copyBox");b.hidden=false;b.value=tx;b.focus();b.select();t.textContent="Select and copy"};try{navigator.clipboard.writeText(tx).then(ok,no)}catch(e){no()}}});
+$("#courtPane").addEventListener("keydown",ev=>{const t=ev.target.closest&&ev.target.closest("[data-sp]");if(t&&(ev.key==="Enter"||ev.key===" ")){ev.preventDefault();t.dispatchEvent(new MouseEvent("click",{bubbles:true}))}});
+$("#courtPane").addEventListener("pointerover",ev=>{const t=ev.target.closest&&ev.target.closest("[data-tip]");if(t)$("#tip").textContent=tipText(trend.pts[+t.dataset.tip])});
+
+/* ---- gym trial: fills itself in ---- */
+const gymVisits=()=>{const n=new Set();done.forEach(k=>{if(places[k]==="gym")n.add(k)});Object.keys(shots).forEach(k=>{if(shots[k].k==="gym")n.add(k)});return n.size};
+function renderTrial(){const el=$("#gTrial");if(!el)return;const n=gymVisits();el.innerHTML='<h3><span>Gym trial</span><small>Decide Tue Jan 19</small></h3><div class="gstats"><div><b>'+n+'<small>of 6</small></b><span>Visits</span></div><div class="tg"><b>$'+n*10+'</b><span>Day passes</span></div><div><b>4<small>/mo</small></b><span>Monthly pays off</span></div></div><p class="sub gnote">Counts itself when you mark a gym day done or log shots. At 5 or 6 visits the $39 monthly is the better buy; at 3 or 4, stay on $10 passes.</p>'}
 
 /* ================= goals and tests ================= */
 /* Placeholders he fills in after each test. Kept on this device (and with the done marks where the page has a database). */
 const VJT=[["2026-12-10","Baseline"],["2026-12-31","Retest"],["2027-01-14","Final test"]];
-const RIMT=["2026-12-22","2027-01-05","2027-01-19"];
+const RIMT=["2027-01-05","2027-01-19"],WINDT=["2026-12-22","2027-01-05","2027-01-19"];
 const PAT=[["2026-12-13","First time"],["2027-01-03","Retest"],["2027-01-17","Final"]];
 const RIML=["Fingertips","1st knuckle","2nd knuckle","Palm","Wrist"],WINDL=["Gassed","Hung on","Strong"];
 const num=v=>{const n=parseFloat(v);return isFinite(n)&&n>0?n:null};
@@ -801,20 +1164,20 @@ function handSVG(){const LY=[20,36,56,100,138];let now=1,nd="Dec 8";RIMT.forEach
 const fld=(lab,k,d,f,v,u)=>'<label class="fld"><span>'+lab+'</span><input type="text" inputmode="decimal" autocomplete="off" placeholder="—" data-k="'+k+'" data-d="'+d+'" data-f="'+f+'" value="'+(v!=null?v:"")+'"><em>'+u+'</em></label>';
 const chips=(k,d,labs)=>'<div class="chips" role="group">'+labs.map((n,i)=>'<button type="button" class="chip'+(tests[k][d]===i?" on":"")+'" data-k="'+k+'" data-d="'+d+'" data-v="'+i+'">'+n+'</button>').join("")+'</div>';
 function renderGoals(){
- let h='<h3>Goals + tests</h3><p class="goal">Block 2 targets and test days. Fill in the blanks after each test; they&rsquo;re saved on this device.</p><button type="button" class="gnext" id="gNext"></button>';
+ let h='<h3>Goals + tests</h3><p class="goal">Block 2 targets and test days. Fill in the blanks after each test; they&rsquo;re saved on this device.</p><button type="button" class="gnext" id="gNext"></button><div class="card" id="gTrial"></div>';
  h+='<div class="card"><h3><span>Vertical jump</span><small>Goal: +10%</small></h3><div class="gstats"><div><b id="gBase">—</b><span>Baseline</span></div><div class="tg"><b id="gTarget">—</b><span>Target</span></div><div><b id="gLatest">—</b><span>Latest</span></div></div><div class="gbar"><i id="gBar"></i></div><div class="gcap" id="gCap"></div>';
  VJT.forEach(t=>{const e=tests.vj[t[0]]||{};h+='<div class="trow"><div class="when">'+t[1]+'<small>'+dLab(t[0])+'</small></div><div class="res" data-vr="'+t[0]+'">—</div><div class="ins">'+fld("Reach","vj",t[0],"r",e.r,"in")+fld("Best touch","vj",t[0],"t",e.t,"in")+'</div></div>'});
  h+='<p class="sub gnote">Standstill jump at an outside wall. Vertical = best touch − standing reach, both in inches. <button type="button" class="lnk" data-how="vtest">How to test</button></p></div>';
  h+='<div class="card"><h3><span>Rim touch</span><small>Goal: wrist on the rim</small></h3><div class="hand" id="gHand"></div>';
  RIMT.forEach(d=>{h+='<div class="trow"><div class="when">Rim check<small>'+dLab(d)+', after your warm-up</small></div>'+chips("rim",d,RIML)+'</div>'});
- h+='<p class="sub gnote">Three running jumps; tap the highest part of your hand that touched. First knuckle is roughly a 24–25 in running jump, and the wrist is about 6–7 in more, so it&rsquo;s a goal for a couple of blocks. Estimates until Thursday&rsquo;s reach is in. <button type="button" class="lnk" data-how="rim">How to check</button></p></div>';
+ h+='<p class="sub gnote">Three running jumps; tap the highest part of your hand that touched. First knuckle is roughly a 24–25 in running jump, and the wrist is about 6–7 in more, so it&rsquo;s a goal for a couple of blocks. Estimates until your standing reach is in. <button type="button" class="lnk" data-how="rim">How to check</button></p></div>';
  h+='<div class="card"><h3><span>Pro-agility time</span><small>Goal: beat your first time</small></h3>';
  PAT.forEach(t=>{h+='<div class="trow"><div class="when">'+t[1]+'<small>'+dLab(t[0])+'</small></div><div class="res" data-pr="'+t[0]+'">—</div><div class="ins">'+fld("Best rep","pa",t[0],"s",tests.pa[t[0]],"s")+'</div></div>'});
  h+='<p class="sub gnote">Optional. Have someone time your best rep on a phone stopwatch, or film it. Same cones, 4 yd apart, each time. <button type="button" class="lnk" data-how="proag">How to run it</button></p></div>';
  h+='<div class="card"><h3><span>Late-game wind</span><small>Goal: strong in the last game</small></h3>';
- RIMT.forEach(d=>{h+='<div class="trow"><div class="when">Last game of the night<small>'+dLab(d)+'</small></div>'+chips("wind",d,WINDL)+'</div>'});
+ WINDT.forEach(d=>{h+='<div class="trow"><div class="when">Last game of the night<small>'+dLab(d)+'</small></div>'+chips("wind",d,WINDL)+'</div>'});
  h+='<p class="sub gnote">How the last game felt, especially if it ran long. Saturday&rsquo;s shuttles are the work behind this one.</p></div>';
- $("#goalPane").innerHTML=h;refreshGoals()}
+ $("#goalPane").innerHTML=h;refreshGoals();renderTrial()}
 function refreshGoals(){if(!$("#gBase"))return;
  const vs=VJT.map(t=>[t[0],vjOf(t[0])]).filter(x=>x[1]!=null),base=vs.length?vs[0][1]:null,last=vs.length>1?vs[vs.length-1][1]:null,tg=base?base*1.1:null;
  const big=(id,v)=>{$(id).innerHTML=v==null?"—":f1(v)+"<small>in</small>"};big("#gBase",base);big("#gTarget",tg);big("#gLatest",last);
@@ -824,7 +1187,7 @@ function refreshGoals(){if(!$("#gBase"))return;
  const p0=PAT.map(t=>tests.pa[t[0]]).find(x=>x!=null);
  PAT.forEach(t=>{const v=tests.pa[t[0]],el=document.querySelector('[data-pr="'+t[0]+'"]');if(!el)return;const dlt=v!=null&&p0!=null&&v!==p0?" ("+(v<p0?"−":"+")+Math.abs(v-p0).toFixed(2)+")":"";el.textContent=v==null?"—":v.toFixed(2)+" s"+dlt});
  $("#gHand").innerHTML=handSVG();
- const ev=VJT.map(t=>[t[0],"Vertical test"]).concat(RIMT.map(d=>[d,"Rim check + wind"]),PAT.map(t=>[t[0],"Pro-agility time"])).sort((a,b)=>a[0]<b[0]?-1:1),td=iso(dateOf(todayIdx)),nx=ev.find(e=>e[0]>=td),b=$("#gNext");
+ const ev=VJT.map(t=>[t[0],"Vertical test"]).concat(WINDT.map(d=>[d,RIMT.indexOf(d)<0?"Late-game wind":"Rim check + wind"]),PAT.map(t=>[t[0],"Pro-agility time"])).sort((a,b)=>a[0]<b[0]?-1:1),td=iso(dateOf(todayIdx)),nx=ev.find(e=>e[0]>=td),b=$("#gNext");
  if(!nx){b.innerHTML="<span><small>Tests</small><b>Block complete</b></span>";b.disabled=true;delete b.dataset.i}
  else{const n=idxOf(nx[0])-todayIdx;b.disabled=false;b.dataset.i=idxOf(nx[0]);b.innerHTML="<span><small>Next test</small><b>"+nx[1]+" · "+dLab(nx[0])+"</b></span><em>"+(n===0?"today":n===1?"tomorrow":"in "+n+" days")+" &#8250;</em>"}}
 $("#goalPane").addEventListener("input",e=>{const t=e.target;if(!t.dataset||!t.dataset.k)return;const k=t.dataset.k,d=t.dataset.d,v=num(t.value);
@@ -839,8 +1202,8 @@ $("#goalPane").addEventListener("click",e=>{const c=e.target.closest(".chip"),hw
 /* ================= move sheet ================= */
 function moveHTML(k){const m=M[k];if(!m)return "";const as=m.a?[].concat(m.a):[];
  return '<h4>'+m.n+'</h4>'+as.map(a=>'<div class="big">'+A(a)+'</div>').join("")+(m.feel?'<p class="feel"><i></i>The yellow dot shows where you should feel it: '+m.feel+'.</p>':'')+(m.why?'<p class="whybox"><b>Why</b>'+m.why+'</p>':'')+'<ol>'+m.how.map(x=>'<li>'+x+'</li>').join("")+'</ol>'}
-function openSheet(keys){const sh=$("#sheet");sh.innerHTML='<button type="button" class="btn x" id="shx">Close</button>'+keys.map(k=>moveHTML(k)).join("");$("#veil").hidden=false;mountAll(sh);sh.scrollTop=0;$("#shx").addEventListener("click",closeSheet);$("#shx").focus()}
-function closeSheet(){$("#veil").hidden=true;$("#sheet").innerHTML=""}
+function openSheet(keys){logI=null;const sh=$("#sheet");sh.innerHTML='<button type="button" class="btn x" id="shx">Close</button>'+keys.map(k=>moveHTML(k)).join("");$("#veil").hidden=false;mountAll(sh);sh.scrollTop=0;$("#shx").addEventListener("click",closeSheet);$("#shx").focus()}
+function closeSheet(){$("#veil").hidden=true;$("#sheet").innerHTML="";if(logI!=null){logI=null;refreshShots()}}
 $("#veil").addEventListener("click",e=>{if(e.target.id==="veil")closeSheet()});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"){if(!$("#veil").hidden)closeSheet();else if(!$("#player").hidden)closePlayer()}});
 
@@ -850,32 +1213,36 @@ try{sound=localStorage.getItem("hoops.sound")!=="0"}catch(e){}
 function beep(f,d){if(!sound)return;try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();if(actx.state==="suspended")actx.resume();const o=actx.createOscillator(),g=actx.createGain();o.frequency.value=f;o.connect(g);g.connect(actx.destination);g.gain.setValueAtTime(.25,actx.currentTime);g.gain.exponentialRampToValueAtTime(.001,actx.currentTime+d);o.start();o.stop(actx.currentTime+d)}catch(e){}}
 function say(t){if(!sound)return;try{if(!window.speechSynthesis)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t.replace(/[·→]/g,","));u.rate=1.05;speechSynthesis.speak(u)}catch(e){}}
 function grabWake(){try{if(navigator.wakeLock)navigator.wakeLock.request("screen").then(w=>wake=w).catch(()=>{})}catch(e){}}
-function startBall(min){const pick=min===5?[1,2,7,9]:min===10?[1,2,3,4,5,6,7,8,9,10]:[1,2,3,4,5,6,7,8,9,10,11,7,9];
- const steps=pick.map(n=>{const b=BD[n-1],two=b[3].length>1;return {blk:"Ball handling · "+min+" min",nm:b[0],dose:b[1],det:b[2],m:["b"+n],p:G(b[3].map((t,j)=>({k:"work",t,l:two?(j%2?"Left hand":"Right hand"):"Go",i:4})))}});
+function startBall(min){const pick=min===5?[1,2,7,9]:min===10?[1,2,3,4,5,6,7,8,9,12]:[1,2,3,4,5,6,7,8,9,10,11,12,13];
+ const steps=pick.map(n=>{const b=BD[n-1],two=b[3].length>1;return {blk:"Ball handling · "+min+" min",nm:b[0],dose:b[1],det:b[2],m:["b"+n],p:G(b[3].map((t,j)=>({k:"work",t,l:two?(n===12?"Left hand":j%2?"Left hand":"Right hand"):"Go",i:4})))}});
  startPlayer("Ball handling",steps,null)}
 function startPlayer(title,steps,doneKey){if(!steps||!steps.length)return;PL={title,steps,doneKey,i:0,t0:Date.now(),iv:null};$("#player").hidden=false;document.body.style.overflow="hidden";
  grabWake();beep(660,.12);enter(0)}
-function closePlayer(){if(!PL)return;clearInterval(PL.iv);PL=null;$("#player").hidden=true;$("#player").innerHTML="";document.body.style.overflow="";try{if(wake)wake.release()}catch(e){}wake=null;try{speechSynthesis.cancel()}catch(e){}}
+function closePlayer(){if(!PL)return;clearInterval(PL.iv);PL=null;$("#player").hidden=true;$("#player").innerHTML="";document.body.style.overflow="";refreshShots();try{if(wake)wake.release()}catch(e){}wake=null;try{speechSynthesis.cancel()}catch(e){}}
 function enter(i){clearInterval(PL.iv);PL.iv=null;if(i>=PL.steps.length)return finish();if(i<0)i=0;PL.i=i;const st=PL.steps[i],p=st.p;
  PL.q=null;PL.set=1;PL.mode="info";PL.paused=false;
- if(p&&(p.t||p.segs)){PL.mode="time";PL.q=[{k:"rest",t:i===0?8:5,l:"Get ready",lead:1}].concat(p.t?[{k:"work",t:p.t,l:st.nm,soft:1}]:p.segs);PL.n=0;PL.end=Date.now()+PL.q[0].t*1000}
+ if(st.log)PL.mode="log";else if(st.miss)PL.mode="miss";
+ else if(p&&(p.t||p.segs)){PL.mode="time";PL.q=[{k:"rest",t:i===0?8:5,l:"Get ready",lead:1}].concat(p.t?[{k:"work",t:p.t,l:st.nm,soft:1}]:p.segs);PL.n=0;PL.end=Date.now()+PL.q[0].t*1000}
  else if(p&&p.sets){PL.mode="set"}
  paint();say(st.nm.replace(/^#\d /,""));if(PL.mode==="time")PL.iv=setInterval(tick,200)}
 function curMove(){const st=PL.steps[PL.i];if(PL.mode==="time"){const s=PL.q[PL.n];if(s&&s.m)return s.m;if(s&&s.lead){const nx=PL.q[PL.n+1];if(nx&&nx.m)return nx.m}}
  return st.m.find(k=>M[k]&&M[k].a)||st.m[0]||null}
 function paint(){const st=PL.steps[PL.i],pl=$("#player"),mk=curMove(),m=mk&&M[mk];PL.shown=mk;
- let mid='<div class="k">'+st.blk+' · '+(PL.i+1)+' of '+PL.steps.length+'</div><h2>'+st.nm+'</h2><div class="dose">'+st.dose+(st.p&&!st.p.t?' · '+estTxt(stepDur(st)):'')+'</div>'+(st.load?'<div class="load">Weight: '+st.load+'</div>':'')+(m&&m.a?'<div class="big" id="pbig">'+A(first(m.a))+'</div>':'');
+ let mid='<div class="k">'+st.blk+' · '+(PL.i+1)+' of '+PL.steps.length+'</div><h2>'+st.nm+'</h2><div class="dose">'+st.dose+(st.p&&!st.p.t?' · '+estTxt(stepDur(st)):'')+'</div>'+(st.load?'<div class="load">Weight: '+st.load+'</div>':'')+(st.spot?'<div class="big">'+miniCourt(st.spot)+'</div>':m&&m.a?'<div class="big" id="pbig">'+A(first(m.a))+'</div>':'');
+ if(PL.mode==="log"){const e=shots[st.log.d],v=e&&e.v[st.log.k];mid+='<div class="clockbox"><div class="ph">'+(stepDur(st)?"Shoot "+st.log.n+", then tap":"From your rests")+'</div><div class="ck" style="font-size:34px">How many went in?</div></div><div class="nums">'+numBtns(st.log.n,v?v[0]:null,'data-pl="1"')+'</div>'}
+ if(PL.mode==="miss"){const e=shots[st.day];mid+='<div class="clockbox"><div class="ck" style="font-size:34px">Mostly short or long?</div></div><div class="chips">'+MISS.map((n,v)=>'<button type="button" class="chip'+(e&&e.miss===v?" on":"")+'" data-pm="'+v+'">'+n+'</button>').join("")+'</div>'}
  if(PL.mode==="time")mid+='<div class="clockbox" id="cb"><div class="ph" id="ph"></div><div class="ck" id="ck"></div><div class="nx" id="nx"></div></div>';
  if(PL.mode==="set")mid+='<div class="clockbox" id="cb"><div class="ph" id="ph">Set '+PL.set+' of '+st.p.sets+'</div><div class="ck" id="ck" style="font-size:44px">'+st.p.per+'</div><div class="nx" id="nx">Tap when the set is done</div></div>';
  mid+='<p class="cue">'+(st.det||"")+'</p>'+(m&&m.why?'<p class="whybox"><b>Why</b>'+m.why+'</p>':'')+(m?'<p class="cue">'+m.how.join(" ")+'</p>':'');
- const main=PL.mode==="time"?"Pause":PL.mode==="set"?"Set done":"Next";
- pl.innerHTML='<div class="ptop"><button type="button" class="btn" id="px" aria-label="Close workout">&#10005;</button><div class="pbar"><i id="pb"></i></div><button type="button" class="btn" id="psnd" aria-pressed="'+sound+'">'+(sound?"Sound on":"Sound off")+'</button></div><div class="pmid">'+mid+'</div><div class="pbot"><button type="button" class="side" id="pprev">&#8249; Back</button><button type="button" class="main" id="pmain">'+main+'</button><button type="button" class="side" id="pnext">Skip &#8250;</button></div>';
+ const main=PL.mode==="time"?"Pause":PL.mode==="set"?"Set done":PL.mode==="log"||PL.mode==="miss"?"Don&rsquo;t log":"Next",quiet=PL.mode==="log"||PL.mode==="miss";
+ pl.innerHTML='<div class="ptop"><button type="button" class="btn" id="px" aria-label="Close workout">&#10005;</button><div class="pbar"><i id="pb"></i></div><button type="button" class="btn" id="psnd" aria-pressed="'+sound+'">'+(sound?"Sound on":"Sound off")+'</button></div><div class="pmid">'+mid+'</div><div class="pbot"><button type="button" class="side" id="pprev">&#8249; Back</button><button type="button" class="main'+(quiet?" quiet":"")+'" id="pmain">'+main+'</button><button type="button" class="side" id="pnext">Skip &#8250;</button></div>';
  mountAll(pl);$("#pb").style.width=(PL.i/PL.steps.length*100)+"%";
  $("#px").onclick=closePlayer;$("#pprev").onclick=()=>enter(PL.i-1);$("#pnext").onclick=()=>{if(PL.mode==="time"&&PL.n<PL.q.length-1)advance();else enter(PL.i+1)};
  $("#psnd").onclick=()=>{sound=!sound;try{localStorage.setItem("hoops.sound",sound?"1":"0")}catch(e){}$("#psnd").textContent=sound?"Sound on":"Sound off";if(!sound){try{speechSynthesis.cancel()}catch(e){}}};
+ pl.querySelectorAll("[data-pl],[data-pm]").forEach(b=>b.onclick=()=>{if(PL.hold)return;PL.hold=1;b.parentNode.querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));if(b.dataset.pl)logShot(st.log.d,st.log.k,+b.dataset.m,st.log.n,st.log.kind);else logMiss(st.day,+b.dataset.pm,"gym");beep(740,.1);const at=PL.i,run=PL;setTimeout(()=>{run.hold=0;if(PL===run&&PL.i===at)enter(at+1)},380)});
  $("#pmain").onclick=mainTap;if(PL.mode==="time")drawClock()}
 function mainTap(){const st=PL.steps[PL.i];
- if(PL.mode==="info")return enter(PL.i+1);
+ if(PL.mode==="info"||PL.mode==="log"||PL.mode==="miss")return enter(PL.i+1);
  if(PL.mode==="time"){PL.paused=!PL.paused;if(PL.paused)PL.left=PL.end-Date.now();else PL.end=Date.now()+PL.left;$("#pmain").textContent=PL.paused?"Resume":"Pause";return}
  if(PL.mode==="set"){if(PL.set>=st.p.sets||!st.p.rest)return PL.set>=st.p.sets?enter(PL.i+1):(PL.set++,paint());
   PL.mode="rest";PL.end=Date.now()+st.p.rest*1000;beep(520,.2);$("#cb").classList.remove("work");$("#ph").textContent="Rest";$("#nx").textContent="Next: set "+(PL.set+1)+" of "+st.p.sets;$("#ck").style.fontSize="";$("#pmain").textContent="Skip rest";
@@ -891,11 +1258,11 @@ function advance(){PL.n++;if(PL.n>=PL.q.length)return enter(PL.i+1);const s=PL.q
  if(!s.soft&&!s.lead&&PL.q.length>3)say(s.l.split(" · ")[0]);
  if(curMove()!==PL.shown){paint()}else drawClock()}
 function finish(){clearInterval(PL.iv);const mins=Math.max(1,Math.round((Date.now()-PL.t0)/60000)),key=PL.doneKey,title=PL.title;if(key)setDone(key,true);beep(880,.5);say("Done. Nice work.");
- $("#player").innerHTML='<div class="ptop"><span></span></div><div class="pmid"><div class="finish"><div class="tick">✓</div><h2>'+title+' done</h2><div class="dose">'+mins+' min</div><p class="cue">'+(key?"Marked done for you. Note your right-knee number now and again this evening.":"Nice work. Note your right-knee number if this was leg work.")+'</p>'+quoteHTML(Math.floor(Date.now()/60000),"div")+'</div></div><div class="pbot"><span></span><button type="button" class="main" id="pfin">Close</button><span></span></div>';
+ $("#player").innerHTML='<div class="ptop"><span></span></div><div class="pmid"><div class="finish"><div class="tick">✓</div><h2>'+title+' done</h2><div class="dose">'+mins+' min</div>'+(PL.steps.some(x=>x.log)&&shotLine(PL.steps.find(x=>x.log).log.d)?'<p class="cue"><b>'+shotLine(PL.steps.find(x=>x.log).log.d)+'</b></p>':'')+'<p class="cue">'+(key?"Marked done for you. Note your right-knee number now and again this evening.":"Nice work. Note your right-knee number if this was leg work.")+'</p>'+quoteHTML(quoteIdx(clampToday()),"div")+'</div></div><div class="pbot"><span></span><button type="button" class="main" id="pfin">Close</button><span></span></div>';
  $("#pfin").onclick=()=>{closePlayer();renderDay()}}
 
 /* ================= boot ================= */
-window.__hoops={M,ANIM,BALL,DR,QUOTES,A,mountAll,freeze:t=>{frozen=t},startPlayer,session,go};
+window.__hoops={M,ANIM,BALL,DR,QUOTES,A,mountAll,landings,typeOf,quoteIdx,stepDur,insights,copyText,setView,WEEK,DAYS,dateOf,freeze:t=>{frozen=t},startPlayer,session,go};
 setView("day");renderGoals();countdown();setInterval(countdown,30000);go(fromHash());
 /* reopened the page: keep the screen awake if a workout is running, otherwise jump to today when the date has rolled over */
 let lastDay=chi().iso;
