@@ -9369,6 +9369,1080 @@
      ]
     }
    ]
+  },
+  {
+   "id": "one-bowl-to-rule-them-all",
+   "title": "One Bowl to Rule Them All",
+   "emoji": "🥣",
+   "category": "mexican",
+   "also": [
+    "meal-prep"
+   ],
+   "type": "Main",
+   "tags": [
+    "chicken",
+    "bowl",
+    "meal prep"
+   ],
+   "prep": 15,
+   "cook": 5,
+   "servings": 4,
+   "equipment": [
+    "Cast iron skillet"
+   ],
+   "source": {
+    "name": "Chicken bowl plan v2 (Claude, Dec 2026)",
+    "url": ""
+   },
+   "notes": "The bowl built to beat Chipotle. This card is the 10-minute build; the parts have their own cards. For about 4 bowls a week: Adobo & Chicken Packs once a month. One Adobo Chicken cook a week (move a thigh pack and a breast pack to the fridge 24 hours ahead), with the Corn & Poblano Salsa. Rice and Beans each make about 6 bowls, so freeze the extra and skip them every third cook. Pickled Onion every 2 weeks. Guac fresh at each meal. Glazed breast is for anyone who wants white meat; thighs get the crisp. No sour cream, Salsa Verde or fajita veg. Test cook pending: score it against a Chipotle bowl on crust, chile depth, rice, brightness and crunch, plus a day-3 leftover bowl. New Techniques tips get added once it passes.",
+   "placeholder": false,
+   "ingredients": [
+    {
+     "qty": 1.5,
+     "unit": "lb",
+     "item": "Adobo Chicken",
+     "note": "cooked, with its glaze (Adobo Chicken card)",
+     "aisle": "Other"
+    },
+    {
+     "qty": 3,
+     "unit": "cup",
+     "item": "Cilantro-Lime Rice",
+     "note": "Cilantro-Lime Rice card",
+     "aisle": "Other"
+    },
+    {
+     "qty": 2,
+     "unit": "cup",
+     "item": "Adobo Black Beans",
+     "note": "Adobo Black Beans card",
+     "aisle": "Other"
+    },
+    {
+     "qty": 2,
+     "unit": "cup",
+     "item": "Charred Corn & Poblano Salsa",
+     "note": "drained (its own card)",
+     "aisle": "Other"
+    },
+    {
+     "qty": 0.5,
+     "unit": "cup",
+     "item": "Quick-Pickled Red Onion",
+     "note": "its own card",
+     "aisle": "Other"
+    },
+    {
+     "qty": null,
+     "unit": "",
+     "item": "guacamole",
+     "note": "Guacamole card, 1½ batches (3 avocados) for 4 bowls",
+     "aisle": "Other"
+    },
+    {
+     "qty": 4,
+     "unit": "oz",
+     "item": "Monterey Jack",
+     "note": "grated off the block",
+     "aisle": "Deli & Cheese"
+    },
+    {
+     "qty": 2,
+     "unit": "cup",
+     "item": "romaine",
+     "note": "shredded",
+     "aisle": "Produce"
+    },
+    {
+     "qty": 0.25,
+     "unit": "cup",
+     "item": "pepitas",
+     "note": "toasted",
+     "aisle": "Other"
+    },
+    {
+     "qty": 1,
+     "unit": "cup",
+     "item": "tortilla chips",
+     "note": "crushed",
+     "aisle": "Other"
+    },
+    {
+     "qty": 1,
+     "unit": "",
+     "item": "lime",
+     "note": "cut in wedges",
+     "aisle": "Produce"
+    },
+    {
+     "qty": 1,
+     "unit": "tsp",
+     "item": "neutral oil",
+     "aisle": "Oils, Vinegars & Condiments"
+    }
+   ],
+   "steps": [
+    {
+     "text": "If the pepita jar is empty, toast pepitas in a dry skillet over medium for 4 minutes, until they puff. Cool and jar.",
+     "uses": [
+      8
+     ]
+    },
+    {
+     "text": "Make the guacamole.",
+     "uses": [
+      5
+     ]
+    },
+    {
+     "text": "Reheat the rice, beans and glazed breast together, covered, until hot.",
+     "uses": [
+      0,
+      1,
+      2
+     ],
+     "tips": [
+      "reheat-by-surface"
+     ]
+    },
+    {
+     "text": "Heat the oil in cast iron over medium-high. Crisp the plain thighs for 3 minutes, tossing once, until the edges brown.",
+     "uses": [
+      0,
+      11
+     ],
+     "tips": [
+      "crisp-the-shreds"
+     ]
+    },
+    {
+     "text": "Spoon warm glaze over the crisp thighs.",
+     "uses": [
+      0
+     ],
+     "tips": [
+      "drip-after-crisping"
+     ]
+    },
+    {
+     "text": "Build each bowl: rice, beans, chicken, then cheese.",
+     "uses": [
+      1,
+      2,
+      0,
+      6
+     ]
+    },
+    {
+     "text": "Top with corn salsa, guacamole, pickled onion and romaine.",
+     "uses": [
+      3,
+      5,
+      4,
+      7
+     ]
+    },
+    {
+     "text": "Finish with pepitas, crushed chips and a lime wedge.",
+     "uses": [
+      8,
+      9,
+      10
+     ],
+     "tips": [
+      "pack-by-sogginess"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "adobo-chicken-packs",
+   "title": "Adobo & Chicken Packs (Monthly)",
+   "emoji": "🫙",
+   "category": "mexican",
+   "also": [
+    "meal-prep"
+   ],
+   "type": "Building Block",
+   "meat": "Poultry",
+   "tags": [
+    "chicken",
+    "adobo",
+    "freezer",
+    "meal prep"
+   ],
+   "prep": 60,
+   "cook": 15,
+   "servings": 16,
+   "equipment": [
+    "Cast iron skillet",
+    "Blender",
+    "Kitchen scale",
+    "Gallon freezer bags (8)",
+    "Four ½-cup freezer containers",
+    "Ice cube tray"
+   ],
+   "source": {
+    "name": "Chicken bowl plan v2 (Claude, Dec 2026)",
+    "url": ""
+   },
+   "notes": "The monthly session for One Bowl to Rule Them All. Makes about 5 cups adobo and 4 cooks' worth of packs (16 bowls, one cook a week). Each cook uses 1 thigh bag, 1 breast bag, one ½-cup glaze container and 1 bean cube; about ½ cup adobo is spare. Set servings to 4 for a single cook. Adobo keeps 1 week in the fridge and 3 months frozen; packs keep 3 months frozen and marinate as they thaw. Untested first draft.",
+   "placeholder": false,
+   "ingredients": [
+    {
+     "qty": 12,
+     "unit": "",
+     "item": "dried guajillo chiles",
+     "note": "stemmed and seeded",
+     "aisle": "Spices"
+    },
+    {
+     "qty": 8,
+     "unit": "",
+     "item": "dried ancho chiles",
+     "note": "stemmed and seeded",
+     "aisle": "Spices"
+    },
+    {
+     "qty": 8,
+     "unit": "",
+     "item": "chipotles in adobo",
+     "aisle": "Canned & Jarred"
+    },
+    {
+     "qty": 4,
+     "unit": "tbsp",
+     "item": "adobo sauce",
+     "note": "from the can",
+     "aisle": "Canned & Jarred"
+    },
+    {
+     "qty": 2,
+     "unit": "",
+     "item": "white onions",
+     "note": "halved",
+     "aisle": "Produce"
+    },
+    {
+     "qty": 20,
+     "unit": "clove",
+     "item": "garlic",
+     "note": "peeled",
+     "aisle": "Produce"
+    },
+    {
+     "qty": 8,
+     "unit": "tsp",
+     "item": "cumin seed",
+     "aisle": "Spices"
+    },
+    {
+     "qty": 8,
+     "unit": "tsp",
+     "item": "Mexican oregano",
+     "aisle": "Spices"
+    },
+    {
+     "qty": 4,
+     "unit": "tsp",
+     "item": "brown sugar",
+     "aisle": "Baking"
+    },
+    {
+     "qty": 4,
+     "unit": "tbsp",
+     "item": "apple cider vinegar",
+     "aisle": "Oils, Vinegars & Condiments"
+    },
+    {
+     "qty": 4,
+     "unit": "tbsp",
+     "item": "soy sauce",
+     "aisle": "Oils, Vinegars & Condiments"
+    },
+    {
+     "qty": 0.5,
+     "unit": "cup",
+     "item": "neutral oil",
+     "aisle": "Oils, Vinegars & Condiments"
+    },
+    {
+     "qty": 1,
+     "unit": "cup",
+     "item": "water",
+     "note": "fresh, not the soaking water",
+     "aisle": "Other"
+    },
+    {
+     "qty": 4,
+     "unit": "lb",
+     "item": "boneless, skinless chicken thighs",
+     "aisle": "Meat & Seafood"
+    },
+    {
+     "qty": 4,
+     "unit": "lb",
+     "item": "boneless, skinless chicken breasts",
+     "aisle": "Meat & Seafood"
+    },
+    {
+     "qty": 4,
+     "unit": "tbsp",
+     "item": "Diamond Crystal kosher salt",
+     "note": "1½ tsp per lb of chicken, or 2 tbsp Morton",
+     "aisle": "Spices"
+    }
+   ],
+   "steps": [
+    {
+     "text": "Stem and seed the guajillos and anchos.",
+     "uses": [
+      0,
+      1
+     ]
+    },
+    {
+     "text": "Toast them in a dry skillet over medium, 10 to 15 seconds per side, just until fragrant. Pull any that start to blacken.",
+     "uses": [
+      0,
+      1
+     ],
+     "tips": [
+      "toast-soften-blend-chiles"
+     ]
+    },
+    {
+     "text": "Cover with hot water and soak for 15 minutes.",
+     "uses": [
+      0,
+      1
+     ]
+    },
+    {
+     "text": "While they soak, char the onion halves and garlic in the same dry skillet, turning, for 8 minutes.",
+     "uses": [
+      4,
+      5
+     ],
+     "tips": [
+      "braise-in-layers"
+     ]
+    },
+    {
+     "text": "Toast the cumin seed in the skillet for 1 minute, until fragrant.",
+     "uses": [
+      6
+     ]
+    },
+    {
+     "text": "Drain the chiles and throw out the soaking water.",
+     "uses": [
+      0,
+      1
+     ]
+    },
+    {
+     "text": "Blend half of everything until very smooth: chiles, chipotles, adobo sauce, onion, garlic, cumin, oregano, sugar, vinegar, soy, oil and water. Repeat with the other half.",
+     "uses": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+     ],
+     "tips": [
+      "each-chile-a-job"
+     ]
+    },
+    {
+     "text": "Taste. If it's harsh or bitter, blend in another 1 tsp brown sugar.",
+     "uses": [
+      8
+     ]
+    },
+    {
+     "text": "Portion for the month: four ½-cup containers for glaze, and four 2 tbsp cubes in an ice cube tray for beans. Freeze.",
+     "uses": []
+    },
+    {
+     "text": "Trim the chicken. Butterfly or pound the breasts to an even ¾ inch.",
+     "uses": [
+      13,
+      14
+     ]
+    },
+    {
+     "text": "Weigh each 1 lb portion and salt it with 1½ tsp Diamond Crystal.",
+     "uses": [
+      13,
+      14,
+      15
+     ]
+    },
+    {
+     "text": "Bag each pound with ¼ cup adobo, 4 thigh bags and 4 breast bags. Massage to coat.",
+     "uses": [
+      13,
+      14
+     ]
+    },
+    {
+     "text": "Press flat, label with the date and thigh or breast, and freeze.",
+     "uses": []
+    }
+   ]
+  },
+  {
+   "id": "adobo-chicken",
+   "title": "Adobo Chicken (Thighs & Breasts)",
+   "emoji": "🐔",
+   "category": "mexican",
+   "also": [
+    "meal-prep"
+   ],
+   "type": "Building Block",
+   "meat": "Poultry",
+   "tags": [
+    "chicken",
+    "adobo",
+    "meal prep"
+   ],
+   "prep": 10,
+   "cook": 30,
+   "servings": 4,
+   "equipment": [
+    "Cast iron skillet",
+    "Instant-read thermometer"
+   ],
+   "source": {
+    "name": "Chicken bowl plan v2 (Claude, Dec 2026)",
+    "url": ""
+   },
+   "notes": "The weekly cook for One Bowl to Rule Them All: about 1½ lb cooked, 4 big bowls. Keeps 3 to 4 days, best in 2. Breasts get the glaze for moisture; thighs stay plain and get re-crisped at each meal. Out of packs? Salt fresh chicken at 1½ tsp Diamond Crystal per lb, coat with ¼ cup adobo per lb and marinate overnight. Untested first draft.",
+   "placeholder": false,
+   "ingredients": [
+    {
+     "qty": 1,
+     "unit": "lb",
+     "item": "chicken thigh pack",
+     "note": "thawed in the fridge 24 hours",
+     "aisle": "Meat & Seafood"
+    },
+    {
+     "qty": 1,
+     "unit": "lb",
+     "item": "chicken breast pack",
+     "note": "thawed in the fridge 24 hours",
+     "aisle": "Meat & Seafood"
+    },
+    {
+     "qty": 1,
+     "unit": "tbsp",
+     "item": "neutral oil",
+     "aisle": "Oils, Vinegars & Condiments"
+    },
+    {
+     "qty": 0.5,
+     "unit": "cup",
+     "item": "low-sodium chicken stock",
+     "aisle": "Canned & Jarred"
+    },
+    {
+     "qty": 0.5,
+     "unit": "cup",
+     "item": "adobo",
+     "note": "one glaze container, thawed",
+     "aisle": "Other"
+    },
+    {
+     "qty": 1,
+     "unit": "tbsp",
+     "item": "tomato paste",
+     "aisle": "Canned & Jarred"
+    },
+    {
+     "qty": 1,
+     "unit": "tbsp",
+     "item": "unsalted butter",
+     "aisle": "Dairy & Eggs"
+    },
+    {
+     "qty": 1,
+     "unit": "tbsp",
+     "item": "lime juice",
+     "aisle": "Produce"
+    }
+   ],
+   "steps": [
+    {
+     "text": "Lift the chicken out of the bags, wipe off the wet adobo and pat dry. Chile paste scorches before chicken browns.",
+     "uses": [
+      0,
+      1
+     ],
+     "tips": [
+      "dry-and-slice-across-grain"
+     ]
+    },
+    {
+     "text": "Heat the oil in cast iron over medium-high until it shimmers.",
+     "uses": [
+      2
+     ]
+    },
+    {
+     "text": "Sear the thighs without moving them for 5 minutes, until deeply browned.",
+     "uses": [
+      0
+     ]
+    },
+    {
+     "text": "Flip and cook for 4 minutes more, to 175°F. Move to a board.",
+     "uses": [
+      0
+     ]
+    },
+    {
+     "text": "Sear the breasts in the thigh fat without moving them for 4 minutes.",
+     "uses": [
+      1
+     ]
+    },
+    {
+     "text": "Flip and cook for 3 minutes more. Pull at 160°F; the rest carries them to 165°F.",
+     "uses": [
+      1
+     ]
+    },
+    {
+     "text": "Rest the chicken for 5 minutes.",
+     "uses": [
+      0,
+      1
+     ]
+    },
+    {
+     "text": "Lower the heat to medium. Fry the tomato paste and adobo in the pan fat, scraping up the fond, for 2 minutes, until brick-red.",
+     "uses": [
+      4,
+      5
+     ],
+     "tips": [
+      "tomato-paste-brick-red"
+     ]
+    },
+    {
+     "text": "Add the stock and simmer for 3 minutes, until it coats a spoon.",
+     "uses": [
+      3
+     ]
+    },
+    {
+     "text": "Off the heat, swirl in the butter, then the lime juice.",
+     "uses": [
+      6,
+      7
+     ],
+     "tips": [
+      "split-the-acid"
+     ]
+    },
+    {
+     "text": "Chop all the chicken into ½-inch pieces.",
+     "uses": [
+      0,
+      1
+     ]
+    },
+    {
+     "text": "Toss the breasts in about half the glaze. Store the thighs plain, with the rest of the glaze in a jar.",
+     "uses": [
+      0,
+      1
+     ],
+     "tips": [
+      "pack-by-sogginess"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cilantro-lime-rice",
+   "title": "Cilantro-Lime Rice",
+   "emoji": "🍚",
+   "category": "mexican",
+   "also": [
+    "meal-prep"
+   ],
+   "type": "Side",
+   "tags": [
+    "rice",
+    "freezer",
+    "meal prep"
+   ],
+   "prep": 5,
+   "cook": 30,
+   "servings": 6,
+   "equipment": [
+    "Medium saucepan with lid",
+    "Fine-mesh strainer"
+   ],
+   "source": {
+    "name": "Chicken bowl plan v2 (Claude, Dec 2026)",
+    "url": ""
+   },
+   "notes": "For One Bowl to Rule Them All. About 4½ cups, 6 bowls at ¾ cup. Keeps 4 days; freezes 3 months in flat bags. Reheat with a splash of water. Untested first draft.",
+   "placeholder": false,
+   "ingredients": [
+    {
+     "qty": 1.5,
+     "unit": "cup",
+     "item": "long-grain white rice",
+     "aisle": "Pasta, Rice & Grains"
+    },
+    {
+     "qty": 1,
+     "unit": "tbsp",
+     "item": "neutral oil",
+     "aisle": "Oils, Vinegars & Condiments"
+    },
+    {
+     "qty": 1,
+     "unit": "clove",
+     "item": "garlic",
+     "note": "smashed",
+     "aisle": "Produce"
+    },
+    {
+     "qty": 1,
+     "unit": "",
+     "item": "bay leaf",
+     "aisle": "Spices"
+    },
+    {
+     "qty": 2.25,
+     "unit": "cup",
+     "item": "water",
+     "aisle": "Other"
+    },
+    {
+     "qty": 1.5,
+     "unit": "tsp",
+     "item": "Diamond Crystal kosher salt",
+     "aisle": "Spices"
+    },
+    {
+     "qty": 1,
+     "unit": "tbsp",
+     "item": "unsalted butter",
+     "aisle": "Dairy & Eggs"
+    },
+    {
+     "qty": 1,
+     "unit": "",
+     "item": "lime",
+     "note": "zest plus 1½ tbsp juice",
+     "aisle": "Produce"
+    },
+    {
+     "qty": 0.5,
+     "unit": "tbsp",
+     "item": "lemon juice",
+     "aisle": "Produce"
+    },
+    {
+     "qty": 0.33,
+     "unit": "cup",
+     "item": "cilantro",
+     "note": "chopped",
+     "aisle": "Produce"
+    }
+   ],
+   "steps": [
+    {
+     "text": "Rinse the rice in a fine-mesh strainer until the water runs mostly clear. Drain well.",
+     "uses": [
+      0
+     ]
+    },
+    {
+     "text": "Toast the rice in the oil with the garlic over medium for 3 minutes, stirring, until it smells nutty.",
+     "uses": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "text": "Add the water, bay leaf and salt and bring to a boil.",
+     "uses": [
+      3,
+      4,
+      5
+     ]
+    },
+    {
+     "text": "Cover, turn to low and simmer for 15 minutes.",
+     "uses": []
+    },
+    {
+     "text": "Off the heat, rest covered for 10 minutes.",
+     "uses": []
+    },
+    {
+     "text": "Pull out the bay leaf and garlic. Fluff in the butter, lime zest and juice, lemon juice and cilantro.",
+     "uses": [
+      2,
+      3,
+      6,
+      7,
+      8,
+      9
+     ],
+     "tips": [
+      "split-the-acid"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "adobo-black-beans",
+   "title": "Adobo Black Beans",
+   "emoji": "🫘",
+   "category": "mexican",
+   "also": [
+    "meal-prep"
+   ],
+   "type": "Side",
+   "tags": [
+    "beans",
+    "vegetarian",
+    "freezer",
+    "meal prep"
+   ],
+   "prep": 5,
+   "cook": 20,
+   "servings": 6,
+   "equipment": [
+    "Medium saucepan"
+   ],
+   "source": {
+    "name": "Chicken bowl plan v2 (Claude, Dec 2026)",
+    "url": ""
+   },
+   "notes": "For One Bowl to Rule Them All. About 3½ cups, 6 bowls. Keeps 4 days; freezes 3 months. Untested first draft.",
+   "placeholder": false,
+   "ingredients": [
+    {
+     "qty": 2,
+     "unit": "can",
+     "item": "black beans",
+     "note": "15 oz, drained, ½ cup liquid saved",
+     "aisle": "Canned & Jarred"
+    },
+    {
+     "qty": 1,
+     "unit": "tbsp",
+     "item": "neutral oil",
+     "aisle": "Oils, Vinegars & Condiments"
+    },
+    {
+     "qty": 0.5,
+     "unit": "",
+     "item": "white onion",
+     "note": "diced",
+     "aisle": "Produce"
+    },
+    {
+     "qty": 2,
+     "unit": "clove",
+     "item": "garlic",
+     "note": "minced",
+     "aisle": "Produce"
+    },
+    {
+     "qty": 0.5,
+     "unit": "tsp",
+     "item": "ground cumin",
+     "aisle": "Spices"
+    },
+    {
+     "qty": 2,
+     "unit": "tbsp",
+     "item": "adobo",
+     "note": "one frozen cube",
+     "aisle": "Other"
+    },
+    {
+     "qty": 1,
+     "unit": "tsp",
+     "item": "apple cider vinegar",
+     "aisle": "Oils, Vinegars & Condiments"
+    },
+    {
+     "qty": null,
+     "unit": "",
+     "item": "kosher salt",
+     "note": "to taste",
+     "aisle": "Spices"
+    }
+   ],
+   "steps": [
+    {
+     "text": "Cook the onion in the oil over medium for 5 minutes, until soft.",
+     "uses": [
+      1,
+      2
+     ]
+    },
+    {
+     "text": "Add the garlic, cumin and adobo and fry for 1 minute, until fragrant.",
+     "uses": [
+      3,
+      4,
+      5
+     ],
+     "tips": [
+      "braise-in-layers"
+     ]
+    },
+    {
+     "text": "Add the beans and the saved liquid. Simmer for 12 minutes, stirring now and then.",
+     "uses": [
+      0
+     ]
+    },
+    {
+     "text": "Mash about a quarter of the beans against the pot so they turn creamy.",
+     "uses": [
+      0
+     ]
+    },
+    {
+     "text": "Off the heat, stir in the vinegar. Salt to taste.",
+     "uses": [
+      6,
+      7
+     ]
+    }
+   ]
+  },
+  {
+   "id": "charred-corn-poblano-salsa",
+   "title": "Charred Corn & Poblano Salsa",
+   "emoji": "🌽",
+   "category": "mexican",
+   "also": [
+    "meal-prep"
+   ],
+   "type": "Sauce & Condiment",
+   "sauce": "Salsa & Dip",
+   "tags": [
+    "salsa",
+    "vegetarian",
+    "meal prep"
+   ],
+   "prep": 10,
+   "cook": 10,
+   "servings": 4,
+   "equipment": [
+    "Large skillet"
+   ],
+   "source": {
+    "name": "Chicken bowl plan v2 (Claude, Dec 2026)",
+    "url": ""
+   },
+   "notes": "For One Bowl to Rule Them All. About 2½ cups. Keeps 4 days. Drain before building bowls. Untested first draft.",
+   "placeholder": false,
+   "ingredients": [
+    {
+     "qty": 2,
+     "unit": "cup",
+     "item": "frozen corn",
+     "aisle": "Frozen"
+    },
+    {
+     "qty": 1,
+     "unit": "",
+     "item": "poblano",
+     "note": "diced",
+     "aisle": "Produce"
+    },
+    {
+     "qty": 0.5,
+     "unit": "",
+     "item": "jalapeño",
+     "note": "finely chopped",
+     "aisle": "Produce"
+    },
+    {
+     "qty": 0.25,
+     "unit": "cup",
+     "item": "red onion",
+     "note": "finely chopped",
+     "aisle": "Produce"
+    },
+    {
+     "qty": 2,
+     "unit": "tbsp",
+     "item": "cilantro",
+     "note": "chopped",
+     "aisle": "Produce"
+    },
+    {
+     "qty": 1,
+     "unit": "tbsp",
+     "item": "lime juice",
+     "aisle": "Produce"
+    },
+    {
+     "qty": 0.25,
+     "unit": "tsp",
+     "item": "kosher salt",
+     "aisle": "Spices"
+    },
+    {
+     "qty": 1,
+     "unit": "tbsp",
+     "item": "neutral oil",
+     "aisle": "Oils, Vinegars & Condiments"
+    }
+   ],
+   "steps": [
+    {
+     "text": "Heat the oil in a large skillet over high until it shimmers.",
+     "uses": [
+      7
+     ]
+    },
+    {
+     "text": "Add half the corn straight from frozen and leave it alone for 3 minutes, until charred.",
+     "uses": [
+      0
+     ],
+     "tips": [
+      "frozen-veg-batches"
+     ]
+    },
+    {
+     "text": "Stir and cook for 2 minutes more. Move to a bowl and repeat with the rest.",
+     "uses": [
+      0
+     ]
+    },
+    {
+     "text": "Char the poblano in the same pan for 3 minutes.",
+     "uses": [
+      1
+     ]
+    },
+    {
+     "text": "Cool, then toss with the jalapeño, red onion, cilantro, lime juice and salt.",
+     "uses": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "id": "quick-pickled-red-onion",
+   "title": "Quick-Pickled Red Onion",
+   "emoji": "🧅",
+   "category": "mexican",
+   "also": [
+    "meal-prep"
+   ],
+   "type": "Sauce & Condiment",
+   "sauce": "Salsa & Dip",
+   "tags": [
+    "pickle",
+    "vegetarian",
+    "make-ahead"
+   ],
+   "prep": 10,
+   "cook": 0,
+   "servings": 16,
+   "equipment": [
+    "Pint jar"
+   ],
+   "source": {
+    "name": "Chicken bowl plan v2 (Claude, Dec 2026)",
+    "url": ""
+   },
+   "notes": "For One Bowl to Rule Them All, tacos and barbacoa. About 1½ cups. Keeps 2 weeks in the fridge. Untested first draft.",
+   "placeholder": false,
+   "ingredients": [
+    {
+     "qty": 1,
+     "unit": "",
+     "item": "red onion",
+     "note": "thinly sliced",
+     "aisle": "Produce"
+    },
+    {
+     "qty": 0.5,
+     "unit": "cup",
+     "item": "apple cider vinegar",
+     "aisle": "Oils, Vinegars & Condiments"
+    },
+    {
+     "qty": 0.25,
+     "unit": "cup",
+     "item": "hot water",
+     "aisle": "Other"
+    },
+    {
+     "qty": 1,
+     "unit": "tsp",
+     "item": "kosher salt",
+     "aisle": "Spices"
+    },
+    {
+     "qty": 1,
+     "unit": "tsp",
+     "item": "sugar",
+     "aisle": "Baking"
+    }
+   ],
+   "steps": [
+    {
+     "text": "Pack the onion into a pint jar.",
+     "uses": [
+      0
+     ]
+    },
+    {
+     "text": "Stir the vinegar, hot water, salt and sugar until dissolved.",
+     "uses": [
+      1,
+      2,
+      3,
+      4
+     ]
+    },
+    {
+     "text": "Pour it over the onion and press the onion under.",
+     "uses": []
+    },
+    {
+     "text": "Rest for 30 minutes before using, then refrigerate.",
+     "uses": []
+    }
+   ]
   }
  ]
 }
