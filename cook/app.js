@@ -59,7 +59,7 @@ if (MODE === 'maddie' || MODE === 'full') { S.maddie = MODE === 'maddie'; save()
 const MADDIE_LINK = () => `${location.origin}${location.pathname}?mode=maddie`;
 const quick = r => total(r) > 0 && total(r) <= 30;
 let DATA = { categories: [], recipes: [], sections: [], tips: [] };
-const V = { serv: {}, tab: {}, checked: {}, timers: [], q: '', gq: '', gPick: null, pEdit: '', tq: '', tkind: '', tipsOpen: {}, tonight: { max: 0, cat: '', kid: false, again: false }, cook: null, sheet: false, autoRead: false, pick: null };
+const V = { serv: {}, tab: {}, checked: {}, timers: [], q: '', gq: '', gPick: null, share: null, pEdit: '', tq: '', tkind: '', tipsOpen: {}, tonight: { max: 0, cat: '', kid: false, again: false }, cook: null, sheet: false, autoRead: false, pick: null };
 
 function load() {
   try { return migrate({ ...DEFAULTS, ...JSON.parse(localStorage.getItem(KEY) || '{}') }); } catch { return { ...DEFAULTS }; }
@@ -217,23 +217,34 @@ function pantryMatch(r) {
 const KIND = { house: "Jim's way", method: 'Technique', optional: 'Optional' };
 const tipById = id => DATA.tips.find(t => t.id === id);
 const rich = t => esc(t).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
-// Every tip on a recipe: step tips first (with their step number), then recipe-wide ones.
+// Every tip on a recipe: step tips first (with their step numbers, each tip once), then recipe-wide ones.
 function recipeTips(r) {
   const out = [];
-  r.steps.forEach((st, i) => (st.tips || []).forEach(id => { const t = tipById(id); if (t) out.push({ t, step: i }); }));
-  (r.tips || []).forEach(id => { const t = tipById(id); if (t && !out.some(x => x.t.id === id)) out.push({ t, step: null }); });
+  r.steps.forEach((st, i) => (st.tips || []).forEach(id => {
+    const t = tipById(id), hit = out.find(x => x.t === t);
+    if (hit) hit.steps.push(i); else if (t) out.push({ t, steps: [i] });
+  }));
+  (r.tips || []).forEach(id => { const t = tipById(id); if (t && !out.some(x => x.t.id === id)) out.push({ t, steps: [] }); });
   return out;
 }
+// "Step 2", "Steps 8–10", "Steps 2, 5" or "Whole recipe".
+function stepsLabel(steps) {
+  if (!steps.length) return 'Whole recipe';
+  const n = steps.map(i => i + 1), run = n.length > 1 && n[n.length - 1] - n[0] === n.length - 1;
+  return n.length === 1 ? `Step ${n[0]}` : `Steps ${run ? `${n[0]}–${n[n.length - 1]}` : n.join(', ')}`;
+}
+const changeHTML = t => t.change ? `<p><b>If you change it:</b> ${rich(t.change)}</p>` : '';
+const stepWhen = st => st.heading ? `<span class="step-when">${esc(st.heading)}</span>` : '';
 function tipsUsing(id) {
   return all().filter(r => (r.tips || []).includes(id) || r.steps.some(st => (st.tips || []).includes(id)));
 }
 function tipNote(t, open) {
   return `<details class="tip ${esc(t.kind)}" ${open ? 'open' : ''}><summary><span class="tip-kind">${KIND[t.kind] || KIND.method}</span> ${esc(t.title)}</summary>
-    <p>${rich(t.text)}</p><a class="small-text" href="#/tips/${esc(t.id)}">Open in Techniques</a></details>`;
+    <p>${rich(t.text)}</p>${changeHTML(t)}<a class="small-text" href="#/tips/${esc(t.id)}">Open in Techniques</a></details>`;
 }
 function stepExtras(st, open) {
   const tips = (st.tips || []).map(tipById).filter(Boolean);
-  return tips.map(t => tipNote(t, open || t.kind === 'house')).join('')
+  return tips.map(t => tipNote(t, (open && tips.length === 1) || t.kind === 'house')).join('')
     + (st.asWritten ? `<details class="as-written"><summary>As written</summary><p>${esc(stepText(st.asWritten))}</p></details>` : '');
 }
 
@@ -270,8 +281,11 @@ async function exportFile(name, text) {
   try {
     if (navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file], title: name }); return; }
   } catch (e) { if (e.name === 'AbortError') return; }
+  saveFile(file);
+}
+function saveFile(file) {
   const a = document.createElement('a');
-  a.href = URL.createObjectURL(file); a.download = name; document.body.append(a); a.click(); a.remove();
+  a.href = URL.createObjectURL(file); a.download = file.name; document.body.append(a); a.click(); a.remove();
   setTimeout(() => URL.revokeObjectURL(a.href), 2000);
 }
 const enc = o => btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
@@ -429,12 +443,12 @@ function viewRecipe(id) {
       <div class="tabs no-print" role="tablist">
         <button role="tab" aria-selected="${tab === 'ing'}" data-act="tab" data-id="${esc(id)}" data-t="ing">Ingredients</button>
         <button role="tab" aria-selected="${tab === 'steps'}" data-act="tab" data-id="${esc(id)}" data-t="steps">Steps</button>
-        ${rt.length ? `<button role="tab" aria-selected="${tab === 'tips'}" data-act="tab" data-id="${esc(id)}" data-t="tips">Tips <span class="tab-count">${rt.length}</span></button>` : ''}
+        ${rt.length || r.fixes ? `<button role="tab" aria-selected="${tab === 'tips'}" data-act="tab" data-id="${esc(id)}" data-t="tips">Tips <span class="tab-count">${rt.length + (r.fixes || []).length}</span></button>` : ''}
       </div>
       <div style="padding-top:8px">
         ${tab === 'ing' ? ingListHTML(r, f)
-          : tab === 'tips' && rt.length ? `<div class="tip-list">${rt.map(x => `<div class="tip-row"><span class="pill ${x.step == null ? '' : 'sage'}">${x.step == null ? 'Whole recipe' : 'Step ' + (x.step + 1)}</span>${tipNote(x.t, true)}</div>`).join('')}</div>`
-          : `<ol class="steps">${r.steps.map(st => `<li>${esc(stepText(st.text))}${usesHTML(r, st, f)}${stepExtras(st)}</li>`).join('')}</ol>`}
+          : tab === 'tips' && (rt.length || r.fixes) ? `<div class="tip-list">${rt.map(x => `<div class="tip-row"><span class="pill ${x.steps.length ? 'sage' : ''}">${stepsLabel(x.steps)}</span>${tipNote(x.t, true)}</div>`).join('')}${r.fixes ? `<h2 class="group-name">Quick fixes</h2>${r.fixes.map(x => `<div class="tip"><b>${esc(x.title)}</b><p>${rich(x.text)}</p></div>`).join('')}` : ''}</div>`
+          : `<ol class="steps">${r.steps.map(st => `<li>${stepWhen(st)}${esc(stepText(st.text))}${usesHTML(r, st, f)}${stepExtras(st)}</li>`).join('')}</ol>`}
       </div>
     </article>
 
@@ -448,7 +462,35 @@ function viewRecipe(id) {
         <textarea class="hand" data-in="note" data-id="${esc(id)}" placeholder="Less salt next time, double the garlic…">${esc(S.notes[id] || '')}</textarea>
         <small>Saved on this device as you type.</small></label>
     </section>
-    ${gPickHTML()}`;
+    ${gPickHTML()}${shareHTML(r)}`;
+}
+
+// 📤 on a recipe: a PDF for anyone, or a link for someone who has the app.
+function shareHTML(r) {
+  if (!V.share || V.share.id !== r.id) return '';
+  return `<div class="sheet-scrim" data-act="shareX"></div>
+    <div class="sheet pick-sheet" role="dialog" aria-label="Share ${esc(r.title)}">
+      <div class="row spread"><h2>Share this recipe</h2><button class="btn small" data-act="shareX">Close</button></div>
+      <button class="pick-result share-opt" data-act="sharePDF"><span class="share-ico">📄</span><span>PDF recipe card<small>For anyone. No app needed. Serves ${esc(V.serv[r.id] || r.servings || '?')}, ${S.units === 'metric' ? 'metric' : 'US'} units.</small></span></button>
+      <button class="pick-result share-opt" data-act="shareLink"><span class="share-ico">🔗</span><span>App link<small>For someone with this app. They can save it to their recipes.</small></span></button>
+    </div>`;
+}
+// Everything card.js needs, already scaled and in the chosen units. Leaves out this device's own notes and rating.
+function cardModel(r) {
+  const serv = V.serv[r.id] || r.servings, f = serv && r.servings ? serv / r.servings : 1;
+  // "Shallow baking dish" reads as "shallow baking dish" mid-list; names like "Instant Pot" keep their capitals.
+  const equip = r.equipment.map((e, i) => i && !/[A-Z]/.test(e.slice(1)) ? e[0].toLowerCase() + e.slice(1) : e).join(', ');
+  const src = r.source || {};
+  return {
+    title: r.title, emoji: r.emoji || '🍴',
+    facts: [serv && ['Serves', serv], r.prep && ['Prep', mins(r.prep)], r.cook && ['Cook', mins(r.cook)], r.prep && r.cook && ['Total', mins(total(r))], r.placeholder && ['Stand-in', 'some details missing']].filter(Boolean),
+    ingredients: r.ingredients.map(g => { const { q, u } = qtyUnit(g, f); return { amt: [q, u].filter(Boolean).join(' '), item: g.item, note: g.note }; }),
+    steps: r.steps.map(st => ({ heading: st.heading, text: stepText(st.text) })),
+    equipment: equip, note: r.cardNote ?? r.notes ?? '',
+    tips: recipeTips(r).map(x => ({ label: stepsLabel(x.steps), title: x.t.title, text: stepText(x.t.text), change: x.t.change && stepText(x.t.change) })),
+    fixes: (r.fixes || []).map(x => ({ title: x.title, text: stepText(x.text) })),
+    source: { name: src.name || src.url || '', url: src.url || '' }
+  };
 }
 
 // Maddie Mode card: one page, bigger text. Leaves out tabs, equipment, tags, tips, "As written",
@@ -471,7 +513,7 @@ function viewRecipeSimple(r) {
       <ul class="ruled">${r.ingredients.map((g, i) => { const a = amt(g); return `<li><label><input type="checkbox" data-in="check" data-id="${esc(id)}" data-i="${i}" ${ck[i] ? 'checked' : ''}><span>${a ? `<b>${esc(a)}</b> ` : ''}${esc(g.item)}</span></label></li>`; }).join('')}</ul>
       <button class="btn small plain no-print" style="margin-top:12px" data-act="gPick" data-id="${esc(id)}">🧺 Add to grocery list</button>
       <h2 class="sec-h">Steps</h2>
-      <ol class="steps">${r.steps.map(st => `<li>${esc(stepText(st.text))}</li>`).join('')}</ol>
+      <ol class="steps">${r.steps.map(st => `<li>${stepWhen(st)}${esc(stepText(st.text))}</li>`).join('')}</ol>
     </article>
     ${gPickHTML()}`;
 }
@@ -491,9 +533,10 @@ function viewCook(id) {
   const i = V.cook.i, nSteps = r.steps.length;
   const f = (V.serv[id] || r.servings || 1) / (r.servings || 1);
   const st = r.steps[i];
+  const when = r.steps.slice(0, i + 1).reduce((w, s) => s.heading || w, '');
   const body = i < 0
     ? `<div><div class="cook-count">Before you start</div><p class="cook-text" style="font-size:1.5rem">Gather everything for ${V.serv[id] || r.servings} servings.</p></div>${ingListHTML(r, f)}`
-    : `<div><div class="muted small-text">${esc(r.title)}</div><div class="cook-count">Step ${i + 1} of ${nSteps}</div></div><p class="cook-text">${esc(stepText(st.text))}</p>${usesHTML(r, st, f)}<div class="cook-tips">${S.maddie ? '' : stepExtras(st, true)}</div>`;
+    : `<div><div class="muted small-text">${esc(r.title)}</div><div class="cook-count">Step ${i + 1} of ${nSteps}${when ? ` · ${esc(when)}` : ''}</div></div><p class="cook-text">${esc(stepText(st.text))}</p>${usesHTML(r, st, f)}<div class="cook-tips">${S.maddie ? '' : stepExtras(st, true)}</div>`;
   return `<div class="cook">
     <div class="cook-top">
       <a class="icon-btn" style="display:grid;place-items:center;text-decoration:none" href="#/r/${esc(id)}" aria-label="Leave cook mode">✕</a>
@@ -622,7 +665,7 @@ function viewPantry() {
 
 function tipsBody() {
   const q = V.tq.toLowerCase().trim();
-  const match = t => (!V.tkind || t.kind === V.tkind) && (!q || [t.title, t.text, t.where].join(' ').toLowerCase().includes(q));
+  const match = t => (!V.tkind || t.kind === V.tkind) && (!q || [t.title, t.text, t.change, t.where].join(' ').toLowerCase().includes(q));
   const out = DATA.sections.map(sec => {
     const list = DATA.tips.filter(t => t.section === sec.id && match(t));
     if (!list.length) return '';
@@ -632,7 +675,7 @@ function tipsBody() {
         return `<article class="card tip-card ${esc(t.kind)}" id="tip-${esc(t.id)}">
           <h3>${esc(t.title)}</h3>
           <div class="row" style="gap:6px;margin:6px 0 8px"><span class="pill ${t.kind === 'house' ? 'red' : t.kind === 'optional' ? '' : 'sage'}">${KIND[t.kind] || KIND.method}</span></div>
-          <p>${rich(t.text)}</p>
+          <p>${rich(t.text)}</p>${changeHTML(t)}
           ${t.where ? `<p class="muted small-text"><b>Where:</b> ${esc(t.where)}</p>` : ''}
           ${rs.length ? `<div class="row" style="gap:6px">${rs.map(r => `<a class="chip" href="#/r/${esc(r.id)}">${esc(r.emoji || '🍴')} ${esc(r.title)}</a>`).join('')}</div>` : ''}
           ${t.sources && t.sources.length ? `<p class="small-text" style="margin:10px 0 0">Backed by: ${t.sources.map(x => `<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.name)}</a>`).join(' · ')}</p>` : ''}
@@ -758,7 +801,7 @@ function speakStep() {
   const r = byId(V.cook.id), i = V.cook.i;
   const f = (V.serv[r.id] || r.servings || 1) / (r.servings || 1);
   const text = i < 0 ? 'Gather your ingredients. ' + r.ingredients.map(g => ingPlain(g, f)).join('. ')
-    : `Step ${i + 1}. ${stepText(r.steps[i].text)}`;
+    : `Step ${i + 1}. ${r.steps[i].heading ? r.steps[i].heading + '. ' : ''}${stepText(r.steps[i].text)}`;
   speechSynthesis.cancel();
   const u = new SpeechSynthesisUtterance(text.replace(/°F/g, ' degrees Fahrenheit').replace(/°C/g, ' degrees Celsius'));
   u.rate = 0.95; speechSynthesis.speak(u);
@@ -811,9 +854,35 @@ const acts = {
   rate(el) { const id = el.dataset.id, n = +el.dataset.n; S.ratings[id] = S.ratings[id] === n ? 0 : n; save(); render(true); },
   tab(el) { V.tab[el.dataset.id] = el.dataset.t; render(true); },
   serv(el) { const id = el.dataset.id, r = byId(id); V.serv[id] = Math.max(1, (V.serv[id] || r.servings || 1) + +el.dataset.d); render(true); },
+  // Starts the PDF as the sheet opens, so it's ready by the tap (iPhones only share right after a tap).
   shareRecipe(el) {
-    const r = byId(el.dataset.id), { _draft, ...clean } = r;
+    const r = byId(el.dataset.id);
+    V.share = { id: r.id, pdf: window.recipeCardPDF ? window.recipeCardPDF(cardModel(r)) : Promise.reject(new Error('card.js missing')) };
+    V.share.pdf.catch(() => {});
+    render(true);
+  },
+  shareX() { V.share = null; render(true); },
+  shareLink() {
+    const r = byId(V.share.id), { _draft, ...clean } = r;
+    V.share = null; render(true);
     shareOrCopy(r.title, '', `${location.origin}${location.pathname}#/import/${enc(clean)}`);
+  },
+  async sharePDF() {
+    const P = V.share, r = byId(P.id);
+    let blob;
+    try { blob = await P.pdf; } catch { return toast('Could not make the PDF. Close and reopen the app, then try again.'); }
+    const name = `${r.title.normalize('NFD').replace(/[^\w\s.-]/g, '').replace(/\s+/g, ' ').trim() || 'Recipe'} Recipe Card.pdf`;
+    const done = () => { if (V.share === P) { V.share = null; render(true); } };
+    const file = new File([blob], name, { type: 'application/pdf' });
+    // Phones and tablets get the share sheet; a PC gets a download.
+    if (matchMedia('(any-pointer: coarse)').matches && navigator.canShare && navigator.canShare({ files: [file] })) {
+      try { await navigator.share({ files: [file] }); return done(); }
+      catch (e) {
+        if (e.name === 'AbortError') return;
+        if (e.name === 'NotAllowedError') return toast('The card is ready. Tap once more to send it.');
+      }
+    }
+    saveFile(file); done(); toast('Recipe card saved');
   },
   importSave() {
     const r = V.importing; if (!r) return;
@@ -929,6 +998,8 @@ document.addEventListener('submit', e => {
     if (old) {
       if (old.tips) r.tips = old.tips;
       if (old.placeholder) r.placeholder = true;
+      if (old.fixes) r.fixes = old.fixes;
+      if (old.cardNote != null && old.notes === r.notes) r.cardNote = old.cardNote;
       r.steps = r.steps.map(st => { const o = old.steps.find(x => x.text === st.text); return o ? { ...o } : st; });
     }
     if (d.sname || d.surl) r.source = { name: d.sname.trim(), url: d.surl.trim() };
@@ -937,8 +1008,8 @@ document.addEventListener('submit', e => {
   }
 });
 
-window.addEventListener('hashchange', () => { V.gPick = null; render(); });
-window.addEventListener('keydown', e => { if (e.key === 'Escape') { $('#app').classList.remove('menu-open'); if (V.gPick) { V.gPick = null; render(true); } } });
+window.addEventListener('hashchange', () => { V.gPick = null; V.share = null; render(); });
+window.addEventListener('keydown', e => { if (e.key === 'Escape') { $('#app').classList.remove('menu-open'); if (V.gPick || V.share) { V.gPick = null; V.share = null; render(true); } } });
 
 /* ---------- start ---------- */
 applyTheme();
