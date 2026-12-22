@@ -331,3 +331,9 @@ textarea.hand { background: transparent; border-style: dashed; }
 .simple .ruled input[type="checkbox"]:checked::after { font-size: 20px; }
 .simple .steps > li { font-size: 1.2rem; line-height: 1.5; padding: 16px 0 16px 52px; border-bottom: 1.5px dashed var(--line); }
 .simple .steps > li::before { top: 13px; }
+
+/* ---------- share sheet, step headings ---------- */
+.share-opt { width: 100%; min-height: 64px; margin-top: 12px; gap: 14px; }
+.share-opt small { display: block; font-weight: 400; color: var(--soft); font-size: .88rem; }
+.share-ico { font-size: 1.7rem; }
+.step-when { display: block; font: 700 1.5rem/1.2 var(--hand); color: var(--sage); }

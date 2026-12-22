@@ -11,6 +11,7 @@ Plain HTML, CSS and JavaScript. No build step, no dependencies, no backend.
 | `index.html` | App shell: side menu, top bar, empty `<main>` |
 | `styles.css` | All styling, light and dark themes |
 | `app.js` | All behavior: views, cook mode, grocery list, pantry, drafts |
+| `card.js` | PDF recipe card: page layout, drawing and the PDF file itself. No libraries |
 | `recipes.json` | **The recipe book.** Master copy of every recipe and category |
 | `techniques.json` | **Techniques.** Jim's tips, tricks and flavor enhancers, shown on the Techniques page and on recipe steps |
 | `sw.js` | Service worker for offline use. Bump `VERSION` on every change |
@@ -23,7 +24,7 @@ Plain HTML, CSS and JavaScript. No build step, no dependencies, no backend.
 - **Recipes and categories:** `recipes.json` in this repo. Edit, commit, push, and every device gets them.
 - **Personal data:** favorites, ratings, make-again flags, notes, grocery list, pantry and drafts live in each device's `localStorage` under the key `tasa:v1`. Settings has a backup and restore for moving between devices.
 - **Pantry items** carry a location (`Fridge`, `Freezer`, `Cabinet`, `Spice Rack`, `Counter`, `Basement Fridge`, `Garage Freezer`) and a category (the grocery departments). Older saves get both filled in on load.
-- **Shared recipes:** the 📤 button makes a link with the whole recipe in it. Settings > Import a shared recipe takes a link from any copy of this app (e.g. Kevin's The Spice Must Flow), lets you pick a category, and saves it as a draft.
+- **Shared recipes:** the 📤 button offers a **PDF recipe card** (anyone can open it) or an **app link** with the whole recipe in it. Settings > Import a shared recipe takes a link from any copy of this app (e.g. Kevin's The Spice Must Flow), lets you pick a category, and saves it as a draft.
 - **Drafts:** recipes added or edited in the app. Settings > Export drafts produces `snack-again-drafts.json`; merge its `recipes` array into `recipes.json` to publish them.
 
 ## Maddie Mode
@@ -87,8 +88,11 @@ Rules:
 - `steps[].tips`: ids from `techniques.json` shown as a sticky under that step, in the Steps tab and cook mode. A recipe-level `tips` list holds tips for the whole recipe; both appear in the recipe's Tips tab.
 - `steps[].asWritten`: the source's original wording when a step has been rewritten to a house rule. Shown behind an "As written" toggle.
 - Times in step text ("simmer for 10 minutes") become timer buttons. Temperatures written like `425°F` convert in metric mode.
+- `steps[].heading`: optional label that starts a new part of the recipe, such as "The day before". Shows in Steps, cook mode and on the PDF card.
+- `fixes`: optional list of `{ "title", "text" }` quick fixes, shown at the end of the Tips tab and the PDF card.
+- `cardNote`: optional. Replaces `notes` on the PDF card, for when `notes` holds something meant only for Jim. `""` leaves the note off.
 - `placeholder: true` shows a red "stand-in" tag. Remove it once the real recipe is in.
-- Optional fields: `also`, `sauce`, `meat`, `tags`, `prep`, `cook`, `equipment`, `kid`, `source`, `nutrition`, `notes`, `placeholder`.
+- Optional fields: `also`, `sauce`, `meat`, `tags`, `prep`, `cook`, `equipment`, `kid`, `source`, `nutrition`, `notes`, `cardNote`, `fixes`, `placeholder`.
 
 ## techniques.json format
 
@@ -101,6 +105,7 @@ Rules:
     "kind": "house",
     "title": "Big-patty ground beef",
     "text": "What to do and when. **Bold** is supported.",
+    "change": "Optional. What happens if you do it differently.",
     "where": "Which dishes it belongs to.",
     "sources": [{ "name": "Shown as a link", "url": "https://..." }]
   }]
@@ -112,6 +117,13 @@ Rules:
 - `sources`: optional. Only for tips backed by outside references.
 - House rule for ground beef: any recipe that browns it loose gets the step rewritten to the big-patty method, the original kept in `asWritten`, and `"tips": ["big-beef-patty"]` on that step.
 - Like `recipes.json`, edits to this file do not need a `VERSION` bump.
+
+## PDF recipe card
+
+- 📤 on a recipe opens the choice. The PDF uses the servings and units on screen.
+- Page 1 is ingredients and steps. Long recipes continue on more pages. Tips, quick fixes and long notes follow.
+- Phones and tablets open the share sheet; a PC downloads the file.
+- It prints the recipe's own `notes` (or `cardNote`), never the ratings or notes typed on the device.
 
 ## Publishing a change
 

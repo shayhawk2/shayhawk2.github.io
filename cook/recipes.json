@@ -9262,9 +9262,13 @@
    ],
    "steps": [
     {
-     "text": "Wednesday: Heat the oil to 375°F in a heavy pot.",
+     "text": "Heat the oil to 375°F in a heavy pot.",
      "uses": [
       3
+     ],
+     "heading": "The day before",
+     "tips": [
+      "fry-hot-in-batches"
      ]
     },
     {
@@ -9273,6 +9277,10 @@
       1,
       2,
       3
+     ],
+     "tips": [
+      "fry-hot-in-batches",
+      "rice-flour-onions"
      ]
     },
     {
@@ -9288,12 +9296,18 @@
      "uses": [
       0,
       4
+     ],
+     "tips": [
+      "blanch-then-ice"
      ]
     },
     {
      "text": "Transfer all beans to ice water. Once cool, drain and pat dry with towels.",
      "uses": [
       0
+     ],
+     "tips": [
+      "blanch-then-ice"
      ]
     },
     {
@@ -9304,6 +9318,10 @@
       5,
       6,
       7
+     ],
+     "tips": [
+      "smash-mushrooms",
+      "brown-past-watery"
      ]
     },
     {
@@ -9317,12 +9335,19 @@
      "text": "Sprinkle in flour and stir for 1 minute.",
      "uses": [
       10
+     ],
+     "tips": [
+      "cook-the-flour"
      ]
     },
     {
      "text": "Stir in vinegar for 1 minute.",
      "uses": [
       11
+     ],
+     "tips": [
+      "cook-the-flour",
+      "vinegar-and-soy"
      ]
     },
     {
@@ -9332,13 +9357,17 @@
       13
      ],
      "tips": [
-      "savory-enhancer"
+      "cook-the-flour",
+      "vinegar-and-soy"
      ]
     },
     {
      "text": "At a simmer, add half-and-half. Simmer gently for 12 minutes or until sauce thickly coats a spoon.",
      "uses": [
       14
+     ],
+     "tips": [
+      "gentle-dairy-simmer"
      ]
     },
     {
@@ -9346,27 +9375,55 @@
      "uses": [
       0,
       1
+     ],
+     "tips": [
+      "split-the-onions"
      ]
     },
     {
      "text": "Cool remaining onions completely and seal at room temperature.",
      "uses": [
       1
+     ],
+     "tips": [
+      "split-the-onions"
      ]
     },
     {
-     "text": "Thursday: Transport filling in a cooler with ice packs. Keep topping separate. Preheat oven to 350°F.",
-     "uses": []
+     "text": "Transport filling in a cooler with ice packs. Keep topping separate. Preheat oven to 350°F.",
+     "uses": [],
+     "heading": "The day of"
     },
     {
      "text": "Bake covered for 30 minutes. Uncover and bake until bubbling and center reaches 165°F, about 10 minutes more.",
-     "uses": []
+     "uses": [],
+     "tips": [
+      "cover-uncover-top"
+     ]
     },
     {
      "text": "Scatter reserved onions on top for the final 2–3 minutes of oven time, then serve.",
      "uses": [
       1
+     ],
+     "tips": [
+      "cover-uncover-top"
      ]
+    }
+   ],
+   "cardNote": "I like smashing and rough chopping mushrooms.\n– Jim",
+   "fixes": [
+    {
+     "title": "Sauce too thin?",
+     "text": "For each cup of sauce, stir 1½ tsp cornstarch into 1½ tsp cold water. Whisk into the simmering sauce and bubble 1 minute."
+    },
+    {
+     "title": "Onions gone limp?",
+     "text": "Spread on a sheet pan and warm 3–5 minutes at 350°F before topping."
+    },
+    {
+     "title": "Want a head start?",
+     "text": "The onions can be fried up to a week ahead. Cool them fully and keep them airtight on the counter, not in the fridge."
     }
    ]
   },
