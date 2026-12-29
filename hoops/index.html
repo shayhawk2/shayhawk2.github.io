@@ -349,7 +349,7 @@ footer{color:var(--muted);font-size:13px;padding-block:0 32px}
     <section id="courtPane" class="pane"></section>
   </div>
 </main>
-<div class="wrap"><footer>Return to Hoops · Block 2: speed, agility and vertical · Dec 9, 2026 – Jan 19, 2027 · Built around your dumbbells, kettlebells, bench, bands, ladder, cones and the driveway, with gym lunches on Mondays and Thursdays. Jumps land on the driveway, carpet or a mat, never the bare slab. Tap any row to see the move, why it&rsquo;s there, and how to do it. <i>Ad majorem Dei gloriam.</i></footer></div>
+<div class="wrap"><footer>Return to Hoops · Block 2: speed, agility and vertical · Dec 9, 2026 – Jan 19, 2027 · Built around your dumbbells, kettlebells, bench, bands, ladder, cones and the driveway, with gym lunches on some Mondays and Thursdays. Jumps land on the driveway, carpet or a mat, never the bare slab. Tap any row to see the move, why it&rsquo;s there, and how to do it. <i>Ad majorem Dei gloriam.</i></footer></div>
 <div class="veil" id="veil" hidden><div class="sheet" id="sheet" role="dialog" aria-modal="true"></div></div>
 <div class="player" id="player" hidden role="dialog" aria-modal="true"></div>
 
@@ -459,6 +459,23 @@ const HKC=P(SH(FR,6,-7),{ef:[121,36],hf:[127,25],eb:[92,17],hb:[97,4]});
 const CT=p=>p.map(q=>[34+q[0]*.44375,10+q[1]*.44375]);
 const KN0={hd:[95,40],nk:[94,49],hp:[94,79],kf:[114,83],af:[116,102],tf:[125,104],kb:[88,100],ab:[70,101],tb:[64,103],ef:[104,64],hf:[112,78],eb:[92,64],hb:[96,77]};
 const KN1=P(KN0,{hd:[104,42],nk:[103,50],hp:[102,80],kf:[117,84],eb:[101,33],hb:[108,18],ef:[110,66],hf:[116,79]});
+/* ---------- Dec 29 update: kettlebell circuit. koff = where the bell hangs from the hand ---------- */
+const VT="20 -12 171 118";
+const KBR=P(HNG,{hf:[117,80],hb:[117,80]}),KBL=P(HNG,{ef:[117,68],hf:[112,86],eb:[117,68],hb:[112,86]}),KBK=P(ST,{ef:[105,50],hf:[110,41],eb:[103,50],hb:[110,41]});
+const KBH={hd:[122,45],nk:[114,50],hp:[88,64],kf:[101,83],af:[100,102],tf:[109,104],kb:[99,83],ab:[98,102],tb:[107,104],ef:[104,66],hf:[88,79],eb:[104,66],hb:[88,79]};
+const PUU={hd:[157,60],nk:[148,65],hp:[118,79],kf:[99,90],af:[80,100],tf:[83,104],kb:[97,90],ab:[78,100],tb:[81,104],ef:[146,79],hf:[149,90],eb:[146,79],hb:[149,90]};
+const PUD=P(PUU,{hd:[159,76],nk:[150,80],hp:[118,89],kf:[99,95],kb:[97,95],ef:[136,79],eb:[136,79]});
+const HAL={hd:[100,38],nk:[100,47],hp:[100,79],kf:[108,102],af:[111,103],tf:[113,104],kb:[92,102],ab:[89,103],tb:[87,104]};
+Object.assign(ANIM,{
+ kbrow:{kf:[KBR,P(KBR,{ef:[101,52],hf:[106,69],eb:[101,52],hb:[106,69]})],dur:2,held:"kb",focus:["nk","hp",.35]},
+ kbclean:{kf:[KBL,KBK,KBK],dur:2.4,held:"kb",koff:[2,1],focus:["hp","kf",.12]},
+ kbswing:{kf:[KBH,P(ST,{ef:[112,47],hf:[122,57],eb:[112,47],hb:[122,57]}),P(ST,{ef:[114,38],hf:[127,40],eb:[114,38],hb:[127,40]})],dur:2,held:"kb",koff:[4,4],focus:["hp","kf",.1]},
+ kbcurl:{kf:[P(ST,{ef:[102,50],hf:[111,63],eb:[102,50],hb:[111,63]}),P(ST,{ef:[104,50],hf:[111,38],eb:[104,50],hb:[111,38]})],dur:2.2,held:"kb",koff:[3,3],focus:["nk","ef",.72]},
+ kbtri:{kf:[P(ST,{ef:[104,15],hf:[88,19],eb:[102,15],hb:[88,19]}),P(ST,{ef:[102,15],hf:[101,-1],eb:[100,15],hb:[101,-1]})],dur:2.2,vb:VT,held:"kb",koff:[-2,3],focus:["nk","ef",.6]},
+ kbpullo:{kf:[P(BRD,{ef:[70,85],hf:[72,70],eb:[70,85],hb:[72,70]}),P(BRD,{ef:[56,87],hf:[45,91],eb:[56,87],hb:[45,91]})],dur:2.8,sho:[3,0],held:"kb",koff:[-1,3],focus:["nk","hp",.2]},
+ kbhalo:{kf:[P(HAL,{ef:[115,62],hf:[104,56],eb:[85,62],hb:[96,56]}),P(HAL,{ef:[122,52],hf:[119,40],eb:[104,54],hb:[113,43]}),P(HAL,{ef:[116,34],hf:[104,25],eb:[84,34],hb:[96,25]}),P(HAL,{ef:[96,54],hf:[87,43],eb:[78,52],hb:[81,40]})],dur:3.2,loop:"cycle",lin:1,hw:5,sw:9,held:"kb",koff:[-4,-2]},
+ kbpush:{kf:[PUU,PUD],dur:2,props:[["circle",{cx:149,cy:98,r:6.4,fill:"var(--equip)"}],["circle",{cx:149,cy:91.5,r:3.4,fill:"none",stroke:"var(--equip)","stroke-width":2}]],focus:["nk","hp",.15]}
+});
 Object.assign(ANIM,{
  hipflex:{kf:[KN0,KN1,KN1],dur:4,focus:["hp","kb",.12]},
  form1:{kf:[JPRE,JSIT,JUP,JUP,JUP,JPRE],dur:3,loop:"cycle",vb:VS,props:HOOP,ball:shotBall(t=>holdJ(8)(t+.02),.34,.3)},
@@ -534,7 +551,7 @@ function mountFig(host,def,ballFn){
   fa.setAttribute("points",pt([sF,p.ef,p.hf]));fh.setAttribute("cx",p.hf[0]);fh.setAttribute("cy",p.hf[1]);
   if(bandEl)bandEl.setAttribute("points",def.band===2?pt([[p.kf[0]-4,p.kf[1]+3],[p.kf[0]+3,p.kf[1]-4]]):pt([[p.kb[0],p.kb[1]-5],[p.kf[0],p.kf[1]-5]]));
   const H=def.heldAt==="hb"?p.hb:p.hf;
-  if(def.held==="kb")held[0].setAttribute("transform",tr(H[0]+2,H[1]+5));
+  if(def.held==="kb"){const ko=def.koff||[2,5];held[0].setAttribute("transform",tr(H[0]+ko[0],H[1]+ko[1]))}
   else if(held.length){held[0].setAttribute("transform",tr(H[0],H[1]+1.5));if(held[1])held[1].setAttribute("transform",tr(p.hb[0],p.hb[1]+1.5))}
   if(foc){const f=def.focus,c=mid(p[f[0]],p[f[1]],f[2]),pu=.5+.5*Math.sin(now*4.2);foc.setAttribute("cx",c[0].toFixed(1));foc.setAttribute("cy",c[1].toFixed(1));foc.setAttribute("r",(3.4+2.6*pu).toFixed(2));foc.setAttribute("opacity",(.85-.45*pu).toFixed(2))}
   if(ballFn){const b=ballFn((now/(def.ball?def.dur:2.4))%1);b.forEach((q,i)=>{const c=balls[i];c.setAttribute("cx",q[0]);c.setAttribute("cy",q[1]);c.setAttribute("opacity",q[2]==null?1:q[2]);if(q[3])c.setAttribute("r",q[3]);if(q[4])c.setAttribute("fill",q[4])})}
@@ -631,7 +648,7 @@ const M={
  proag:{n:"Pro-agility shuttle",a:"proag",why:"Sprint, plant, change direction: the move you make on every closeout and help-side rotation.",how:["Three cones in a line, 4 yards (12 ft) apart. Start at the middle one.","Sprint right and touch the line, sprint left past the middle and touch the far line, then sprint back through the middle.","Stay low through each turn and plant on your outside foot.","Walk it once first. Full rest between reps."]},
  shuttle:{n:"Shuttle runs",a:"shuttle",why:"Hard efforts with short rests are what a long last game asks of you. This is the fix for the extra-time fade.",how:["Two cones 20–25 ft apart on the driveway.","Run to the far cone, touch the line, run back. Keep going until the work time ends.","About 7–8 out of 10: hard, but you could hold it for every rep.","Walk during the rest. Plant and turn the way you would on a court."]},
  shuttlein:{n:"Ladder down, shuffle back",a:["L:fwd","sidestep"],why:"The indoor version of the shuttles: hard work, short rest, same clock.",how:["One foot per box down the ladder, as fast as clean feet allow.","Turn sideways and shuffle back beside the ladder. Don&rsquo;t cross your feet.","Repeat until the work time ends. Walk or march during the rest."]},
- vtest:{n:"Vertical jump test",a:"vtest",why:"Your baseline. Retest in weeks 4 and 6; the goal is 10% over your first number.",how:["Use an outside wall with at least 11 ft clear (garage or house siding). Chalk on your fingertips, or a strip of painter&rsquo;s tape and a marker.","Standing reach: side-on to the wall, feet flat, reach as high as you can with the wall-side hand. Mark it.","Three jumps from a standstill, 60 s apart: both feet, quick dip, arm swing, no step. Touch the wall at the top.","Your vertical = best touch minus standing reach. Your target = that number × 1.10.","Enter both numbers in the Goals tab; it works out your vertical and your target."]},
+ vtest:{n:"Vertical jump test",a:"vtest",why:"Your baseline. Retest in weeks 4 and 6; the goal is 10% over your first number.",how:["Use an outside wall with at least 11 ft clear (garage or house siding). Chalk on your fingertips, or a strip of painter&rsquo;s tape and a marker.","Standing reach: side-on to the wall, feet flat, reach as high as you can with the wall-side hand. Mark it.","Three jumps from a standstill, 60 s apart: both feet, quick dip, arm swing, no step. Touch the wall at the top.","Your vertical = best touch minus standing reach. Your target = that number × 1.10.","Use the same hand for the reach and the jumps.","Enter both numbers in the Goals tab; it works out your vertical and your target."]},
  rim:{n:"Rim check",a:null,why:"Your real-world measure. On Dec 8 you touched the rim to your first knuckle.",how:["After your court warm-up, take 3 running jumps at the rim, 30–60 s apart.","Note the highest part of your hand that touched: fingertips, first knuckle, second knuckle, palm or wrist.","Three jumps only. Save the rest for the games."]},
  powsq:{n:"Goblet squat, fast up",a:"kbsquat",feel:"quads and glutes",why:"Heavier squats with a fast way up build the force behind your jump.",how:["Hold the 40-lb kettlebell, or the 50-lb dumbbell by one end, at your chest.","Lower under control for about 2 seconds to your normal depth.","Stand up as fast as you can. End each set with 2–3 good reps left."]},
  sqjump:{n:"Squat jumps",a:"cmj",why:"A few jumps right after a heavy set teach your legs to turn strength into speed. Pairing lifting with jumping tends to beat either one alone.",how:["Within 20 s of setting the weight down, do 3 jumps with no weight.","Quick dip, arm swing, jump high, land soft and stick it.","Full reset between jumps. Then rest the full 2 minutes before the next squat set."]},
@@ -668,6 +685,15 @@ Object.assign(M,{
  moves:{n:"Moves into a stop",a:"movesp",why:"Creating your own shot starts with a change of speed and a balanced stop.",how:["Hesitation, then go: 3 with each hand.","Crossover, then stop: 3 each way.","Finish on two feet with the ball in your shooting pocket. No shot on the low hoop.","First rep of each at half speed."]},
  slide:{n:"Slide to sprint",a:"slidep",why:"Staying in front, then recovering when you&rsquo;re beat. That&rsquo;s on-ball defense.",how:["Three hard slides, hips low, feet never crossing.","Open your hips and sprint 3–4 steps.","Ease down over a few steps. Switch directions."]},
  postwalk:{n:"Post footwork, walking speed",a:["hookp","turnp"],why:"Learns the steps with no load on your knee, so gym time goes to shooting.",how:["No jumping. Silent ball or no ball.","10 hook steps: half as if on the left block, half on the right.","10 turnarounds over your left shoulder.","5 of each into a step-through. Let your heels lift on every turn.","Skip it if your knee is 4 or more."]},
+ kbrow:{n:"Kettlebell row",a:"kbrow",feel:"upper back",why:"Pulls your shoulders back after a day at a desk, and builds the back you use to rebound and hold position.",how:["Hinge until your chest is close to level. Both hands on the handle.","Pull the bell to your belly button, elbows close to your ribs.","Lower to straight arms. Your back doesn&rsquo;t move."]},
+ kbclean:{n:"Kettlebell clean",a:"kbclean",feel:"glutes",why:"Turns hip drive into an upright, braced catch. It links the row to the swing without putting the bell down.",how:["From the hinge, stand up fast and let your hips lift the bell.","Keep it close, elbows in, and catch it at your chest.","Let it back down into the hinge. Don&rsquo;t curl it up."]},
+ kbswing:{n:"Kettlebell swing",a:"kbswing",feel:"glutes and hamstrings",why:"The same hip snap as your jump, with no landing. It also gets your heart rate up.",how:["Hike the bell back high between your thighs, back flat.","Snap your hips. The bell floats to chest height; your arms only guide it.","Stand tall and squeeze, then let it fall and hinge again. It&rsquo;s a hinge, not a squat."]},
+ kbgob:{n:"Goblet squat",a:"kbsquat",feel:"quads and glutes",why:"Works your legs and trunk together while you&rsquo;re breathing hard.",how:["Catch the last swing at your chest and hold it there.","Sit back and down to your normal depth, knees over your toes.","Smooth reps, not fast ones."]},
+ kbcurl:{n:"Kettlebell curl",a:"kbcurl",feel:"biceps",why:"Arm strength for finishing through contact.",how:["Hold the sides of the handle, elbows pinned to your ribs.","Curl to your chest, lower all the way.","No swinging. If you have to lean back, stay at 25 lb."]},
+ kbtri:{n:"Overhead tricep extension",a:"kbtri",feel:"back of your arms",why:"The push at the end of every shot and every press.",how:["Bell overhead, held by the sides of the handle.","Bend only at the elbows and lower it behind your head.","Press back up. Ribs down, no arch in your back."]},
+ kbpullo:{n:"Kettlebell pullover",a:"kbpullo",feel:"lats and abs",why:"Your abs hold your ribs down while your lats pull. That&rsquo;s core and upper body in one move.",how:["Lie on your back, knees bent, bell over your chest.","Reach back slowly until your arms are beside your ears, or until your back wants to arch.","Pull it back over your chest."]},
+ kbhalo:{n:"Alternating halo",a:"kbhalo",feel:"",why:"Loosens your shoulders while your trunk resists the turn.",how:["From the pullover, sit up to a tall kneel with the bell at your chest.","Circle it close around your head, then switch direction every rep: 5 each way.","Move the bell, not your head or hips."]},
+ kbpush:{n:"Push-up on the kettlebell",a:"kbpush",feel:"chest and triceps",why:"The bell lifts your hands, so you can finish 10 clean ones when you&rsquo;re tired.",how:["Set the bell on a mat. Both hands on it, body in one straight line.","If it rocks, lay it on its side or put your hands on the floor.","Chest to the bell, then push away. Drop to your knees to keep them clean."]},
  laps:{n:"Two brisk laps of the gym",a:["walk","jog"],why:"Just enough to raise your temperature.",how:["Walk the first, jog the second.","Walked over from the office? Skip it."]}
 });
 
@@ -728,12 +754,12 @@ const CAP="Three games, then stop. Stop sooner at the first tightness on the out
 const WEEK={
  1:{label:"Week 1 · Baseline",goal:"Test your vertical Thursday and learn to land quietly. Jump volume is low on purpose.",snap:[2,5],pogo:[2,10],cmj:[3,4],broad:[0,0],spr:4,sk:[2,3],pa:4,sh:[2,6,30,30],sq:[3,6,0],rdl:[3,6],br:[2,10],cf:[2,10],test:1,rim:0,co:60,game:GAME},
  2:{label:"Week 2 · Hold",goal:"Hold week 1 doses while the knee settles. First gym lunch Monday.",snap:[2,5],pogo:[2,10],cmj:[3,4],broad:[0,0],spr:4,sk:[2,3],pa:4,sh:[2,6,30,30],sq:[3,6,0],rdl:[3,6],br:[2,10],cf:[2,10],test:0,rim:0,co:60,game:CAP},
- 3:{label:"Week 3 · Christmas",goal:"Lighter on purpose for the holiday. Keep the habit; a skipped day costs nothing.",snap:[2,4],pogo:[2,10],cmj:[3,3],broad:[0,0],spr:4,sk:[2,3],pa:4,sh:[1,8,30,30],sq:[2,5,0],rdl:[2,6],br:[2,10],cf:[2,10],test:0,rim:0,co:70,game:"Holiday week. If the run is on, three games max. If not, take an easy 20-minute walk."},
- 4:{label:"Week 4 · Retest",goal:"Retest Thursday (Dec 31). Broad jumps and squat jumps start if the knee is quiet.",snap:[2,5],pogo:[3,10],cmj:[4,4],broad:[3,2],spr:6,sk:[3,4],pa:6,sh:[2,8,30,30],sq:[3,5,3],rdl:[3,6],br:[3,10],cf:[3,10],test:1,rim:1,co:75,game:CAP4+" Rim check tonight if the knee is quiet."},
+ 3:{label:"Week 3 · Christmas",goal:"Lighter on purpose for the holiday. No gym or game this week: legs, lungs and core instead.",snap:[2,4],pogo:[2,10],cmj:[3,3],broad:[0,0],spr:4,sk:[2,3],pa:4,sh:[1,8,30,30],sq:[2,5,0],rdl:[2,6],br:[2,10],cf:[2,10],test:0,rim:0,co:70,game:"Holiday week. If the run is on, three games max. If not, take an easy 20-minute walk."},
+ 4:{label:"Week 4 · Retest",goal:"Retest Thursday (Dec 31). Broad jumps start if the knee is quiet. The kettlebell circuit joins on Friday and Sunday.",snap:[2,5],pogo:[3,10],cmj:[4,4],broad:[3,2],spr:6,sk:[3,4],pa:6,sh:[2,8,30,30],sq:[3,5,3],rdl:[3,6],br:[3,10],cf:[3,10],test:1,rim:1,co:75,game:CAP4+" Rim check tonight if the knee is quiet."},
  5:{label:"Week 5 · Peak",goal:"The hardest week, capped for the knee. Two gym lunches.",snap:[2,5],pogo:[3,10],cmj:[4,4],broad:[3,3],spr:6,sk:[3,5],pa:6,sh:[3,6,30,30],sq:[4,5,3],rdl:[3,6],br:[3,8],cf:[3,12],test:0,rim:0,co:75,game:CAP4},
  6:{label:"Week 6 · Final test",goal:"Less volume so your legs are fresh for the final test Thursday (Jan 14).",snap:[2,4],pogo:[2,12],cmj:[3,3],broad:[2,2],spr:5,sk:[2,4],pa:5,sh:[2,6,30,30],sq:[2,4,3],rdl:[2,5],br:[2,8],cf:[2,10],test:1,rim:1,co:75,game:CAP4+" Rim check tonight if the knee is quiet."}
 };
-const TYPE={rec:{c:"var(--rest)",n:"Recovery"},spd:{c:"var(--ladder)",n:"Speed + jumps"},str:{c:"var(--lift)",n:"Strength"},cond:{c:"var(--run)",n:"Conditioning"},agi:{c:"var(--ladder)",n:"Agility + jumps"},mon:{c:"var(--rest)",n:"Recovery"},game:{c:"var(--game)",n:"Game day"},gymM:{c:"var(--gym)",n:"Gym lunch"},gymT:{c:"var(--gym)",n:"Gym lunch"}};
+const TYPE={rec:{c:"var(--rest)",n:"Recovery"},spd:{c:"var(--ladder)",n:"Speed + jumps"},str:{c:"var(--lift)",n:"Strength"},cond:{c:"var(--run)",n:"Conditioning"},agi:{c:"var(--ladder)",n:"Agility + jumps"},mon:{c:"var(--rest)",n:"Recovery"},game:{c:"var(--game)",n:"Game day"},off:{c:"var(--run)",n:"Conditioning + core"},gymM:{c:"var(--gym)",n:"Gym lunch"},gymT:{c:"var(--gym)",n:"Gym lunch"}};
 const ORDER=["rec","spd","str","cond","agi","mon","game"];
 const DW=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"],DL=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],MO=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
 const dateOf=i=>new Date(START.getTime()+i*864e5), iso=d=>d.toISOString().slice(0,10);
@@ -742,12 +768,16 @@ function chi(){try{const o={};new Intl.DateTimeFormat("en-CA",{timeZone:"America
 let todayIdx=idxOf(chi().iso);
 /* gym lunches: [day kind, level, no max jumps]. Mondays and Thursdays only; every other day is home.
    From Dec 22 every gym lunch is the same full session (gymFull); max jumps only on a Thursday, never the day before games. */
-const GYM={"2026-12-21":["mon",1],"2026-12-28":["mon",2],"2027-01-07":["thu",2],"2027-01-11":["mon",3],"2027-01-14":["thu",2,1],"2027-01-18":["mon",1]},LVN=["Starter","Build","Full"];
+const GYM={"2026-12-21":["mon",1],"2027-01-07":["thu",2],"2027-01-11":["mon",3],"2027-01-14":["thu",2,1],"2027-01-18":["mon",1]},LVN=["Starter","Build","Full"];
 const LV={all:{th:[3,4,5],hkc:[5,5,5],hk:[4,6,8],tac:[5,5,5],ta:[5,7,10],ctr:[4,6,6],cut:[0,4,6],mix:[0,4,8],trip:[4,4,6],e1:[3,4,6],e2:[3,4,6],e3:[1,2,3],e4:[1,2,3],late:[5,5,10]},mon:{th:[3,4,5],hkc:[5,5,5],hk:[4,6,8],tac:[5,5,5],ta:[5,7,10],ctr:[4,6,6],cut:[0,4,6],mix:[0,4,8]},thu:{trip:[4,4,6],th:[2,3,4],e1:[3,4,6],e2:[3,4,6],e3:[1,2,3],e4:[1,2,3],late:[5,5,10]}};
 const NIGHT={13:"Legs on every 3. Shoot them only off a pass, with your feet set.",20:"Two elbow pull-ups, one from each wing.",27:"One hook from each block and one turnaround from the right.",34:"Two pushes in transition that end in a pull-up.",41:"Play. Use whatever feels ready."};
 const keyOf=i=>iso(dateOf(i)),canGym=i=>i>=12&&(ORDER[i%7]==="mon"||ORDER[i%7]==="spd");
-const placeOf=i=>canGym(i)?places[keyOf(i)]||(GYM[keyOf(i)]?"gym":"home"):"home",lvOf=i=>gymlv[keyOf(i)]||(GYM[keyOf(i)]||[])[1]||1;
-const typeOf=i=>i===8||i===10?"rec":placeOf(i)==="gym"?(ORDER[i%7]==="mon"?"gymM":"gymT"):ORDER[i%7];
+/* Dec 29 update. Easy on hands: Dec 28 - Jan 10 with no ball, no weights, no games, until he taps Normal on a day; from Jan 11 the switch is gone by itself.
+   The kettlebell circuit runs Fridays and Sundays from Jan 1; the older lifts stay one tap away. */
+const HAND0=19,HAND1=33,KB0=23,inHand=i=>i>=HAND0&&i<HAND1,handOf=i=>inHand(i)&&!(hand.from&&keyOf(i)>=hand.from);
+const canKB=i=>i>=KB0&&(ORDER[i%7]==="str"||ORDER[i%7]==="agi")&&!handOf(i),kbOf=i=>canKB(i)&&lift[keyOf(i)]!=="old";
+const placeOf=i=>canGym(i)&&!handOf(i)?places[keyOf(i)]||(GYM[keyOf(i)]?"gym":"home"):"home",lvOf=i=>gymlv[keyOf(i)]||(GYM[keyOf(i)]||[])[1]||1;
+const typeOf=i=>i===8||i===10?"rec":placeOf(i)==="gym"?(ORDER[i%7]==="mon"?"gymM":"gymT"):ORDER[i%7]==="game"&&handOf(i)?"off":ORDER[i%7];
 const ex=(nm,dose,det,m,p,load)=>({nm,dose,det,m:m||[],p:p||null,load:load||""});
 const T=(t,i)=>({t,i:i||2}), S=(sets,rest,per,work)=>({sets,rest,per,work:work||45}), G=segs=>({segs});
 /* time estimates: a set takes "work" seconds; untimed rows can carry an est in seconds */
@@ -766,7 +796,7 @@ const PT={
 };
 const LANDNOTE="Land on the driveway, carpet or a rubber mat, never the bare basement slab.";
 /* landings per week: snap-downs, pogo hops, jumps for height, broad jumps, squat jumps and skater bounds */
-function landings(w){const k=WEEK[w];return k.snap[0]*k.snap[1]+k.pogo[0]*k.pogo[1]+(k.test?Math.max(2,k.cmj[0]-1):k.cmj[0])*k.cmj[1]+(k.test?3:0)+k.broad[0]*k.broad[1]+k.sq[0]*k.sq[2]+k.sk[0]*k.sk[1]*2}
+function landings(w){const k=WEEK[w];return k.snap[0]*k.snap[1]+k.pogo[0]*k.pogo[1]+(k.test?Math.max(2,k.cmj[0]-1):k.cmj[0])*k.cmj[1]+(k.test?3:0)+k.broad[0]*k.broad[1]+(kbOf(w*7-5)||handOf(w*7-5)?0:k.sq[0]*k.sq[2])+k.sk[0]*k.sk[1]*2}
 /* Warm-up order: every stretch and exercise first, indoors. Walking and jogging come last, so you only go out the door once. */
 const HIPF=()=>ex("Hip flexor stretch","30 s each side","Half-kneeling. Squeeze the back glute, shift forward, reach up and over.",["hipflex"],G([{k:"work",t:30,l:"Right knee down",i:2},{k:"work",t:30,l:"Left knee down",i:2}]));
 const MOB=w=>(w>1?[HIPF()]:[]).concat([
@@ -776,15 +806,23 @@ const MOB=w=>(w>1?[HIPF()]:[]).concat([
  ex("Open / close the gate","1 min","Slow and controlled, both legs.",["gate"],T(60,2))]);
 function ladderWarm(w){const ds=["fwd","lat"],sg=[],nr=w>1?1:2;ds.forEach(k=>{for(let r=1;r<=nr;r++){sg.push({k:"work",t:20,l:DR[k].n+(nr>1?" · "+r+" of 2":""),m:"l"+k,i:4});sg.push({k:"rest",t:40,l:"Walk back and reset"})}});
  return ex("Ladder warm-up",nr+" × 20 s each",ds.map(k=>DR[k].n).join(", then ")+". Easy rhythm, 40 s between.",ds.map(k=>"l"+k),G(sg))}
-const ROPE=w=>ex("Jump rope",w===1?"1 × 30 s":"2 × 30 s","Easy rhythm, small hops. No rope? Same hops without one.",["jrope"],S(w===1?1:2,30,"30 s easy",30));
+const ROPE=(w,H)=>H?ex("Quick hops, no rope","2 × 30 s","Same easy rhythm as the rope, small hops.",["jrope"],S(2,30,"30 s easy",30)):ex("Jump rope",w===1?"1 × 30 s":"2 × 30 s","Easy rhythm, small hops. No rope? Same hops without one.",["jrope"],S(w===1?1:2,30,"30 s easy",30));
 const CLOSEOUT=(p,n)=>X(ex("Closeout: accelerate to stop",n+" reps","Like closing out on a shooter: 3–4 quick steps at about <b>"+p+"%</b>, chop your feet, stop low and balanced with a hand up. Walk back.",["stops"]),n*30);
 const CUTS=()=>ex("Shallow 45° cuts","2 each way","Like getting open or cutting off a driver: jog in, plant the outside foot, push off at 45°.",["cuts"]);
-function warmBlocks(w,indoor){const inside=MOB(w).concat([ladderWarm(w),ROPE(w)]);
+function warmBlocks(w,indoor,H){const inside=MOB(w).concat([ladderWarm(w),ROPE(w,H)]);
  if(indoor)return [{title:"Warm-up",items:inside.concat([ex("Quick march in place","2 min","Knees up, arms pumping. Build to a light sweat.",["walk"],T(120,3))])}];
  const out=[ex("Brisk walk","2 min","Out the door. Build the pace.",["walk"],T(120,2)),ex("Very easy jog","1 min","Short, quick steps.",["jog"],T(60,3)),X(ex("Build-up runs","2 × 10 yd","About 70%, then 80%. Walk back.",["accel"]),60)];
  return [{title:"Warm-up · inside",sub:"All the stretching and exercises happen indoors first. Then you head out once.",items:inside},{title:"Warm-up · outside",items:out}]}
 const cool=(txt)=>({title:"Cool-down",items:[ex("Easy walk","3 min",txt||"Note your right-knee number.",["walk"],T(180,1.5))]});
 const PLANK2=()=>G([{k:"work",t:20,l:"Front plank",i:5},{k:"work",t:20,l:"Left side",i:5},{k:"work",t:20,l:"Right side",i:5},{k:"rest",t:30,l:"Rest"},{k:"work",t:20,l:"Front plank",i:5},{k:"work",t:20,l:"Left side",i:5},{k:"work",t:20,l:"Right side",i:5}]);
+const PLANKN=n=>{const g=[];for(let k=1;k<=n;k++){["Front plank","Left side","Right side"].forEach(l=>g.push({k:"work",t:20,l,i:5}));if(k<n)g.push({k:"rest",t:30,l:"Rest"})}return G(g)};
+const PLK3=n=>ex("Plank series",n+" rounds","On your forearms: 20 s front, 20 s left, 20 s right. 30 s between rounds.",["plank"],PLANKN(n));
+/* 9 moves, 120 s a set: [move, reps, seconds, what the timer says] */
+const KBC=[["kbrow",5,10,"rows"],["kbclean",5,12,"cleans"],["kbswing",5,10,"swings"],["kbgob",5,14,"goblet squats"],["kbcurl",5,12,"curls"],["kbtri",5,12,"tricep extensions"],["kbpullo",5,14,"pullovers, on your back"],["kbhalo",10,18,"halos, switch each rep"],["kbpush",10,18,"push-ups on the bell"]];
+const KBSETS=4,KBREST=60;
+function kbBlock(){const sg=[];for(let a=1;a<=KBSETS;a++){let left=120;KBC.forEach(q=>{left-=q[2];sg.push({k:"work",t:q[2],l:q[1]+" "+q[3]+" · set "+a+" of "+KBSETS,m:q[0],i:7,left})});if(a<KBSETS)sg.push({k:"rest",t:KBREST,l:"Rest · set "+(a+1)+" next",m:"kbrow"})}
+ return {title:"Kettlebell circuit",sub:"Nonstop: each move runs into the next. The timer calls every change and beeps before it.",items:[ex("Full circuit",KBSETS+" sets × 2 min","Two hands on the bell the whole way. Rest <b>"+KBREST+" s</b> between sets. Behind the timer? Keep your form and finish the set.",KBC.map(q=>q[0]),G(sg),"25 lb"),
+  Object.assign(ex("When to use the 40","","After two sessions with all 4 sets clean in 2:10 or less, do set 1 with the 40. Then add one 40-lb set per session."),{np:1})].concat(KBC.map(q=>Object.assign(ex(M[q[0]].n,q[1]+(q[0]==="kbhalo"?" (5 each way)":""),"",[q[0]]),{np:1})))}}
 const sxr=a=>a[0]+" × "+a[1];
 const POSTW=()=>({title:"Post footwork",sub:"Skip it if your knee is 4 or more, or stairs are hard.",items:[ex("Post footwork, walking speed","5 min","10 hook steps, 10 turnarounds, 5 of each into a step-through. No jumping.",["postwalk"],T(300,2))]});
 /* ---- gym lunches ---- */
@@ -835,20 +873,20 @@ function gymFull(i){const v=lvOf(i)-1,L=LV.all,noj=(GYM[keyOf(i)]||[])[2],jump=O
   gymEnd((jump?[]:[SHT("Free throws",10,12,"Breathe out, then bend. Same routine every time.",["ft"],"ft")]).concat(v===0?[ex("Stationary handles","5 min","Pound, crossover, between the legs. Left hand first.",["b1","b2","b4"],T(300,3))]:[])));
  return b}
 function session(i,indoor){
- const d=dateOf(i),w=Math.floor(i/7)+1,wk=WEEK[w],t=typeOf(i),nu=i>=8,s={i,type:t,date:d,w,wk,blocks:[],canIndoor:false,indoor:false};
+ const d=dateOf(i),w=Math.floor(i/7)+1,wk=WEEK[w],t=typeOf(i),nu=i>=8,s={i,type:t,date:d,w,wk,blocks:[],canIndoor:false,indoor:false},H=handOf(i),KB=kbOf(i),P7=H?Object.assign({},PT[7],{det:PT[7].det+" Hold it in your better hand."}):PT[7];
  const gate5=ex("Open / close the gate","5 each leg, each way","Slow, wall for balance.",["gate"]),calf10=ex("Calf raises","1 × 10","Slow up, slow down.",["calf"],S(1,0,"10 reps",30));
  if(i===10){s.title="Short day: bands + handles";s.why="About 15 minutes, anywhere. A loop band and a ball are all you need.";
   s.blocks.push({title:"Anywhere set",items:[HIPF(),PT[1],PT[2],PT[5],ex("Stationary handles","5 min","Low and quiet on carpet, or work on ball grips if it&rsquo;s too loud. Left hand first.",["b1","b2","b12"],T(300,3))]});
   s.easier="Hip flexor stretch and one set of #1 and #2."}
  else if(t==="rec"){s.title=i===8?"Easy day back":"Recovery + full PT";s.why="The day after games: the full band routine at easy effort, then an easy walk. No jumping today.";if(i===8)s.why="Quiet knee, sore muscles. Move today, and leave the jumps and sprints for next time.";
-  s.blocks.push({title:"Familiar PT block",sub:"From your clinician&rsquo;s handout. About 30 s between sets.",items:(nu?[HIPF()]:[]).concat([gate5,calf10,PT[1],PT[2],PT[3],PT[5],PT[6],PT[7]])});
+  s.blocks.push({title:"Familiar PT block",sub:"From your clinician&rsquo;s handout. About 30 s between sets.",items:(nu?[HIPF()]:[]).concat([gate5,calf10,PT[1],PT[2]].concat(H?[]:[PT[3]],[PT[5],PT[6],P7]))});if(H)s.why="The full band routine at easy effort, then an easy walk. No jumping, and no inchworms while your hands rest.";
   if(i>=14)s.blocks.push(POSTW());
   s.blocks.push({title:"Easy walk",items:[ex("Easy walk",nu?"15 min":"20 min","Flat, talking pace.",["walk"],T(nu?900:1200,2))]});
   s.easier="#1 bridge 2 × 15, #7 stork 1 × 10 per side, then a 10-minute easy walk."}
  if(t==="spd"){s.canIndoor=true;s.indoor=!!indoor;const test=!!wk.test;s.title=test?"Speed + jumps · vertical test":"Speed + jumps";
   s.why=(indoor?"Indoor version: same jumps on carpet or a mat, ladder fast feet instead of sprints, no broad jumps.":"Freshest legs of the week. Jumps and sprints only work at full effort, so rest fully and stop when you slow down.")+(test?" Test first, while you&rsquo;re fresh.":"");
-  warmBlocks(w,indoor).forEach(b=>s.blocks.push(b));
-  if(test)s.blocks.push({title:"Vertical test",sub:"Outside wall with at least 11 ft clear. Enter your standing reach and best touch under Goals.",items:[ex("Vertical jump test","Reach + 3 jumps","Standing reach, then 3 standstill jumps 60 s apart. Vertical = best touch − reach. Target = that × 1.10.",["vtest"],S(3,60,"1 test jump",15))]});
+  warmBlocks(w,indoor,H).forEach(b=>s.blocks.push(b));
+  if(test)s.blocks.push({title:"Vertical test",sub:"Outside wall with at least 11 ft clear. Enter your standing reach and best touch under Goals.",items:[ex("Vertical jump test","Reach + 3 jumps","Standing reach, then 3 standstill jumps 60 s apart. Vertical = best touch − reach. Target = that × 1.10."+(H?" Reach and touch with your better hand.":""),["vtest"],S(3,60,"1 test jump",15))]});
   const cs=(test?Math.max(2,wk.cmj[0]-1):wk.cmj[0])+(indoor&&wk.broad[0]?1:0),cr=wk.cmj[1];
   const jumps=[ex("Snap-down to stick",sxr(wk.snap),"Arms up, snap down into a quarter squat, freeze 2 s. Quiet feet.",["snap"],S(wk.snap[0],30,wk.snap[1]+" reps",30)),
    ex("Pogo hops",sxr(wk.pogo),"Quick, stiff-ankle hops. Off the ground fast. <b>60 s</b> rest.",["pogo"],S(wk.pogo[0],60,wk.pogo[1]+" hops",15)),
@@ -859,7 +897,19 @@ function session(i,indoor){
    s.blocks.push({title:"Fast feet",items:[ex("Ladder: fast feet",wk.spr+" × 10 s","As fast as clean feet allow: one foot per box, then in-in out-out. Walk back.",["lfwd","linout"],G(sg))]})}
   else s.blocks.push({title:"Sprints",sub:"Driveway or sidewalk, dry pavement only.",items:[ex("10-yard sprint",wk.spr+" reps","All-out first 3 steps, run through the cone, walk back. <b>45–60 s</b> rest.",["accel"],S(wk.spr,50,"1 sprint",12))]});
   s.blocks.push(cool());s.easier="Warm-up, 2 × 3 jumps for height, 3 sprints (or 3 × 10 s fast feet). Stop there."}
- if(t==="str"){s.title="Strength: power";s.why="Heavier squats with a fast way up, then a few jumps while your legs are switched on. End every set with 2–3 good reps left."+(w===3?" Holiday week: fewer sets.":"");
+ if(t==="off"){s.canIndoor=true;s.indoor=!!indoor;s.title="No game: shuttles + core";s.why="Bands, one set of shuttles in place of the game, and planks. No ball and no weights.";
+  s.blocks.push({title:"Band work",sub:"Fine to do these in the morning and the rest later.",items:[PT[1],PT[2],PT[5],P7]});
+  warmBlocks(w,indoor,H).forEach(b=>s.blocks.push(b));const sg=[];for(let r=1;r<=8;r++){sg.push({k:"work",t:30,l:(indoor?"Ladder + shuffle":"Shuttle")+" · "+r+" of 8",m:indoor?"shuttlein":"shuttle",i:7.5});if(r<8)sg.push({k:"rest",t:30,l:"Walk",m:"walk",i:2})}
+  s.blocks.push({title:"Shuttles",items:[ex(indoor?"Ladder down, shuffle back":"Shuttle runs","8 × 30 s","<b>30 s on, 30 s walk</b>. About 7–8/10. Knee at 4 or more: walk instead.",[indoor?"shuttlein":"shuttle"],G(sg))]});
+  s.blocks.push({title:"Core",items:[PLK3(3)]});s.blocks.push(cool("Breathing should settle within about 2 minutes."));s.easier="Bands, 2 rounds of planks and an easy 20-minute walk."}
+ if(t==="str"&&(H||KB)){s.title=KB?"Strength: kettlebell circuit":"Strength: legs + core";
+  s.why=KB?"Four 2-minute sets, nonstop. Core, upper body and lungs in 11 minutes, then calves, planks and bands.":"Legs and core with nothing in your hands. Hands ready? Tap Normal above and this becomes the kettlebell circuit.";
+  s.blocks.push({title:"Warm-up",items:MOB(w).concat([ex("Quick march in place","2 min","Knees up, arms pumping.",["walk"],T(120,3))])});
+  if(KB)s.blocks.push(kbBlock());
+  s.blocks.push({title:KB?"Calves + core":"Legs + core",items:(KB?[]:[ex("Body-weight squat","3 × 15","Slow down, smooth up. <b>45 s</b> rest.",["squat"],S(3,45,"15 reps",45))]).concat([KB?ex("Single-leg calf raise",sxr(wk.cf)+" / side","Hand on a wall, pause at the top, 2–3 s down. <b>45 s</b> rest.",["slcalf"],S(wk.cf[0],45,wk.cf[1]+" each side",60),"25–40 lb"):ex("Single-leg calf raise","3 × 12 / side","No weight. Fingertips on a wall, pause at the top. <b>45 s</b> rest.",["slcalf"],S(3,45,"12 each side",70)),PLK3(KB?2:3)])});
+  s.blocks.push({title:"PT bands",items:[PT[1],PT[2],PT[5],P7]});
+  s.easier=KB?"Warm-up, 2 sets of the circuit, #1 bridge 2 × 20.":"Warm-up, squats 2 × 15, 2 rounds of planks, #1 bridge 2 × 20."}
+ else if(t==="str"){s.title="Strength: power";s.why="Heavier squats with a fast way up, then a few jumps while your legs are switched on. End every set with 2–3 good reps left."+(w===3?" Holiday week: fewer sets.":"");
   if(i===9)s.why="Best done this morning. "+s.why;if(!wk.sq[2])s.why=s.why.replace(", then a few jumps while your legs are switched on","");
   s.blocks.push({title:"Warm-up",items:MOB(w).concat([ex("Quick march in place","2 min","Knees up, arms pumping.",["walk"],T(120,3))])});
   const q=wk.sq,j=q[2];
@@ -869,27 +919,29 @@ function session(i,indoor){
    ex("Bridge with a dumbbell",sxr(wk.br),"Squeeze 1 s at the top, 2 s down. <b>60 s</b> rest.",["dbbridge"],S(wk.br[0],60,wk.br[1]+" reps",40),"40–50 lb on the hips"),
    ex("Single-leg calf raise",sxr(wk.cf)+" / side","Hand on a wall, pause at the top, 2–3 s down. <b>45 s</b> rest.",["slcalf"],S(wk.cf[0],45,wk.cf[1]+" each side",60),"25–40 lb"),
    ex("Plank series","2 rounds","20 s front, 20 s left, 20 s right. 30 s between rounds.",["plank"],PLANK2())]});
-  s.blocks.push({title:"PT bands",items:nu?[PT[1],PT[2],PT[5],PT[7]]:[PT[1],PT[5],PT[7]]});
+  s.blocks.push({title:"PT bands",items:nu?[PT[1],PT[2],PT[5],P7]:[PT[1],PT[5],P7]});
   s.easier="Warm-up, goblet squat 2 × 5, RDL 2 × 6, #1 bridge 2 × 20."}
- if(t==="cond"){s.canIndoor=true;s.indoor=!!indoor;const h=wk.sh;s.title=nu?"Dribble shuttles":"Conditioning: shuttles";
+ if(t==="cond"){s.canIndoor=true;s.indoor=!!indoor;const h=wk.sh,nu=i>=8&&!H;s.title=nu?"Dribble shuttles":H?"Shuttles":"Conditioning: shuttles";
   s.why=indoor?"Indoor version: down the ladder, shuffle back, same work and rest times.":(nu?"Handles and wind at once: 30 seconds pushing the ball, short rests, the way transition feels late in a game.":"The extra-time fix: hard 30-second efforts with short rests, the way a long game feels.");
-  warmBlocks(w,indoor).forEach(b=>s.blocks.push(b));const sg=[];
+  warmBlocks(w,indoor,H).forEach(b=>s.blocks.push(b));const sg=[];
   for(let a=1;a<=h[0];a++){for(let r=1;r<=h[1];r++){sg.push({k:"work",t:h[2],l:(indoor?"Ladder + shuffle":"Shuttle")+" · set "+a+", rep "+r,m:indoor?"shuttlein":nu?"dshuttle":"shuttle",i:7.5});if(r<h[1])sg.push({k:"rest",t:h[3],l:"Walk",m:"walk",i:2})}if(a<h[0])sg.push({k:"rest",t:120,l:"Walk between sets",m:"walk"})}
   s.blocks.push({title:"Shuttles",items:[ex(indoor?"Ladder down, shuffle back":nu?"Dribble shuttles":"Shuttle runs",h[0]+" × "+h[1]+" × "+h[2]+" s","<b>"+h[2]+" s on, "+h[3]+" s walk</b>"+(h[0]>1?", <b>2 min</b> between sets":"")+". About 7–8/10."+(nu&&!indoor?" Right hand out, left hand back.":""),[indoor?"shuttlein":nu?"dshuttle":"shuttle"],G(sg))]});
   if(nu&&indoor)s.blocks.push({title:"Optional: handles after",items:[Object.assign(ex("Stationary handles","5 min","Silent ball. Left-hand pound into a hesitation, then crossovers.",["b12","b2"]),{np:1})]});
   s.blocks.push(cool("Breathing should settle within about 2 minutes."));s.easier="Warm-up, then 1 set of 6 × 30 s with 30 s walks."}
- if(t==="agi"){s.canIndoor=true;s.indoor=!!indoor;s.title=nu?"Agility + moves + upper body":"Agility + jumps + upper body";
-  s.why=indoor?"Indoor version: skater bounds on carpet or a mat, ladder patterns and short shuffles instead of the shuttle. Then upper body.":(nu?"Sideways quickness for defense, then your moves at real speed with the ball. Upper body inside after.":"Sideways power and changes of direction: bounds, shuttles, closeouts and cuts. Then upper body inside.");if(i===11)s.why="An afternoon session today. "+s.why;
-  warmBlocks(w,indoor).forEach(b=>s.blocks.push(b));
+ if(t==="agi"){s.canIndoor=true;s.indoor=!!indoor;s.title=H?"Agility + core":KB?"Agility + kettlebell circuit":nu?"Agility + moves + upper body":"Agility + jumps + upper body";
+  s.why=indoor?"Indoor version: skater bounds on carpet or a mat, ladder patterns and short shuffles instead of the shuttle. Then upper body.":(nu?"Sideways quickness for defense, then your moves at real speed with the ball. Upper body inside after.":"Sideways power and changes of direction: bounds, shuttles, closeouts and cuts. Then upper body inside.");if(i===11)s.why="An afternoon session today. "+s.why;if(H)s.why="Sideways quickness for defense, no ball, then planks. Hands ready? Tap Normal above for the ball work and the kettlebell circuit.";else if(KB)s.why=(indoor?"Indoor agility":"Sideways quickness for defense, then your moves at real speed")+", then the kettlebell circuit inside.";
+  warmBlocks(w,indoor,H).forEach(b=>s.blocks.push(b));
   const sk=ex("Skater bounds",sxr(wk.sk)+" / side","Stick each landing 2 s. Short and quiet before long. <b>60 s</b> rest.",["skater"],S(wk.sk[0],60,wk.sk[1]+" each side",wk.sk[1]*10));
   if(indoor){const lg=[];["inout","ickey"].forEach(k=>{for(let r=1;r<=2;r++){lg.push({k:"work",t:20,l:DR[k].n+" · "+r+" of 2",m:"l"+k,i:6});lg.push({k:"rest",t:40,l:"Walk back"})}});
    const sh=[];for(let k=1;k<=wk.pa;k++){sh.push({k:"work",t:10,l:"Shuffle and touch · "+k+" of "+wk.pa,m:"sidestep",i:7});if(k<wk.pa)sh.push({k:"rest",t:40,l:"Rest"})}
    s.blocks.push({title:"Agility",sub:LANDNOTE,items:[sk,ex("Ladder: in-in out-out + Ickey","2 × 20 s each","Quick and clean. 40 s between.",["linout","lickey"],G(lg)),ex("Lateral shuffle and touch",wk.pa+" × 10 s","Three big shuffles each way, touch the floor at each end. Stay low.",["sidestep"],G(sh))]})}
-  else s.blocks.push({title:"Agility",sub:LANDNOTE,items:[sk,ex("Pro-agility shuttle",wk.pa+" reps","Cones 4 yd apart. Stay low through the turns. Walk back, <b>45 s</b> rest.",["proag"],S(wk.pa,45,"1 rep",10))].concat(nu?[X(ex("Slide to sprint","3 each way","Three hard slides, open your hips, sprint 3–4 steps. Walk back.",["slide"]),150),CLOSEOUT(wk.co,2),X(ex("Moves into a stop","12 reps","Hesitation 3 each hand, crossover 3 each way. Two feet down, ball in your shooting pocket. No shot on the low hoop.",["moves"]),180)]:[CLOSEOUT(wk.co,4),CUTS()])});
-  s.blocks.push({title:indoor?"Upper body + plank":"Back inside: upper body + plank",sub:"From your 2025 push and pull days.",items:[
+  else s.blocks.push({title:"Agility",sub:LANDNOTE,items:[sk,ex("Pro-agility shuttle",wk.pa+" reps","Cones 4 yd apart. Stay low through the turns. Walk back, <b>45 s</b> rest.",["proag"],S(wk.pa,45,"1 rep",10))].concat(nu?[X(ex("Slide to sprint","3 each way","Three hard slides, open your hips, sprint 3–4 steps. Walk back.",["slide"]),150),CLOSEOUT(wk.co,2),H?CUTS():X(ex("Moves into a stop","12 reps","Hesitation 3 each hand, crossover 3 each way. Two feet down, ball in your shooting pocket. No shot on the low hoop.",["moves"]),180)]:[CLOSEOUT(wk.co,4),CUTS()])});
+  if(KB){s.blocks.push(Object.assign(kbBlock(),indoor?{}:{title:"Back inside: kettlebell circuit"}));s.blocks.push({title:"Core + bands",items:[ex("Plank series","1 round","20 s front, 20 s left, 20 s right.",["plank"],PLANKN(1)),PT[1],P7]});s.easier="Warm-up, 2 × 3 skater bounds a side, 3 pro-agility reps, 2 sets of the circuit."}
+  else if(H){s.blocks.push({title:indoor?"Core + bands":"Back inside: core + bands",items:[PLK3(3),PT[1],P7]});s.easier="Warm-up, 2 × 3 skater bounds a side, 3 pro-agility reps, 2 rounds of planks."}
+  else s.blocks.push({title:indoor?"Upper body + plank":"Back inside: upper body + plank",sub:"From your 2025 push and pull days.",items:[
    ex("Superset: bench press → incline row","2 rounds","Press <b>8–12</b> on the flat bench, then incline row <b>8–10</b> with a 2 s hold at the top. <b>60 s</b> after the pair.",["press","irow"],S(2,60,"press 8–12, row 8–10",110),"Press 25–40 lb each · row 25–35 lb each"),
-   ex("Plank series","1 round","20 s front, 20 s left, 20 s right.",["plank"],G([{k:"work",t:20,l:"Front plank",i:5},{k:"work",t:20,l:"Left side",i:5},{k:"work",t:20,l:"Right side",i:5}])),PT[1],PT[7]]});
-  s.easier="Warm-up, 2 × 3 skater bounds a side, 3 pro-agility reps, one round of press and row."}
+   ex("Plank series","1 round","20 s front, 20 s left, 20 s right.",["plank"],G([{k:"work",t:20,l:"Front plank",i:5},{k:"work",t:20,l:"Left side",i:5},{k:"work",t:20,l:"Right side",i:5}])),PT[1],P7]});
+  if(!KB&&!H)s.easier="Warm-up, 2 × 3 skater bounds a side, 3 pro-agility reps, one round of press and row."}
  if(t==="mon"){s.title="Recovery";s.why="Fresh legs for tomorrow. No jumping and no tiring leg work today.";
   s.blocks.push({title:"Easy recovery",sub:"Mobility inside first, walk last.",items:[ex("Open / close the gate","5 each leg, each way","",["gate"]),ex("Calf raises","1 × 10","",["calf"],S(1,0,"10 reps",30)),X(ex("Foam roll (optional)","3–5 min","Quads, calves, glutes.",["foam"]),240),ex("Easy walk","15–20 min","Flat, talking pace.",["walk"],T(1050,2))]});if(nu){s.blocks[0].items.unshift(HIPF());s.blocks.unshift(POSTW())}
   s.easier="A 10-minute walk is plenty."}
@@ -899,7 +951,7 @@ function session(i,indoor){
   s.blocks=gymBlocks(i,"thu");if(noj){s.split=1;s.blocks.forEach(b=>b.grp="pm");s.blocks.unshift({title:"Morning at home: vertical test",grp:"am",sub:"Outside wall with at least 11 ft clear. Enter reach and best touch under Goals.",items:MOB(w).concat([ROPE(w),ex("Vertical jump test","Reach + 3 jumps","Standing reach, then 3 standstill jumps 60 s apart.",["vtest"],S(3,60,"1 test jump",15))])})}
   s.easier="Warm-up, 10 threes, and the first two elbow drills. Or switch to Home."}
  if(t==="game"){s.title="Game day";s.why=wk.game;
-  s.blocks.push({title:"Morning: band work",grp:"am",sub:"Easy effort. This wakes the hips up; it shouldn&rsquo;t tire your legs.",items:[PT[1],PT[2],PT[5],PT[7]]});
+  s.blocks.push({title:"Morning: band work",grp:"am",sub:"Easy effort. This wakes the hips up; it shouldn&rsquo;t tire your legs.",items:[PT[1],PT[2],PT[5],P7]});
   s.blocks.push({title:"Fuel for game day",np:1,items:[
    ex("Late lunch","Your main meal","Familiar carbs plus protein: rice or pasta, chicken, a sandwich. Go easy on grease and fiber."),
    ex("No dinner","Before the game","You play on the late lunch. If you feel flat by game time, half a banana on the way is the fix."),
@@ -923,10 +975,11 @@ function session(i,indoor){
  s.secs=s.steps.reduce((a,e)=>a+stepDur(e),0);s.time=t==="game"?"Tip-off 8:15 PM":s.split?"≈ "+["am","pm"].map(g=>Math.round(s.steps.filter(x=>x.grp===g).reduce((a,e)=>a+stepDur(e),0)/60)).join(" + ")+" min":"≈ "+Math.round(s.secs/60)+" min";
  return s}
 function stepDur(e){if(e.sub)return e.sub.reduce((a,x)=>a+stepDur(x),0);if(e.est!=null)return e.est;const p=e.p;if(!p)return 90;if(p.t)return p.t;if(p.segs)return p.segs.reduce((a,x)=>a+x.t,0);return p.sets*(p.work||45)+Math.max(0,p.sets-1)*p.rest}
-function summary(i){const w=Math.floor(i/7)+1,wk=WEEK[w],t=typeOf(i),nu=i>=8;if(i===8)return "Full PT + walk, no jumps";if(i===10)return "Bands + handles, 15 min";
+function summary(i){const w=Math.floor(i/7)+1,wk=WEEK[w],t=typeOf(i),H=handOf(i),KB=kbOf(i),nu=i>=8&&!(H&&t==="cond");if(i===8)return "Full PT + walk, no jumps";if(i===10)return "Bands + handles, 15 min";
+ if(t==="off")return "Bands, shuttles 1 × 8, planks";if(t==="str"&&KB)return "Kettlebell circuit 4 × 2 min, calves, planks, bands";if(t==="str"&&H)return "Squats, calves, planks, bands. No weights";if(t==="agi"&&KB)return "Bounds, pro-agility × "+wk.pa+", moves, kettlebell circuit";if(t==="agi"&&H)return "Bounds, pro-agility × "+wk.pa+", closeouts, cuts, planks";
  return {gymM:LVN[lvOf(i)-1]+(gymNew(i)?": full session · 3s, post, pull-ups, handles":": 3s, hooks, turnaround"),gymT:LVN[lvOf(i)-1]+(gymNew(i)?": full session · 3s, post, pull-ups, handles":": handles, 3s, elbow pull-ups"),rec:nu?"Full PT, post footwork, walk 15 min":"Full PT + walk 20 min",spd:(wk.test?"Vertical test · ":"")+"jumps "+sxr(wk.cmj)+", pogo, "+wk.spr+" sprints",str:"Goblet squat "+sxr(wk.sq)+(wk.sq[2]?" + jumps":"")+", RDL, bridge, calves, plank, bands",cond:(nu?"Dribble shuttles ":"Shuttles ")+wk.sh[0]+" × "+wk.sh[1]+" ("+wk.sh[2]+" on / "+wk.sh[3]+" off)",agi:nu?"Bounds, pro-agility × "+wk.pa+", slide to sprint, moves + upper":"Skater bounds, pro-agility × "+wk.pa+", closeouts + upper",mon:nu?"Post footwork, mobility, easy walk":"Mobility + easy walk",game:(w===1?"3–4 games":"3 games max")+(wk.rim?" · rim check":"")}[t]}
 /* daily fuel: his creatine plan plus plain, familiar nutrition notes */
-function fuelRows(s){const t=s.type,run=t==="spd"||t==="cond"||t==="agi"||t==="gymM"||t==="gymT",lift=t==="str";
+function fuelRows(s){const t=s.type,run=t==="off"||t==="spd"||t==="cond"||t==="agi"||t==="gymM"||t==="gymT",lift=t==="str";
  return [
   ex("Creatine","5 g","Once a day, any time, rest days too. Missed a day? Just take today&rsquo;s. No doubling up."),
   ex("Protein","Every meal","About 0.7–1 g per pound of body weight across the day. A palm-size serving at each meal covers most of it; a shake fills the gap."),
@@ -942,10 +995,13 @@ try{const t=JSON.parse(localStorage.getItem("hoops.tests")||"null");if(t)TK.forE
 /* new in the Dec 17 update, each under its own key so nothing older is touched */
 const getJ=k=>{try{const v=JSON.parse(localStorage.getItem(k)||"null");return v&&typeof v==="object"&&!Array.isArray(v)?v:{}}catch(e){return {}}},putJ=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 let places=getJ("hoops.place"),gymlv=getJ("hoops.gymlv"),shots=cleanShots(getJ("hoops.shots"));
+/* Dec 29: hand = {from: first day back to Normal}; lift = {date:"old"} where he chose the older lifts */
+let hand=getJ("hoops.hand"),lift=getJ("hoops.lift");
 function cleanShots(o){const r={};Object.keys(o||{}).forEach(d=>{const e=o[d];if(!/^\d{4}-\d\d-\d\d$/.test(d)||!e||typeof e!=="object")return;const v={};Object.keys(e.v||{}).forEach(k=>{const q=e.v[k];if(Array.isArray(q)&&q.length===2&&q.every(n=>Number.isInteger(n)&&n>=0)&&q[0]<=q[1]&&q[1]>0&&/^[a-z0-9]{2,4}$/.test(k))v[k]=[q[0],q[1]]});const x={k:e.k==="game"?"game":"gym",v};if(e.miss===0||e.miss===1||e.miss===2)x.miss=e.miss;if(Object.keys(v).length||x.miss!=null)r[d]=x});return r}
 function saveShots(){putJ("hoops.shots",shots);pushDb()}
 function savePlace(){putJ("hoops.place",places);putJ("hoops.gymlv",gymlv);pushDb()}
-function pushDb(){if(!dbDoc)return;const days={};done.forEach(x=>days[x]=true);const t=JSON.parse(JSON.stringify({tests,shots,place:places,gymlv}));writing=writing.then(()=>dbDoc.set(Object.assign({days},t))).catch(()=>{})}
+function saveMode(){putJ("hoops.hand",hand);putJ("hoops.lift",lift);pushDb()}
+function pushDb(){if(!dbDoc)return;const days={};done.forEach(x=>days[x]=true);const t=JSON.parse(JSON.stringify({tests,shots,place:places,gymlv,hand,lift}));writing=writing.then(()=>dbDoc.set(Object.assign({days},t))).catch(()=>{})}
 function saveDone(){try{localStorage.setItem("hoops.done",JSON.stringify([...done]))}catch(e){}pushDb()}
 function saveTests(){try{localStorage.setItem("hoops.tests",JSON.stringify(tests))}catch(e){}pushDb()}
 function setDone(k,v){if(v){done.add(k);const i=idxOf(k);if(canGym(i)&&!places[k]){places[k]=placeOf(i);putJ("hoops.place",places)}}else done.delete(k);saveDone();paintMarks();renderTrial()}
@@ -967,23 +1023,26 @@ function heroPlay(s,k){if(s.split){const am=sel!==todayIdx||chi().h<11;return {l
  return {label:am?"Start morning bands":"Start pre-game warm-up",title:am?"Morning bands":"Pre-game warm-up",steps:s.steps.filter(x=>x.grp===g),key:null}}
 function renderDay(){
  const s=session(sel,indoor),ty=TYPE[s.type],k=iso(s.date),isDone=done.has(k),hp=heroPlay(s,k);
- let h='<div class="hero">'+COURT+'<div class="kicker">'+DL[s.date.getUTCDay()]+", "+MO[s.date.getUTCMonth()]+" "+s.date.getUTCDate()+" · "+s.wk.label+(sel===todayIdx?" · Today":"")+'</div><h2>'+s.title+'</h2><p class="why">'+s.why+'</p><div class="meta"><span class="pill"><i style="background:'+ty.c+'"></i>'+ty.n+'</span><span class="pill">'+s.time+'</span><span class="pill gp" id="count"></span>'+(s.canIndoor?'<span class="io" role="group" aria-label="Where"><button type="button" data-io="0" class="'+(indoor?"":"on")+'">Outside</button><button type="button" data-io="1" class="'+(indoor?"on":"")+'">Inside · ladder</button></span>':'')+(canGym(sel)?'<span class="io" role="group" aria-label="Gym or home"><button type="button" data-pl="gym" class="'+(placeOf(sel)==="gym"?"on":"")+'">Gym</button><button type="button" data-pl="home" class="'+(placeOf(sel)==="gym"?"":"on")+'">Home</button></span>':'')+(placeOf(sel)==="gym"?'<span class="io" role="group" aria-label="Level">'+LVN.map((n,v)=>'<button type="button" data-lv="'+(v+1)+'" class="'+(lvOf(sel)===v+1?"on":"")+'">'+n+'</button>').join("")+'</span>':'')+'</div>';
+ let h='<div class="hero">'+COURT+'<div class="kicker">'+DL[s.date.getUTCDay()]+", "+MO[s.date.getUTCMonth()]+" "+s.date.getUTCDate()+" · "+s.wk.label+(sel===todayIdx?" · Today":"")+'</div><h2>'+s.title+'</h2><p class="why">'+s.why+'</p><div class="meta"><span class="pill"><i style="background:'+ty.c+'"></i>'+ty.n+'</span><span class="pill">'+s.time+'</span><span class="pill gp" id="count"></span>'+(s.canIndoor?'<span class="io" role="group" aria-label="Where"><button type="button" data-io="0" class="'+(indoor?"":"on")+'">Outside</button><button type="button" data-io="1" class="'+(indoor?"on":"")+'">Inside · ladder</button></span>':'')+(inHand(sel)&&(sel>=todayIdx)?'<span class="io" role="group" aria-label="Hands"><button type="button" data-hand="1" aria-pressed="'+handOf(sel)+'" class="'+(handOf(sel)?"on":"")+'">Easy on hands</button><button type="button" data-hand="0" aria-pressed="'+!handOf(sel)+'" class="'+(handOf(sel)?"":"on")+'">Normal</button></span>':'')+(canKB(sel)?'<span class="io" role="group" aria-label="Which lifts"><button type="button" data-lift="kb" class="'+(kbOf(sel)?"on":"")+'">Kettlebell</button><button type="button" data-lift="old" class="'+(kbOf(sel)?"":"on")+'">'+(ORDER[sel%7]==="str"?"Power lifts":"Press + row")+'</button></span>':'')+(canGym(sel)&&!handOf(sel)?'<span class="io" role="group" aria-label="Gym or home"><button type="button" data-pl="gym" class="'+(placeOf(sel)==="gym"?"on":"")+'">Gym</button><button type="button" data-pl="home" class="'+(placeOf(sel)==="gym"?"":"on")+'">Home</button></span>':'')+(placeOf(sel)==="gym"?'<span class="io" role="group" aria-label="Level">'+LVN.map((n,v)=>'<button type="button" data-lv="'+(v+1)+'" class="'+(lvOf(sel)===v+1?"on":"")+'">'+n+'</button>').join("")+'</span>':'')+'</div>';
  if(s.steps.length)h+='<div class="profile">'+profileSVG(s)+'<div class="cap"><span>Start</span><span>Effort across the session</span><span>Finish</span></div></div>';
  h+='<div class="go">'+(hp.steps.length?'<button type="button" class="start" id="startBtn">&#9654; '+hp.label+'</button>':'')+'<button type="button" class="donebtn'+(isDone?" on":"")+'" id="doneBtn">'+(isDone?"Done ✓":"Mark done")+'</button></div></div>';
  h+=quoteHTML(quoteIdx(sel)+qShift,"button");
  h+='<div class="card"><p class="knee"><b>Knee check first.</b> Walk the house and one flight of stairs. Right knee <b>0–3.5</b> and moving normally: go as written. <b>4+</b>, a limp, swelling, locking or giving way: use the easier option or walk only.'+(placeOf(sel)==="gym"?' <b>Level:</b> move up if the morning after your last gym day was under 4 with normal stairs. If not, repeat.':'')+'</p></div>';
+ if(handOf(sel)&&sel>=todayIdx)h+='<div class="card"><p class="knee"><b>Easy on hands.</b> No ball, no weights. Ready when a hard grip and one push-up both feel normal: tap <b>Normal</b> on that day, and every day after it switches back.</p></div>';
  {const lc=logCardHTML(sel);if(lc)h+='<div class="card logc" id="logCard">'+lc+'</div>'}
  if(placeOf(sel)==="gym")h+='<div class="card"><p class="bring"><b>Bring:</b> ball, court shoes, towel, water, loop band, $10 for the day pass. A hoop may be busier after 12:15, when pickleball starts.</p></div>';
  s.blocks.forEach((b,n)=>h+=blockHTML(b,n));
  if(s.type!=="game")h+='<div class="card"><h3><span>Fuel today</span></h3><p class="sub">Simple and repeatable beats perfect.</p>'+fuelRows(s).map(e=>exHTML(e)).join("")+'</div>';
  h+='<div class="card"><h3>Easier option <small>~15 min</small></h3><p class="sub" style="margin:0">'+s.easier+' Use it when time is short or the knee check says so. No make-ups later.</p></div>';
- if(placeOf(sel)!=="gym")h+='<div class="card"><h3>Ball handling <small>'+s.ball+'</small></h3><p class="sub">Never replaces the workout. Pick a length and the timer walks you through the drills.</p><div class="ballgo"><button type="button" class="btn" data-ball="5">&#9654; 5 min</button><button type="button" class="btn" data-ball="10">&#9654; 10 min</button><button type="button" class="btn" data-ball="15">&#9654; 15 min</button></div>'+BD.map((b,n)=>exHTML(ex((n+1)+". "+b[0],b[1],b[2],["b"+(n+1)]))).join("")+'</div>';
+ if(placeOf(sel)!=="gym"&&!handOf(sel))h+='<div class="card"><h3>Ball handling <small>'+s.ball+'</small></h3><p class="sub">Never replaces the workout. Pick a length and the timer walks you through the drills.</p><div class="ballgo"><button type="button" class="btn" data-ball="5">&#9654; 5 min</button><button type="button" class="btn" data-ball="10">&#9654; 10 min</button><button type="button" class="btn" data-ball="15">&#9654; 15 min</button></div>'+BD.map((b,n)=>exHTML(ex((n+1)+". "+b[0],b[1],b[2],["b"+(n+1)]))).join("")+'</div>';
  h+='<div class="card rules"><details class="rules"><summary>Knee rules</summary><table class="kn"><tr><td>0–3.5</td><td>Train as planned. Note it and watch the trend.</td></tr><tr><td>4</td><td>Finish that rep at a walk and reassess. Still 4: walk only today.</td></tr><tr><td>5–6</td><td>Stop running and impact for the day. Hold progress until under 4 and steady.</td></tr><tr><td>7–8</td><td>Stop leg work. PT advice if it lasts more than a day or two.</td></tr><tr><td>9–10</td><td>Stop and get it looked at urgently.</td></tr></table><ul><li>Swelling, locking, giving way or loss of motion: stop and get clinician advice at any number.</li><li>Worse that evening or the next morning: repeat the week instead of moving up.</li><li>Burning lungs and wanting to stop are not knee signals. Ease the pace instead.</li><li>Chest pain, fainting or unusually bad breathlessness: stop and get care right away.</li></ul></details></div>';
  const col=$("#dayCol");col.innerHTML=h;mountAll(col);
  col.querySelectorAll(".ex[data-m]").forEach(b=>b.addEventListener("click",()=>openSheet(b.dataset.m.split(","))));
  col.querySelectorAll("[data-io]").forEach(b=>b.addEventListener("click",()=>{indoor=b.dataset.io==="1";try{localStorage.setItem("hoops.indoor",indoor?"1":"0")}catch(e){}renderDay()}));
  col.querySelectorAll("[data-pl]").forEach(b=>b.addEventListener("click",()=>{places[k]=b.dataset.pl;savePlace();go(sel)}));
  col.querySelectorAll("[data-lv]").forEach(b=>b.addEventListener("click",()=>{gymlv[k]=+b.dataset.lv;savePlace();go(sel)}));
+ col.querySelectorAll("[data-hand]").forEach(b=>b.addEventListener("click",()=>{hand={from:b.dataset.hand==="1"?"":k};saveMode();go(sel);countdown()}));
+ col.querySelectorAll("[data-lift]").forEach(b=>b.addEventListener("click",()=>{lift[k]=b.dataset.lift;saveMode();go(sel)}));
  {const lc=$("#logCard");if(lc)lc.addEventListener("click",e=>{if(e.target.closest("[data-log]"))openLog(sel)})}
  col.querySelectorAll("[data-ball]").forEach(b=>b.addEventListener("click",()=>startBall(+b.dataset.ball)));
  col.querySelectorAll("[data-bp]").forEach(b=>b.addEventListener("click",()=>{const bk=s.blocks[+b.dataset.bp];startPlayer(bk.title,bk.steps,null)}));
@@ -1010,8 +1069,8 @@ function renderStrip(){const w=Math.floor(sel/7)+1,base=(w-1)*7,a=dateOf(base),b
  $("#strip").innerHTML=h;$("#strip").querySelectorAll(".day").forEach(b=>b.addEventListener("click",()=>{go(+b.dataset.i);setView("day")}));
  $("#prevWk").disabled=w===1;$("#nextWk").disabled=w===NW}
 function paintMarks(){renderStrip();renderWeek();renderBlock();const b=$("#doneBtn");if(b){const on=done.has(iso(dateOf(sel)));b.classList.toggle("on",on);b.textContent=on?"Done ✓":"Mark done"}}
-function countdown(){const c=chi();todayIdx=idxOf(c.iso);let g=-1;for(let i=Math.max(0,todayIdx);i<DAYS;i++)if(ORDER[i%7]==="game"){g=i;break}
- let t="";if(todayIdx>=DAYS||g<0)t="Block complete";else if(g===todayIdx){const m=20*60+15-(c.h*60+c.m);t=m>0?"Tip-off in <b>"+(m>=60?Math.floor(m/60)+" h ":"")+(m%60)+" min</b>":"<b>Game night is on</b>"}else{const n=g-Math.max(todayIdx,0);t="Game night "+(n===1&&todayIdx>=0?"<b>tomorrow</b>":"in <b>"+(g-todayIdx)+" days</b>")}
+function countdown(){const c=chi();todayIdx=idxOf(c.iso);let g=-1;for(let i=Math.max(0,todayIdx);i<DAYS;i++)if(ORDER[i%7]==="game"&&!(i===todayIdx&&handOf(i))){g=i;break}
+ let t="";if(todayIdx>=DAYS||g<0)t="Block complete";else if(handOf(g))t="Next game <b>"+dLab(keyOf(g)).slice(4)+"</b>, if hands are ready";else if(g===todayIdx){const m=20*60+15-(c.h*60+c.m);t=m>0?"Tip-off in <b>"+(m>=60?Math.floor(m/60)+" h ":"")+(m%60)+" min</b>":"<b>Game night is on</b>"}else{const n=g-Math.max(todayIdx,0);t="Game night "+(n===1&&todayIdx>=0?"<b>tomorrow</b>":"in <b>"+(g-todayIdx)+" days</b>")}
  const ce=$("#count");if(ce)ce.innerHTML=t;refreshGoals()}
 function go(i){sel=Math.max(0,Math.min(DAYS-1,i));const h="#"+iso(dateOf(sel));try{if(location.hash!==h)history.replaceState(null,"",h)}catch(e){}renderStrip();renderDay();renderWeek();renderBlock()}
 function setView(v){document.body.dataset.view=v;if(v==="court")renderCourt();document.querySelectorAll("#seg button").forEach(b=>b.classList.toggle("on",b.dataset.v===v))}
@@ -1270,7 +1329,7 @@ function mainTap(){const st=PL.steps[PL.i];
  if(PL.mode==="rest")nextSet()}
 function nextSet(){clearInterval(PL.iv);PL.iv=null;PL.set++;PL.mode="set";beep(880,.25);paint()}
 function drawClock(){const s=PL.q[PL.n],l=PL.paused?PL.left/1000:(PL.end-Date.now())/1000,cb=$("#cb");if(!cb)return;
- cb.classList.toggle("work",s.k==="work"&&!s.soft);$("#ph").textContent=s.soft?"Go":s.l;$("#ck").textContent=mmss(l);const nx=PL.q[PL.n+1];$("#nx").textContent=nx?"Next: "+(nx.soft?PL.steps[PL.i].nm:nx.l)+" · "+mmss(nx.t):(PL.steps[PL.i+1]?"Then: "+PL.steps[PL.i+1].nm:"Last one")}
+ cb.classList.toggle("work",s.k==="work"&&!s.soft);$("#ph").textContent=s.soft?"Go":s.l;$("#ck").textContent=mmss(l);const nx=PL.q[PL.n+1];$("#nx").textContent=nx?"Next: "+(nx.soft?PL.steps[PL.i].nm:nx.l)+" · "+mmss(nx.t):(PL.steps[PL.i+1]?"Then: "+PL.steps[PL.i+1].nm:"Last one");if(s.left!=null)$("#nx").innerHTML="Next: "+(s.left?nx.l.split(" · ")[0]:nx?"rest":"done")+"<br><b>"+mmss(l+s.left)+" left in this set</b>"}
 function tick(){if(!PL||PL.paused||PL.mode!=="time")return;const l=(PL.end-Date.now())/1000,sec=Math.ceil(l);
  if(sec!==PL.lastSec){PL.lastSec=sec;if(sec<=3&&sec>=1)beep(440,.07)}
  if(l<=0)advance();else drawClock()}
@@ -1282,7 +1341,7 @@ function finish(){clearInterval(PL.iv);const mins=Math.max(1,Math.round((Date.no
  $("#pfin").onclick=()=>{closePlayer();renderDay()}}
 
 /* ================= boot ================= */
-window.__hoops={M,ANIM,BALL,DR,QUOTES,A,mountAll,landings,typeOf,quoteIdx,stepDur,insights,copyText,setView,WEEK,DAYS,dateOf,freeze:t=>{frozen=t},startPlayer,session,go};
+window.__hoops={handOf,kbOf,summary,M,ANIM,BALL,DR,QUOTES,A,mountAll,landings,typeOf,quoteIdx,stepDur,insights,copyText,setView,WEEK,DAYS,dateOf,freeze:t=>{frozen=t},startPlayer,session,go};
 setView("day");renderGoals();countdown();setInterval(countdown,30000);go(fromHash());
 /* reopened the page: keep the screen awake if a workout is running, otherwise jump to today when the date has rolled over */
 let lastDay=chi().iso;
